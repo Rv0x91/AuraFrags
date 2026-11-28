@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AuraFrags 🔥 Custom T-Shirts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+<style>
+/* ════════════════════════════════════════════
+   ROOT / RESET
+════════════════════════════════════════════ */
+:root{
+  --black:#000;
+  --lime:#ccff00;
+  --pink:#ff0066;
+  --orange:#ff6600;
+  --blue:#00aaff;
+  --purple:#9b5de5;
+  --white:#fff;
+  --wa:#25d366;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ════════════════════════════════════════════
+   GRAIN TEXTURE OVERLAY
+════════════════════════════════════════════ */
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:9999;
+  pointer-events:none;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+
+/* ════════════════════════════════════════════
+   NAVBAR
+════════════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 1.5rem;height:60px;
+  background:rgba(0,0,0,.8);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(204,255,0,.15);
+}
+.nav-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.6rem;letter-spacing:2px;
+  color:var(--lime);
+  text-shadow:0 0 20px rgba(204,255,0,.5);
+}
+.nav-order{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--wa);color:#fff;
+  font-weight:700;font-size:.82rem;
+  padding:.5rem 1.1rem;border-radius:50px;
+  box-shadow:0 0 20px rgba(37,211,102,.4);
+  transition:transform .2s,box-shadow .2s;
+}
+.nav-order:hover{transform:scale(1.05);box-shadow:0 0 30px rgba(37,211,102,.7)}
+
+/* ════════════════════════════════════════════
+   HERO — FULL SCREEN WITH FLOATING SHIRTS
+════════════════════════════════════════════ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:80px 1.5rem 60px;
+  overflow:hidden;
+}
+
+/* Background floating shirts */
+.bg-shirts{
+  position:absolute;inset:0;
+  pointer-events:none;overflow:hidden;
+}
+.bs{
+  position:absolute;
+  opacity:.07;
+}
+.bs svg{width:100%;height:100%}
+
+.bs-1{width:340px;height:380px;top:-60px;left:-80px;transform:rotate(-25deg);animation:floatA 9s ease-in-out infinite}
+.bs-2{width:280px;height:320px;top:10%;right:-60px;transform:rotate(18deg);animation:floatB 11s ease-in-out infinite}
+.bs-3{width:400px;height:450px;bottom:-80px;left:20%;transform:rotate(8deg);animation:floatA 13s ease-in-out infinite reverse}
+.bs-4{width:220px;height:250px;top:40%;right:15%;transform:rotate(-12deg);animation:floatB 7s ease-in-out infinite}
+.bs-5{width:300px;height:340px;bottom:5%;right:-40px;transform:rotate(30deg);animation:floatA 10s ease-in-out infinite .5s}
+.bs-6{width:180px;height:200px;top:15%;left:30%;transform:rotate(-8deg);animation:floatB 15s ease-in-out infinite}
+
+@keyframes floatA{0%,100%{transform:rotate(-25deg) translateY(0)}50%{transform:rotate(-22deg) translateY(-18px)}}
+@keyframes floatB{0%,100%{transform:rotate(18deg) translateY(0)}50%{transform:rotate(21deg) translateY(-14px)}}
+
+/* overrides for each shirt rotation in animations */
+.bs-2{animation-name:floatBs2}
+@keyframes floatBs2{0%,100%{transform:rotate(18deg) translateY(0)}50%{transform:rotate(21deg) translateY(-14px)}}
+.bs-3{animation-name:floatBs3}
+@keyframes floatBs3{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(5deg) translateY(-20px)}}
+.bs-4{animation-name:floatBs4}
+@keyframes floatBs4{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-9deg) translateY(-10px)}}
+.bs-5{animation-name:floatBs5}
+@keyframes floatBs5{0%,100%{transform:rotate(30deg) translateY(0)}50%{transform:rotate(27deg) translateY(-16px)}}
+.bs-6{animation-name:floatBs6}
+@keyframes floatBs6{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-12px)}}
+
+/* hero radial glow */
+.hero-glow{
+  position:absolute;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(204,255,0,.12) 0%,transparent 70%);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:glowPulse 4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes glowPulse{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}}
+
+/* sticker badge */
+.hero-sticker{
+  position:relative;z-index:2;
+  display:inline-block;
+  background:var(--lime);color:#000;
+  font-size:.7rem;font-weight:900;letter-spacing:2px;text-transform:uppercase;
+  padding:.4rem 1.2rem;border-radius:50px;
+  margin-bottom:1.2rem;
+  transform:rotate(-2deg);
+  box-shadow:3px 3px 0 rgba(0,0,0,.8);
+  animation:stickerIn .5s ease both;
+}
+@keyframes stickerIn{from{transform:rotate(-2deg) scale(.8);opacity:0}to{transform:rotate(-2deg) scale(1);opacity:1}}
+
+/* hero headline with glitch */
+.hero-h{
+  position:relative;z-index:2;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(4rem,16vw,10rem);
+  line-height:.95;letter-spacing:2px;
+  color:var(--white);
+  animation:fadeIn .4s .15s ease both;
+}
+.hero-h .lime{color:var(--lime);text-shadow:0 0 40px rgba(204,255,0,.5)}
+.hero-h .glitch{
+  position:relative;display:inline-block;
+  animation:glitchText 5s infinite;
+}
+.hero-h .glitch::before,
+.hero-h .glitch::after{
+  content:attr(data-text);
+  position:absolute;top:0;left:0;width:100%;
+}
+.hero-h .glitch::before{
+  color:var(--pink);
+  clip-path:polygon(0 20%,100% 20%,100% 40%,0 40%);
+  animation:glitchSlice1 5s infinite;
+}
+.hero-h .glitch::after{
+  color:var(--blue);
+  clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%);
+  animation:glitchSlice2 5s infinite;
+}
+@keyframes glitchText{
+  0%,90%,100%{transform:none}
+  91%{transform:translate(-2px,1px) skewX(1deg)}
+  93%{transform:translate(2px,-1px) skewX(-1deg)}
+  95%{transform:none}
+  97%{transform:translate(-1px,2px)}
+  99%{transform:none}
+}
+@keyframes glitchSlice1{
+  0%,89%,100%{transform:translate(0);opacity:0}
+  90%{transform:translate(-3px,0);opacity:.8}
+  92%{transform:translate(3px,0);opacity:.6}
+  94%{opacity:0}
+}
+@keyframes glitchSlice2{
+  0%,91%,100%{transform:translate(0);opacity:0}
+  92%{transform:translate(3px,0);opacity:.8}
+  94%{transform:translate(-3px,0);opacity:.6}
+  96%{opacity:0}
+}
+
+.hero-sub{
+  position:relative;z-index:2;
+  font-size:1rem;color:rgba(255,255,255,.55);
+  margin:1rem auto 2rem;max-width:420px;line-height:1.6;
+  animation:fadeIn .4s .3s ease both;
+}
+
+.hero-ctas{
+  position:relative;z-index:2;
+  display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;
+  animation:fadeIn .4s .45s ease both;
+}
+
+.btn-lime{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--lime);color:#000;
+  font-weight:900;font-size:.95rem;letter-spacing:.5px;
+  padding:.85rem 2rem;border-radius:6px;
+  box-shadow:4px 4px 0 rgba(204,255,0,.3);
+  transition:transform .15s,box-shadow .15s;
+}
+.btn-lime:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(204,255,0,.4)}
+
+.btn-outline{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:transparent;color:#fff;
+  font-weight:700;font-size:.95rem;
+  padding:.85rem 2rem;border-radius:6px;
+  border:2px solid rgba(255,255,255,.2);
+  transition:all .15s;
+}
+.btn-outline:hover{border-color:var(--lime);color:var(--lime)}
+
+/* scroll arrow */
+.scroll-arrow{
+  position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);
+  z-index:2;opacity:.4;
+  animation:arrowBounce 2s ease-in-out infinite;
+  font-size:1.5rem;
+}
+@keyframes arrowBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ════════════════════════════════════════════
+   MARQUEE
+════════════════════════════════════════════ */
+.marquee-outer{
+  border-top:2px solid var(--lime);
+  border-bottom:2px solid var(--lime);
+  overflow:hidden;
+  background:#0a0a0a;
+  padding:.6rem 0;
+}
+.marquee-inner{
+  display:flex;gap:2rem;
+  width:max-content;
+  animation:scroll 20s linear infinite;
+}
+.marquee-outer:hover .marquee-inner{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.m-item{
+  display:flex;align-items:center;gap:.7rem;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;letter-spacing:2px;
+  color:var(--lime);white-space:nowrap;
+}
+.m-sep{color:var(--pink);font-size:.8rem}
+
+/* ════════════════════════════════════════════
+   SECTION UTILITY
+════════════════════════════════════════════ */
+.wrap{max-width:1140px;margin:0 auto;padding:5rem 1.5rem}
+
+.s-tag{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  color:var(--lime);margin-bottom:.5rem;
+}
+.s-tag::before{content:'';display:block;width:20px;height:2px;background:var(--lime)}
+
+.s-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.2rem,6vw,4rem);
+  letter-spacing:2px;line-height:1;
+  margin-bottom:.5rem;
+}
+.s-sub{color:rgba(255,255,255,.45);font-size:.9rem;margin-bottom:2.5rem}
+
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ════════════════════════════════════════════
+   SHIRT SVG (reusable)
+════════════════════════════════════════════ */
+/* T-shirt path: M left-collar C sleeve L tip L body-corner L bottom-right L body-right L right-sleeve-tip C right-collar Q collar-center Z */
+
+/* ════════════════════════════════════════════
+   PRODUCT CARDS — SHIRT MOCKUP STYLE
+════════════════════════════════════════════ */
+.pgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;overflow:hidden;
+}
+
+.pcard{
+  background:var(--black);
+  display:flex;flex-direction:column;
+  transition:background .2s;
+  cursor:pointer;
+}
+.pcard:hover{background:#0d0d0d}
+
+/* shirt mockup area */
+.pcard-visual{
+  position:relative;
+  padding:2rem 1.5rem 1.5rem;
+  display:flex;align-items:center;justify-content:center;
+  min-height:260px;
+  overflow:hidden;
+}
+
+/* colored blob behind shirt */
+.visual-blob{
+  position:absolute;
+  width:200px;height:200px;border-radius:50%;
+  filter:blur(60px);opacity:.25;
+  pointer-events:none;
+  animation:blobPulse 4s ease-in-out infinite;
+}
+@keyframes blobPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+/* the shirt SVG mockup */
+.shirt-wrap{
+  position:relative;z-index:1;
+  width:160px;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,.8));
+  transition:transform .35s ease;
+}
+.pcard:hover .shirt-wrap{transform:translateY(-8px) scale(1.04)}
+
+/* print on shirt */
+.shirt-print{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  z-index:2;
+  text-align:center;
+  pointer-events:none;
+  transition:transform .35s ease;
+}
+.pcard:hover .shirt-print{transform:translate(-50%,-55%)}
+
+/* hover overlay */
+.pcard-hover{
+  position:absolute;inset:0;z-index:3;
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 55%);
+  opacity:0;transition:opacity .25s;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:1.2rem;
+}
+.pcard:hover .pcard-hover{opacity:1}
+.hover-wa{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--wa);color:#fff;
+  font-weight:800;font-size:.85rem;
+  padding:.6rem 1.4rem;border-radius:50px;
+  transform:translateY(10px);transition:transform .25s .05s;
+}
+.pcard:hover .hover-wa{transform:translateY(0)}
+
+/* badges */
+.pcard-badge{
+  position:absolute;top:1rem;left:1rem;z-index:4;
+  font-size:.62rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;
+  padding:.25rem .65rem;border-radius:4px;
+  transform:rotate(-3deg);
+}
+.pb-hot{background:var(--pink);color:#fff}
+.pb-new{background:var(--lime);color:#000}
+.pb-sale{background:var(--orange);color:#fff}
+
+.pcard-price{
+  position:absolute;top:1rem;right:1rem;z-index:4;
+  background:#000;border:1px solid rgba(255,255,255,.12);
+  font-weight:900;font-size:.88rem;
+  padding:.28rem .65rem;border-radius:6px;
+  color:var(--lime);
+}
+
+/* card body */
+.pcard-body{
+  padding:1rem 1.2rem 1.3rem;
+  border-top:1px solid rgba(255,255,255,.06);
+  flex:1;display:flex;flex-direction:column;gap:.5rem;
+}
+.pcard-name{font-weight:800;font-size:.98rem}
+.pcard-desc{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.6;flex:1}
+.pcard-tags{display:flex;gap:.35rem;flex-wrap:wrap}
+.ptag{
+  font-size:.65rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  padding:.15rem .55rem;border-radius:4px;
+  color:rgba(255,255,255,.4);
+}
+.pcard-foot{display:flex;gap:.5rem;margin-top:.3rem}
+.f-wa{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;
+  background:var(--wa);color:#fff;
+  font-weight:800;font-size:.8rem;
+  padding:.6rem;border-radius:8px;
+  transition:filter .2s;
+}
+.f-wa:hover{filter:brightness(1.1)}
+.f-info{
+  width:38px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;cursor:pointer;font-size:.95rem;
+  transition:background .2s;
+}
+.f-info:hover{background:rgba(255,255,255,.12)}
+
+/* ════════════════════════════════════════════
+   FILTER CHIPS
+════════════════════════════════════════════ */
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.chip{
+  font-size:.78rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  padding:.4rem 1rem;border-radius:4px;
+  border:1px solid rgba(255,255,255,.12);
+  background:transparent;color:rgba(255,255,255,.45);
+  cursor:pointer;font-family:inherit;
+  transition:all .15s;
+}
+.chip:hover{border-color:var(--lime);color:var(--lime)}
+.chip.on{background:var(--lime);border-color:var(--lime);color:#000}
+
+/* ════════════════════════════════════════════
+   CUSTOM PRINT SECTION
+════════════════════════════════════════════ */
+.custom-sec{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;overflow:hidden;
+}
+@media(max-width:680px){.custom-sec{grid-template-columns:1fr}}
+
+.custom-left{
+  background:#0a0a0a;
+  padding:3rem 2rem;
+  display:flex;flex-direction:column;justify-content:center;gap:1.2rem;
+}
+.custom-left h2{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2rem,5vw,3.5rem);letter-spacing:2px;line-height:1;
+}
+.custom-left h2 span{color:var(--lime)}
+.custom-left p{font-size:.9rem;color:rgba(255,255,255,.45);line-height:1.7}
+
+.custom-right{
+  background:#0d0d0d;
+  padding:3rem 2rem;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.custom-right::before{
+  content:'';position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(204,255,0,.15),transparent 70%);
+  animation:blobPulse 5s ease-in-out infinite;
+}
+.custom-shirt-stack{
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+}
+.custom-shirt-stack .shirt-shadow{
+  position:absolute;
+  width:130px;
+  opacity:.4;
+  filter:drop-shadow(0 10px 30px rgba(0,0,0,.9));
+}
+.custom-shirt-stack .shirt-shadow:nth-child(1){transform:rotate(-15deg) translate(-40px,10px)}
+.custom-shirt-stack .shirt-shadow:nth-child(2){transform:rotate(15deg) translate(40px,10px)}
+.custom-shirt-stack .shirt-main{
+  position:relative;z-index:2;
+  width:150px;
+  filter:drop-shadow(0 20px 50px rgba(204,255,0,.2));
+  animation:floatMain 4s ease-in-out infinite;
+}
+@keyframes floatMain{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ════════════════════════════════════════════
+   STEPS
+════════════════════════════════════════════ */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden}
+.step{
+  background:#000;padding:2rem 1.5rem;
+  position:relative;overflow:hidden;
+  transition:background .2s;
+}
+.step:hover{background:#0a0a0a}
+.step-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:5rem;line-height:1;
+  color:rgba(255,255,255,.04);
+  position:absolute;top:.5rem;right:1rem;
+  pointer-events:none;
+  letter-spacing:-2px;
+}
+.step-icon{font-size:1.8rem;margin-bottom:1rem}
+.step h3{font-weight:800;font-size:.95rem;margin-bottom:.4rem}
+.step p{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.6}
+.step-bar{
+  width:40px;height:3px;border-radius:2px;
+  background:var(--lime);margin-top:1rem;
+}
+
+/* ════════════════════════════════════════════
+   REVIEWS
+════════════════════════════════════════════ */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden}
+.rev{
+  background:#000;padding:1.6rem;
+  transition:background .2s;
+}
+.rev:hover{background:#0a0a0a}
+.rev-stars{color:var(--lime);letter-spacing:3px;font-size:.85rem;margin-bottom:.8rem}
+.rev-text{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.7;font-style:italic;margin-bottom:1rem}
+.rev-who{display:flex;align-items:center;gap:.7rem}
+.rev-av{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.85rem;color:#000;
+}
+.rev-name{font-weight:700;font-size:.85rem}
+.rev-loc{font-size:.72rem;color:rgba(255,255,255,.35)}
+
+/* ════════════════════════════════════════════
+   CONTACT
+════════════════════════════════════════════ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden}
+@media(max-width:640px){.contact-grid{grid-template-columns:1fr}}
+
+.cinfo{background:#000;padding:2rem 1.5rem;display:flex;flex-direction:column;gap:1.4rem}
+.cinfo-row{display:flex;gap:1rem;align-items:flex-start}
+.cinfo-icon{
+  width:40px;height:40px;border-radius:8px;flex-shrink:0;
+  background:rgba(204,255,0,.08);border:1px solid rgba(204,255,0,.15);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.cinfo-label{font-size:.68rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--lime);margin-bottom:.2rem}
+.cinfo-val{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.6}
+
+.cwa{
+  background:var(--wa);padding:2rem 1.5rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1rem;text-align:center;
+}
+.cwa-icon{font-size:3.5rem}
+.cwa h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:#fff}
+.cwa p{font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.6;max-width:280px}
+.cwa a{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:#fff;color:#128c3f;
+  font-weight:900;font-size:.9rem;
+  padding:.7rem 1.8rem;border-radius:50px;
+  box-shadow:0 4px 20px rgba(0,0,0,.2);
+  transition:transform .2s,box-shadow .2s;
+}
+.cwa a:hover{transform:scale(1.05)}
+
+/* payment */
+.pay-pills{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+.ppill{font-size:.72rem;font-weight:700;padding:.25rem .65rem;border-radius:4px;background:rgba(204,255,0,.08);border:1px solid rgba(204,255,0,.15);color:rgba(255,255,255,.5)}
+
+/* ════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════ */
+footer{
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:2rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;color:var(--lime)}
+.f-copy{font-size:.75rem;color:rgba(255,255,255,.25)}
+
+/* ════════════════════════════════════════════
+   FLOATING WA
+════════════════════════════════════════════ */
+.fwa{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:800;
+  width:54px;height:54px;border-radius:50%;
+  background:var(--wa);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+  box-shadow:0 0 0 0 rgba(37,211,102,.5);
+  animation:waPing 2.5s ease-in-out infinite;
+}
+@keyframes waPing{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 0 0 14px rgba(37,211,102,0)}}
+
+/* ════════════════════════════════════════════
+   DETAIL DRAWER
+════════════════════════════════════════════ */
+.backdrop{
+  position:fixed;inset:0;z-index:600;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.backdrop.open{display:flex}
+.drawer{
+  background:#0d0d0d;border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:2rem;
+  width:100%;max-width:400px;
+  position:relative;
+  animation:drawerIn .25s ease;
+}
+@keyframes drawerIn{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.d-close{
+  position:absolute;top:1rem;right:1rem;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.5);border-radius:50%;
+  width:30px;height:30px;cursor:pointer;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.d-close:hover{background:rgba(255,0,102,.2);color:var(--pink)}
+.d-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:1px;margin-bottom:.5rem}
+.d-desc{font-size:.85rem;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:.8rem}
+.d-price{
+  font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:1px;
+  color:var(--lime);margin-bottom:1.2rem;
+}
+.d-wa{
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  background:var(--wa);color:#fff;font-weight:800;
+  padding:.8rem;border-radius:10px;width:100%;font-size:.95rem;
+  transition:filter .2s;
+}
+.d-wa:hover{filter:brightness(1.1)}
+
+/* ════════════════════════════════════════════
+   UTILS
+════════════════════════════════════════════ */
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="nav">
+  <div class="nav-logo">AuraFrags</div>
+  <a class="nav-order" href="https://wa.me/923XXXXXXXXX?text=Hi!%20I%20want%20to%20order%20a%20T-shirt%20%F0%9F%91%95" target="_blank">
+    💬 Order Now
+  </a>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+
+  <!-- floating ghost shirt silhouettes in background -->
+  <div class="bg-shirts">
+
+    <!-- shirt 1 — lime -->
+    <div class="bs bs-1">
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#ccff00"/>
+      </svg>
+    </div>
+
+    <!-- shirt 2 — pink -->
+    <div class="bs bs-2">
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#ff0066"/>
+      </svg>
+    </div>
+
+    <!-- shirt 3 — orange -->
+    <div class="bs bs-3">
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#ff6600"/>
+      </svg>
+    </div>
+
+    <!-- shirt 4 — blue -->
+    <div class="bs bs-4">
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#00aaff"/>
+      </svg>
+    </div>
+
+    <!-- shirt 5 — purple -->
+    <div class="bs bs-5">
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#9b5de5"/>
+      </svg>
+    </div>
+
+    <!-- shirt 6 — white -->
+    <div class="bs bs-6">
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#ffffff"/>
+      </svg>
+    </div>
+
+  </div>
+
+  <div class="hero-glow"></div>
+
+  <div class="hero-sticker">🔥 Fresh Drops Available Now</div>
+
+  <h1 class="hero-h">
+    <div class="glitch" data-text="WEAR">WEAR</div><br/>
+    <span class="lime">YOUR</span><br/>
+    <div class="glitch" data-text="VIBE">VIBE</div>
+  </h1>
+
+  <p class="hero-sub">
+    Custom printed tees for the ones who don't follow trends — they set them.
+    Browse. Pick. Order in 10 seconds. 🫡
+  </p>
+
+  <div class="hero-ctas">
+    <a class="btn-lime" href="#designs">👕 Shop Now</a>
+    <a class="btn-outline" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20to%20print%20my%20custom%20design!" target="_blank">🎨 Custom Print</a>
+  </div>
+
+  <div class="scroll-arrow">↓</div>
+</section>
+
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marquee-outer">
+  <div class="marquee-inner">
+    <span class="m-item">🔥 100% Cotton</span><span class="m-sep">✦</span>
+    <span class="m-item">⚡ 48hr Delivery</span><span class="m-sep">✦</span>
+    <span class="m-item">💸 Cash on Delivery</span><span class="m-sep">✦</span>
+    <span class="m-item">🎨 Any Design Printed</span><span class="m-sep">✦</span>
+    <span class="m-item">📦 Ships Nationwide</span><span class="m-sep">✦</span>
+    <span class="m-item">👕 Sizes S to XXL</span><span class="m-sep">✦</span>
+    <span class="m-item">✅ No Min Order</span><span class="m-sep">✦</span>
+    <span class="m-item">🔥 100% Cotton</span><span class="m-sep">✦</span>
+    <span class="m-item">⚡ 48hr Delivery</span><span class="m-sep">✦</span>
+    <span class="m-item">💸 Cash on Delivery</span><span class="m-sep">✦</span>
+    <span class="m-item">🎨 Any Design Printed</span><span class="m-sep">✦</span>
+    <span class="m-item">📦 Ships Nationwide</span><span class="m-sep">✦</span>
+    <span class="m-item">👕 Sizes S to XXL</span><span class="m-sep">✦</span>
+    <span class="m-item">✅ No Min Order</span><span class="m-sep">✦</span>
+  </div>
+</div>
+
+<!-- ══════════════ PRODUCTS ══════════════ -->
+<div class="wrap" id="designs">
+  <div class="reveal">
+    <div class="s-tag">The Collection</div>
+    <div class="s-title">PICK YOUR FIT 🔥</div>
+    <div class="s-sub">Hover on any tee → tap Order → done. No cap.</div>
+  </div>
+
+  <div class="chips reveal">
+    <button class="chip on" onclick="filterP('all',this)">All</button>
+    <button class="chip" onclick="filterP('graphic',this)">Graphic</button>
+    <button class="chip" onclick="filterP('plain',this)">Plain</button>
+    <button class="chip" onclick="filterP('quote',this)">Quote</button>
+    <button class="chip" onclick="filterP('couple',this)">Couple</button>
+    <button class="chip" onclick="filterP('custom',this)">Custom</button>
+  </div>
+
+  <div class="pgrid reveal" id="pgrid">
+
+    <!-- ━━━ CARD 1 — STREETWEAR ━━━ -->
+    <div class="pcard" data-cat="graphic">
+      <div class="pcard-visual">
+        <div class="visual-blob" style="background:#ccff00"></div>
+        <div class="shirt-wrap">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#1a1a1a" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          </svg>
+          <!-- shirt print design -->
+          <div class="shirt-print" style="margin-top:30px">
+            <div style="font-size:2.5rem;line-height:1">🌆</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:.7rem;letter-spacing:3px;color:rgba(204,255,0,.8);margin-top:4px">CITY NEVER SLEEPS</div>
+          </div>
+        </div>
+        <div class="pcard-hover">
+          <a class="hover-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20the%20City%20Graphic%20Tee!" target="_blank">📲 WhatsApp Order</a>
+        </div>
+        <span class="pcard-badge pb-hot">HOT</span>
+        <span class="pcard-price" style="color:#ccff00">Rs. 950</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">City Graphic Oversized</div>
+        <div class="pcard-desc">Drop-shoulder cut, Black &amp; Cement. Hits different on the street.</div>
+        <div class="pcard-tags"><span class="ptag">Graphic</span><span class="ptag">Oversized</span><span class="ptag">Unisex</span></div>
+        <div class="pcard-foot">
+          <a class="f-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20the%20City%20Graphic%20Tee!" target="_blank">📲 Order</a>
+          <button class="f-info" onclick="openD('City Graphic Oversized','Drop-shoulder oversized cut. 180 GSM bio-washed cotton. Available in Black and Cement. Sizes S to XXL.','Rs. 950','City%20Graphic%20Oversized')">ℹ️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━ CARD 2 — URDU QUOTE ━━━ -->
+    <div class="pcard" data-cat="quote">
+      <div class="pcard-visual">
+        <div class="visual-blob" style="background:#ff0066"></div>
+        <div class="shirt-wrap">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#1f0010" stroke="rgba(255,0,102,0.2)" stroke-width="1"/>
+          </svg>
+          <div class="shirt-print" style="margin-top:35px">
+            <div style="font-size:.85rem;font-weight:900;letter-spacing:1px;color:#ff6699;text-align:center;line-height:1.4">اپنی دھن<br/>میں مگن</div>
+          </div>
+        </div>
+        <div class="pcard-hover">
+          <a class="hover-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20the%20Urdu%20Quote%20Tee!" target="_blank">📲 WhatsApp Order</a>
+        </div>
+        <span class="pcard-badge pb-new">NEW</span>
+        <span class="pcard-price" style="color:#ff6699">Rs. 800</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Urdu Calligraphy Tee</div>
+        <div class="pcard-desc">Beautiful Urdu poetry on black cotton. Fade-proof ink. Multiple quotes available.</div>
+        <div class="pcard-tags"><span class="ptag">Urdu</span><span class="ptag">Quote</span><span class="ptag">Unisex</span></div>
+        <div class="pcard-foot">
+          <a class="f-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20the%20Urdu%20Quote%20Tee!" target="_blank">📲 Order</a>
+          <button class="f-info" onclick="openD('Urdu Calligraphy Tee','Fade-proof Urdu calligraphy on soft black cotton. Multiple quote options available — ask on WhatsApp to see the full catalog.','Rs. 800','Urdu%20Calligraphy%20Tee')">ℹ️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━ CARD 3 — PLAIN ━━━ -->
+    <div class="pcard" data-cat="plain">
+      <div class="pcard-visual">
+        <div class="visual-blob" style="background:#00aaff"></div>
+        <div class="shirt-wrap">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="plg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#003366"/>
+                <stop offset="100%" stop-color="#001a33"/>
+              </linearGradient>
+            </defs>
+            <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="url(#plg)" stroke="rgba(0,170,255,0.2)" stroke-width="1"/>
+          </svg>
+          <div class="shirt-print" style="margin-top:40px">
+            <div style="font-size:.55rem;font-weight:900;letter-spacing:4px;color:rgba(0,170,255,.5);text-transform:uppercase">Premium</div>
+            <div style="font-size:.55rem;font-weight:900;letter-spacing:4px;color:rgba(0,170,255,.5);text-transform:uppercase">Cotton</div>
+          </div>
+        </div>
+        <div class="pcard-hover">
+          <a class="hover-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20a%20Plain%20Solid%20Tee!" target="_blank">📲 WhatsApp Order</a>
+        </div>
+        <span class="pcard-price" style="color:#66ccff">Rs. 650</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Premium Solid Tee</div>
+        <div class="pcard-desc">180 GSM bio-washed round-neck. 20+ colors — just tell us what you want.</div>
+        <div class="pcard-tags"><span class="ptag">Plain</span><span class="ptag">20+ Colors</span><span class="ptag">S–XXL</span></div>
+        <div class="pcard-foot">
+          <a class="f-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20a%20Plain%20Solid%20Tee!" target="_blank">📲 Order</a>
+          <button class="f-info" onclick="openD('Premium Solid Tee','180 GSM bio-washed round-neck cotton. 20+ colors: Black, White, Maroon, Navy, Olive, Grey, Pink, Mustard, Peach and more. Tell us your color choice.','Rs. 650','Plain%20Solid%20Tee')">ℹ️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━ CARD 4 — FLAME ━━━ -->
+    <div class="pcard" data-cat="graphic">
+      <div class="pcard-visual">
+        <div class="visual-blob" style="background:#ff6600"></div>
+        <div class="shirt-wrap">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#1a0800" stroke="rgba(255,102,0,0.2)" stroke-width="1"/>
+          </svg>
+          <div class="shirt-print" style="margin-top:25px">
+            <div style="font-size:2.8rem;line-height:1">🔥</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:.65rem;letter-spacing:3px;color:rgba(255,102,0,.8);margin-top:4px">NO DAYS OFF</div>
+          </div>
+        </div>
+        <div class="pcard-hover">
+          <a class="hover-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20the%20Flame%20Tee!" target="_blank">📲 WhatsApp Order</a>
+        </div>
+        <span class="pcard-badge pb-hot">HOT</span>
+        <span class="pcard-price" style="color:#ff9944">Rs. 950</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Flame Tee "No Days Off"</div>
+        <div class="pcard-desc">Bestseller. Oversized flame graphic. Available in Black &amp; White. Pure fire 🔥</div>
+        <div class="pcard-tags"><span class="ptag">Trending</span><span class="ptag">Graphic</span><span class="ptag">Oversized</span></div>
+        <div class="pcard-foot">
+          <a class="f-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20the%20Flame%20Tee!" target="_blank">📲 Order</a>
+          <button class="f-info" onclick="openD('Flame Tee — No Days Off','Bestseller flame-print on 180 GSM cotton. Regular and oversized drop-shoulder cut available. Black and White variants. Sizes S to XXL.','Rs. 950','Flame%20Tee')">ℹ️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━ CARD 5 — COUPLE ━━━ -->
+    <div class="pcard" data-cat="couple">
+      <div class="pcard-visual">
+        <div class="visual-blob" style="background:#9b5de5"></div>
+        <div class="shirt-wrap">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#12001f" stroke="rgba(155,93,229,0.2)" stroke-width="1"/>
+          </svg>
+          <div class="shirt-print" style="margin-top:30px">
+            <div style="font-size:2rem;line-height:1">💜</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:.6rem;letter-spacing:3px;color:rgba(155,93,229,.8);margin-top:4px">HIS &amp; HERS</div>
+          </div>
+        </div>
+        <div class="pcard-hover">
+          <a class="hover-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20the%20Couple%20Set!" target="_blank">📲 WhatsApp Order</a>
+        </div>
+        <span class="pcard-badge pb-new">NEW</span>
+        <span class="pcard-price" style="color:#cc99ff">Rs. 1,500</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Couple Matching Set 💜</div>
+        <div class="pcard-desc">His &amp; Hers tees. Perfect anniversary gift, trip fit, or Eid surprise. Set of 2.</div>
+        <div class="pcard-tags"><span class="ptag">Couple</span><span class="ptag">Gift</span><span class="ptag">Set of 2</span></div>
+        <div class="pcard-foot">
+          <a class="f-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20the%20Couple%20Set!" target="_blank">📲 Order</a>
+          <button class="f-info" onclick="openD('Couple Matching Set','Set of 2 matching T-shirts. Choose design, sizes &amp; colors on WhatsApp. Great as an anniversary or Eid gift. Full set of 2 pieces.','Rs. 1,500 (Set of 2)','Couple%20Matching%20Set')">ℹ️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━ CARD 6 — CUSTOM ━━━ -->
+    <div class="pcard" data-cat="custom">
+      <div class="pcard-visual" style="background:linear-gradient(145deg,#0a0a0a,#111)">
+        <div class="visual-blob" style="background:#ccff00"></div>
+        <div class="shirt-wrap">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1a1a00"/>
+                <stop offset="100%" stop-color="#0a0f00"/>
+              </linearGradient>
+            </defs>
+            <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="url(#cg)" stroke="rgba(204,255,0,0.3)" stroke-width="1.5"/>
+          </svg>
+          <div class="shirt-print" style="margin-top:30px">
+            <div style="font-size:2rem">🎨</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:.6rem;letter-spacing:3px;color:rgba(204,255,0,.8);margin-top:4px">YOUR DESIGN</div>
+          </div>
+        </div>
+        <div class="pcard-hover">
+          <a class="hover-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20to%20print%20my%20custom%20design!" target="_blank">📲 Send Your Design</a>
+        </div>
+        <span class="pcard-badge" style="background:var(--lime);color:#000;transform:rotate(-3deg)">CUSTOM</span>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">Your Own Design 🎨</div>
+        <div class="pcard-desc">Your logo, photo, artwork — we print it. 1 piece minimum. No limits, no cap.</div>
+        <div class="pcard-tags"><span class="ptag">Custom</span><span class="ptag">1 Piece OK</span><span class="ptag">Any Idea</span></div>
+        <div class="pcard-foot">
+          <a class="f-wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20to%20print%20my%20custom%20design!" target="_blank">📲 Send Design</a>
+          <button class="f-info" onclick="openD('Custom Design Print','Send us your design file (PNG, JPG, PDF) on WhatsApp. We will confirm the price based on print size and quantity. Minimum order: just 1 piece!','Price on request','I%20want%20to%20print%20my%20custom%20design')">ℹ️</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /pgrid -->
+</div>
+
+<!-- ══════════════ CUSTOM PRINT SECTION ══════════════ -->
+<div class="wrap reveal" style="padding-top:0">
+  <div class="custom-sec">
+    <div class="custom-left">
+      <div class="s-tag">Custom Orders</div>
+      <h2>GOT YOUR<br/><span>OWN DESIGN?</span></h2>
+      <p>Send us any image, logo or artwork on WhatsApp. We'll print it on premium cotton. Minimum 1 piece — no batch required.</p>
+      <a class="btn-lime" style="align-self:flex-start" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20to%20print%20my%20custom%20design!" target="_blank">
+        📲 WhatsApp Your Design
+      </a>
+    </div>
+    <div class="custom-right">
+      <div class="custom-shirt-stack">
+        <!-- shirt left (pink) -->
+        <svg class="shirt-shadow" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+          <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#ff0066"/>
+        </svg>
+        <!-- shirt right (blue) -->
+        <svg class="shirt-shadow" style="transform:rotate(15deg) translate(40px,10px)" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+          <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#00aaff"/>
+        </svg>
+        <!-- shirt center (lime) -->
+        <svg class="shirt-main" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+          <path d="M75,15 C62,17 35,32 6,65 L35,80 L35,215 L165,215 L165,80 L194,65 C165,32 138,17 125,15 Q100,38 75,15 Z" fill="#ccff00"/>
+          <text x="100" y="130" text-anchor="middle" fill="#000" font-size="30" font-family="Arial">🎨</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<div class="wrap reveal">
+  <div class="s-tag">Process</div>
+  <div class="s-title">4 STEPS. THAT'S IT.</div>
+  <div class="s-sub">No app. No signup. Just WhatsApp and you're done fr.</div>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <h3>Browse &amp; Pick</h3>
+      <p>Scroll through the gallery. Pick the design that hits your vibe.</p>
+      <div class="step-bar"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">📲</div>
+      <h3>Tap Order</h3>
+      <p>Hit the WhatsApp button — your order is pre-typed, just send it.</p>
+      <div class="step-bar" style="background:var(--pink)"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">✅</div>
+      <h3>Confirm Details</h3>
+      <p>Tell us size, color &amp; address. We confirm and start printing immediately.</p>
+      <div class="step-bar" style="background:var(--orange)"></div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚀</div>
+      <h3>It's at Your Door</h3>
+      <p>Delivered in 48 hours. Cash on Delivery available. Nationwide.</p>
+      <div class="step-bar" style="background:var(--blue)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ REVIEWS ══════════════ -->
+<div class="wrap reveal" style="padding-top:0">
+  <div class="s-tag">Reviews</div>
+  <div class="s-title">REAL TALK ❤️</div>
+  <div class="s-sub">From real customers. No paid reviews, no cap.</div>
+  <div class="reviews-grid">
+    <div class="rev">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Yaar quality is deadass amazing. Ordered for my whole squad, everyone was impressed. Bilkul as expected."</div>
+      <div class="rev-who">
+        <div class="rev-av" style="background:var(--lime)">A</div>
+        <div><div class="rev-name">Ahmed K.</div><div class="rev-loc">Lahore</div></div>
+      </div>
+    </div>
+    <div class="rev">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Ordered couple tees for anniversary. Delivery was super fast, packaging was beautiful. It's giving 🔥. Will order again!"</div>
+      <div class="rev-who">
+        <div class="rev-av" style="background:var(--pink)">S</div>
+        <div><div class="rev-name">Sara M.</div><div class="rev-loc">Karachi</div></div>
+      </div>
+    </div>
+    <div class="rev">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Sent my company logo — they printed 15 pieces and it looked so clean. My team was shook. Very professional!"</div>
+      <div class="rev-who">
+        <div class="rev-av" style="background:var(--blue)">Z</div>
+        <div><div class="rev-name">Zain R.</div><div class="rev-loc">Islamabad</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<div class="wrap reveal" id="contact" style="padding-top:0">
+  <div class="s-tag">Contact</div>
+  <div class="s-title">LET'S TALK 👋</div>
+  <div class="s-sub">We reply fast — usually within minutes. Slide in.</div>
+  <div class="contact-grid">
+    <div class="cinfo">
+      <div class="cinfo-row">
+        <div class="cinfo-icon">📱</div>
+        <div>
+          <div class="cinfo-label">WhatsApp / Phone</div>
+          <div class="cinfo-val"><strong style="color:#fff">0300-XXXXXXX</strong></div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">🕐</div>
+        <div>
+          <div class="cinfo-label">Working Hours</div>
+          <div class="cinfo-val">Mon – Sat &nbsp;·&nbsp; 9 AM – 9 PM</div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">🚚</div>
+        <div>
+          <div class="cinfo-label">Delivery</div>
+          <div class="cinfo-val">Nationwide · TCS &amp; Leopard Courier<br/>Cash on Delivery available</div>
+        </div>
+      </div>
+      <div class="cinfo-row">
+        <div class="cinfo-icon">📍</div>
+        <div>
+          <div class="cinfo-label">Based In</div>
+          <div class="cinfo-val">[Your City], Pakistan 🇵🇰</div>
+        </div>
+      </div>
+      <div>
+        <div class="cinfo-label" style="margin-bottom:.6rem">Payment</div>
+        <div class="pay-pills">
+          <span class="ppill">Cash on Delivery</span>
+          <span class="ppill">EasyPaisa</span>
+          <span class="ppill">JazzCash</span>
+          <span class="ppill">Bank Transfer</span>
+        </div>
+      </div>
+    </div>
+    <div class="cwa">
+      <div class="cwa-icon">💬</div>
+      <h3>HIT US ON WHATSAPP</h3>
+      <p>Ask anything — size guide, colors, custom prints, bulk orders. We're online and we reply fast.</p>
+      <a href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20to%20order%20a%20T-shirt!" target="_blank">💬 Start Chat Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="f-logo">AuraFrags</div>
+  <div class="f-copy">© 2026 AuraFrags · Custom T-Shirt Printing · Pakistan 🇵🇰</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="fwa" href="https://wa.me/923XXXXXXXXX?text=Hi!%20I%20want%20to%20order!" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- ══════════════ DRAWER ══════════════ -->
+<div class="backdrop" id="bd" onclick="closeD(event)">
+  <div class="drawer">
+    <button class="d-close" onclick="closeD()">✕</button>
+    <div class="d-name" id="dn"></div>
+    <div class="d-desc" id="dd"></div>
+    <div class="d-price" id="dp"></div>
+    <a class="d-wa" id="dw" href="#" target="_blank">📲 Order on WhatsApp</a>
+  </div>
+</div>
+
+<!-- ══════════════ SCRIPTS ══════════════ -->
+<script>
+/* filter */
+function filterP(cat,btn){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('#pgrid .pcard').forEach(c=>{
+    c.style.display=(cat==='all'||c.dataset.cat===cat)?'flex':'none';
+  });
+}
+
+/* drawer */
+function openD(name,desc,price,slug){
+  document.getElementById('dn').textContent=name;
+  document.getElementById('dd').textContent=desc;
+  document.getElementById('dp').textContent=price;
+  document.getElementById('dw').href='https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20to%20order%20'+slug+'!';
+  document.getElementById('bd').classList.add('open');
+}
+function closeD(e){
+  if(!e||e.target===document.getElementById('bd'))
+    document.getElementById('bd').classList.remove('open');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeD()});
+
+/* scroll reveal */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(el=>{if(el.isIntersecting)el.target.classList.add('on')});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>
