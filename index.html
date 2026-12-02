@@ -256,8 +256,25 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:2rem 1.5rem;display:fl
   display:inline-flex;align-items:center;gap:.4rem;
   background:rgba(204,255,0,.1);border:1px solid rgba(204,255,0,.2);
   color:var(--lime);font-weight:800;font-size:.8rem;
-  padding:.3rem .9rem;border-radius:50px;margin-bottom:1.5rem;
+  padding:.3rem .9rem;border-radius:50px;margin-bottom:1.2rem;
 }
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.fbtn{
+  font-size:.76rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  padding:.45rem 1rem;border-radius:50px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.04);color:rgba(255,255,255,.65);
+  cursor:pointer;font-family:inherit;transition:all .15s;
+}
+.fbtn:hover{border-color:var(--lime);color:var(--lime)}
+.fbtn.on{background:var(--lime);border-color:var(--lime);color:#000}
+.gcard-bg{
+  position:absolute;top:.6rem;right:.6rem;
+  font-size:.65rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  padding:.18rem .5rem;border-radius:4px;z-index:2;
+}
+.gcard-bg.blk{background:rgba(0,0,0,.78);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.gcard-bg.wht{background:rgba(255,255,255,.92);color:#000}
 </style>
 </head>
 <body>
@@ -271,20 +288,20 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:2rem 1.5rem;display:fl
 <!-- HERO — real designs as background collage -->
 <section class="hero">
   <div class="hero-bg">
-    <img src="images/design-47.jpg" alt=""/><img src="images/design-48.jpg" alt=""/><img src="images/design-51.jpg" alt=""/><img src="images/design-37.jpg" alt=""/><img src="images/design-20.jpg" alt=""/>
-    <img src="images/design-23.jpg" alt=""/><img src="images/design-21.jpg" alt=""/><img src="images/design-05.jpg" alt=""/><img src="images/design-52.jpg" alt=""/><img src="images/design-36.jpg" alt=""/>
-    <img src="images/design-53.jpg" alt=""/><img src="images/design-34.jpg" alt=""/><img src="images/design-45.jpg" alt=""/><img src="images/design-06.jpg" alt=""/><img src="images/design-50.jpg" alt=""/>
+    <img src="images/design-04.jpg" alt=""/><img src="images/design-18.jpg" alt=""/><img src="images/design-20.jpg" alt=""/><img src="images/design-24.jpg" alt=""/><img src="images/design-38.jpg" alt=""/>
+    <img src="images/design-23.jpg" alt=""/><img src="images/design-21.jpg" alt=""/><img src="images/design-39.jpg" alt=""/><img src="images/design-52.jpg" alt=""/><img src="images/design-36.jpg" alt=""/>
+    <img src="images/design-53.jpg" alt=""/><img src="images/design-40.jpg" alt=""/><img src="images/design-45.jpg" alt=""/><img src="images/design-49.jpg" alt=""/><img src="images/design-50.jpg" alt=""/>
   </div>
   <div class="hero-glow"></div>
-  <div class="hero-sticker">🔥 Peaky Blinders Collection — 54 Designs</div>
+  <div class="hero-sticker">🔥 Peaky Blinders Collection — 29 Print-Ready Designs</div>
   <h1>
     <div class="glitch" data-text="BY ORDER">BY ORDER</div><br/>
     <span class="lime">OF THE</span><br/>
     <div class="glitch" data-text="PEAKY BLINDERS">PEAKY BLINDERS</div>
   </h1>
-  <p class="hero-sub">Exclusive Peaky Blinders printed tees. Premium cotton. Browse the full collection, pick your design, order in 10 seconds via WhatsApp. 🫡</p>
+  <p class="hero-sub">Exclusive Peaky Blinders printed tees for Black &amp; White shirts. Premium cotton. Pick your design and order in 10 seconds via WhatsApp. 🫡</p>
   <div class="hero-ctas">
-    <a class="btn-lime" href="#gallery">👕 Browse 54 Designs</a>
+    <a class="btn-lime" href="#gallery">👕 Browse 29 Designs</a>
     <a class="btn-out" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20print%20my%20own%20custom%20design!" target="_blank">🎨 Custom Print</a>
   </div>
   <div class="scroll-arrow">↓</div>
@@ -315,66 +332,16 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:2rem 1.5rem;display:fl
   <div class="reveal">
     <div class="s-tag">The Collection</div>
     <div class="s-title">PEAKY BLINDERS GALLERY 🔥</div>
-    <div class="s-sub">Tap any design to see it full size → then order instantly on WhatsApp</div>
-    <div class="gallery-count">👕 54 Designs Available</div>
+    <div class="s-sub">Print-ready designs for Black &amp; White tees · Tap any design to zoom &amp; order on WhatsApp</div>
+    <div class="gallery-count">👕 29 Print-Ready Designs</div>
+    <div class="filters">
+      <button class="fbtn on" onclick="setFilter('all',this)">All (29)</button>
+      <button class="fbtn" onclick="setFilter('black',this)">🖤 Black Tee (26)</button>
+      <button class="fbtn" onclick="setFilter('white',this)">🤍 White Tee (3)</button>
+    </div>
   </div>
 
-  <div class="gallery reveal" id="gal">
-    <div class="gcard" onclick="openLB(0)"><img src="images/design-01.jpg" alt="Design 01" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#01</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2301!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(1)"><img src="images/design-02.jpg" alt="Design 02" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#02</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2302!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(2)"><img src="images/design-03.jpg" alt="Design 03" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#03</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2303!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(3)"><img src="images/design-04.jpg" alt="Design 04" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#04</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2304!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(4)"><img src="images/design-05.jpg" alt="Design 05" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#05</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2305!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(5)"><img src="images/design-06.jpg" alt="Design 06" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#06</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2306!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(6)"><img src="images/design-07.jpg" alt="Design 07" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#07</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2307!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(7)"><img src="images/design-08.jpg" alt="Design 08" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#08</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2308!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(8)"><img src="images/design-09.jpg" alt="Design 09" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#09</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2309!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(9)"><img src="images/design-10.jpg" alt="Design 10" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#10</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2310!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(10)"><img src="images/design-11.jpg" alt="Design 11" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#11</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2311!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(11)"><img src="images/design-12.jpg" alt="Design 12" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#12</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2312!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(12)"><img src="images/design-13.jpg" alt="Design 13" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#13</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2313!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(13)"><img src="images/design-14.jpg" alt="Design 14" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#14</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2314!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(14)"><img src="images/design-15.jpg" alt="Design 15" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#15</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2315!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(15)"><img src="images/design-16.jpg" alt="Design 16" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#16</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2316!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(16)"><img src="images/design-17.jpg" alt="Design 17" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#17</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2317!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(17)"><img src="images/design-18.jpg" alt="Design 18" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#18</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2318!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(18)"><img src="images/design-19.jpg" alt="Design 19" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#19</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2319!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(19)"><img src="images/design-20.jpg" alt="Design 20" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#20</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2320!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(20)"><img src="images/design-21.jpg" alt="Design 21" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#21</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2321!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(21)"><img src="images/design-22.jpg" alt="Design 22" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#22</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2322!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(22)"><img src="images/design-23.jpg" alt="Design 23" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#23</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2323!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(23)"><img src="images/design-24.jpg" alt="Design 24" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#24</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2324!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(24)"><img src="images/design-25.jpg" alt="Design 25" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#25</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2325!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(25)"><img src="images/design-26.jpg" alt="Design 26" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#26</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2326!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(26)"><img src="images/design-27.jpg" alt="Design 27" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#27</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2327!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(27)"><img src="images/design-28.jpg" alt="Design 28" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#28</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2328!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(28)"><img src="images/design-29.jpg" alt="Design 29" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#29</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2329!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(29)"><img src="images/design-30.jpg" alt="Design 30" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#30</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2330!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(30)"><img src="images/design-31.jpg" alt="Design 31" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#31</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2331!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(31)"><img src="images/design-32.jpg" alt="Design 32" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#32</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2332!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(32)"><img src="images/design-33.jpg" alt="Design 33" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#33</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2333!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(33)"><img src="images/design-34.jpg" alt="Design 34" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#34</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2334!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(34)"><img src="images/design-35.jpg" alt="Design 35" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#35</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2335!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(35)"><img src="images/design-36.jpg" alt="Design 36" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#36</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2336!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(36)"><img src="images/design-37.jpg" alt="Design 37" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#37</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2337!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(37)"><img src="images/design-38.jpg" alt="Design 38" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#38</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2338!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(38)"><img src="images/design-39.jpg" alt="Design 39" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#39</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2339!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(39)"><img src="images/design-40.jpg" alt="Design 40" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#40</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2340!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(40)"><img src="images/design-41.jpg" alt="Design 41" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#41</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2341!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(41)"><img src="images/design-42.jpg" alt="Design 42" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#42</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2342!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(42)"><img src="images/design-43.jpg" alt="Design 43" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#43</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2343!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(43)"><img src="images/design-44.jpg" alt="Design 44" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#44</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2344!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(44)"><img src="images/design-45.jpg" alt="Design 45" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#45</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2345!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(45)"><img src="images/design-46.jpg" alt="Design 46" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#46</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2346!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(46)"><img src="images/design-47.jpg" alt="Design 47" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#47</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2347!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(47)"><img src="images/design-48.jpg" alt="Design 48" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#48</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2348!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(48)"><img src="images/design-49.jpg" alt="Design 49" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#49</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2349!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(49)"><img src="images/design-50.jpg" alt="Design 50" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#50</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2350!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(50)"><img src="images/design-51.jpg" alt="Design 51" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#51</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2351!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(51)"><img src="images/design-52.jpg" alt="Design 52" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#52</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2352!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(52)"><img src="images/design-53.jpg" alt="Design 53" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#53</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2353!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-    <div class="gcard" onclick="openLB(53)"><img src="images/design-54.jpg" alt="Design 54" loading="lazy"/><div class="gcard-ov"><span class="gcard-num">#54</span><a class="gcard-wa" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20Design%20%2354!" target="_blank" onclick="event.stopPropagation()">📲 Order</a><span class="gcard-zoom">Tap to zoom</span></div></div>
-  </div>
+  <div class="gallery reveal" id="gal"></div>
 </div>
 
 <!-- CUSTOM ORDER -->
@@ -458,18 +425,53 @@ footer{border-top:1px solid rgba(255,255,255,.06);padding:2rem 1.5rem;display:fl
 
 <!-- SCRIPTS -->
 <script>
-const TOTAL=54, WA='923396255508';
-let cur=0;
+const WA='923396255508';
+const DESIGNS=[
+  {id:'04',bg:'black'},{id:'16',bg:'black'},{id:'18',bg:'black'},{id:'20',bg:'black'},
+  {id:'21',bg:'black'},{id:'23',bg:'black'},{id:'24',bg:'black'},{id:'25',bg:'black'},
+  {id:'27',bg:'black'},{id:'29',bg:'white'},{id:'30',bg:'black'},{id:'31',bg:'black'},
+  {id:'32',bg:'black'},{id:'33',bg:'black'},{id:'35',bg:'black'},{id:'36',bg:'black'},
+  {id:'38',bg:'black'},{id:'39',bg:'black'},{id:'40',bg:'black'},{id:'41',bg:'black'},
+  {id:'43',bg:'black'},{id:'44',bg:'black'},{id:'45',bg:'black'},{id:'46',bg:'white'},
+  {id:'49',bg:'black'},{id:'50',bg:'black'},{id:'52',bg:'black'},{id:'53',bg:'white'},
+  {id:'54',bg:'black'}
+];
+let curList=DESIGNS, cur=0;
+
+function renderGallery(){
+  const gal=document.getElementById('gal');
+  gal.innerHTML=curList.map((d,i)=>{
+    const cls=d.bg==='white'?'wht':'blk';
+    const lbl=d.bg==='white'?'White Tee':'Black Tee';
+    return `<div class="gcard" onclick="openLB(${i})">
+      <img src="images/design-${d.id}.jpg" alt="Design ${d.id}" loading="lazy"/>
+      <span class="gcard-bg ${cls}">${lbl}</span>
+      <div class="gcard-ov">
+        <span class="gcard-num">#${d.id}</span>
+        <a class="gcard-wa" href="https://wa.me/${WA}?text=Hi%2C%20I%20want%20Design%20%23${d.id}!" target="_blank" onclick="event.stopPropagation()">📲 Order</a>
+        <span class="gcard-zoom">Tap to zoom</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(f,btn){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  curList=f==='all'?DESIGNS:DESIGNS.filter(d=>d.bg===f);
+  renderGallery();
+}
 
 function openLB(i){cur=i;showLB();document.getElementById('lb').classList.add('open')}
 function closeLB(){document.getElementById('lb').classList.remove('open')}
-function navLB(d){cur=(cur+d+TOTAL)%TOTAL;showLB()}
+function navLB(d){cur=(cur+d+curList.length)%curList.length;showLB()}
 function showLB(){
-  const n=String(cur+1).padStart(2,'0');
-  document.getElementById('lbImg').src='images/design-'+n+'.jpg';
-  document.getElementById('lbNum').textContent='#'+n+' / '+TOTAL;
-  document.getElementById('lbWa').href='https://wa.me/'+WA+'?text=Hi%2C%20I%20want%20Design%20%23'+n+'!';
+  const d=curList[cur];
+  document.getElementById('lbImg').src='images/design-'+d.id+'.jpg';
+  document.getElementById('lbNum').textContent='#'+d.id+' ('+(d.bg==='white'?'White':'Black')+' Tee) · '+(cur+1)+' / '+curList.length;
+  document.getElementById('lbWa').href='https://wa.me/'+WA+'?text=Hi%2C%20I%20want%20Design%20%23'+d.id+'!';
 }
+renderGallery();
 document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLB()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')navLB(-1);if(e.key==='ArrowRight')navLB(1)});
 
