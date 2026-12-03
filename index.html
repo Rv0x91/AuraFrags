@@ -221,11 +221,21 @@ button{font-family:inherit}
 .occ-note{font-size:.72rem;color:#9a9a9a;margin:-1.1rem 0 1.6rem}
 .occ .btn{background:var(--pink);color:#fff;box-shadow:5px 5px 0 rgba(255,255,255,.25)}
 
-/* vertical side deal banner (uses the blank side space on wide screens) */
-.side-deal{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:700;display:none;writing-mode:vertical-rl;text-orientation:mixed;background:linear-gradient(180deg,var(--violet),#4c1d95);color:#fff;border:3px solid var(--ink);border-left:none;border-radius:0 16px 16px 0;box-shadow:6px 6px 0 rgba(17,17,17,.22);padding:1.2rem .55rem;font-weight:800;font-size:.74rem;letter-spacing:1.4px;text-transform:uppercase;transition:padding .2s,box-shadow .2s,filter .2s}
-.side-deal:hover{padding-left:.85rem;box-shadow:9px 9px 0 rgba(17,17,17,.22);filter:brightness(1.1)}
-.side-deal b{color:var(--gold)}
-@media(min-width:1280px){.side-deal{display:block}.occ{display:none}}
+/* vertical skyscraper deal banner (fills the blank side space on wide screens) */
+.side-deal{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:700;display:none;flex-direction:column;width:150px;height:520px;max-height:calc(100vh - 140px);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:7px 7px 0 rgba(17,17,17,.25);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s,filter .2s}
+.side-deal:hover{transform:translateY(-50%) translateX(3px);box-shadow:10px 10px 0 rgba(17,17,17,.22);filter:brightness(1.06)}
+.sd-bg,.sd-overlay{position:absolute;inset:0}
+.sd-bg img{width:100%;height:100%;object-fit:cover}
+.sd-overlay{background:linear-gradient(180deg,rgba(76,29,149,.82) 0%,rgba(30,15,60,.93) 55%,rgba(17,17,17,.96) 100%)}
+.sd-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:1rem .55rem .8rem}
+.sd-logo{font-family:'Archivo Black',sans-serif;font-size:.58rem;letter-spacing:.4px;display:flex;align-items:center;gap:.25rem;text-transform:uppercase}
+.sd-logo i{width:7px;height:7px;border-radius:50%;background:var(--pink);display:inline-block}
+.sd-title{font-family:'Archivo Black',sans-serif;font-size:1.35rem;line-height:.88;text-transform:uppercase;margin-top:.7rem}
+.sd-up{font-size:.5rem;letter-spacing:2px;text-transform:uppercase;color:#d8c9ff;margin-top:.5rem}
+.sd-off{font-family:'Archivo Black',sans-serif;font-size:1.55rem;color:var(--gold);line-height:1;margin-top:.15rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.sd-sub{font-size:.5rem;color:#e2dcf0;line-height:1.55;margin-top:.6rem;text-transform:uppercase;letter-spacing:.3px}
+.sd-btn{margin-top:auto;background:var(--pink);color:#fff;font-weight:800;font-size:.6rem;text-transform:uppercase;letter-spacing:.4px;padding:.55rem .5rem;border:2px solid #fff;border-radius:9px;box-shadow:0 4px 0 rgba(0,0,0,.35);width:100%}
+@media(min-width:1520px){.side-deal{display:flex}.occ{display:none}}
 
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem}
@@ -585,8 +595,19 @@ footer{background:var(--ink);color:#eee;padding:2.6rem 2rem;margin-top:1rem}
   </div>
 </footer>
 
-<!-- Vertical side deal banner (desktop) -->
-<a class="side-deal" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20know%20about%20special%20group%2Foccasion%20discounts!" target="_blank" title="Group & occasion discounts">🎉 Group Deals — <b>10%–20% OFF</b> · Get Discount →</a>
+<!-- Vertical skyscraper deal banner (wide screens) -->
+<a class="side-deal" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20know%20about%20special%20group%2Foccasion%20discounts!" target="_blank" title="Group & occasion discounts">
+  <span class="sd-bg"><img src="images/design-85.jpg" alt=""/></span>
+  <span class="sd-overlay"></span>
+  <span class="sd-content">
+    <span class="sd-logo"><i></i> AuraFrags</span>
+    <span class="sd-title">Group<br/>Deals</span>
+    <span class="sd-up">Up to</span>
+    <span class="sd-off">20% OFF</span>
+    <span class="sd-sub">Schools · Offices<br/>Birthdays · Parties<br/>&amp; many more</span>
+    <span class="sd-btn">Get Discount →</span>
+  </span>
+</a>
 
 <!-- Float WA -->
 <a class="fwa" href="https://wa.me/923396255508?text=Hi!%20I%20want%20to%20order!" target="_blank" title="WhatsApp">💬</a>
