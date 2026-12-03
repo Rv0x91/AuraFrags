@@ -49,7 +49,7 @@ button{font-family:inherit}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .btn.pink{background:var(--pink);color:#fff}
 .btn.blue{background:var(--blue);color:#fff}
-.btn.white{background:var(--paper)}
+.btn.white{background:var(--paper);color:var(--ink)}
 .btn.sm{font-size:.78rem;padding:.7rem 1.1rem;box-shadow:4px 4px 0 var(--ink)}
 
 /* ---------- hero ---------- */
@@ -220,6 +220,12 @@ button{font-family:inherit}
 .occ-tier small{display:block;font-size:.6rem;color:#9a9a9a;margin-top:.25rem;letter-spacing:.3px}
 .occ-note{font-size:.72rem;color:#9a9a9a;margin:-1.1rem 0 1.6rem}
 .occ .btn{background:var(--pink);color:#fff;box-shadow:5px 5px 0 rgba(255,255,255,.25)}
+
+/* vertical side deal banner (uses the blank side space on wide screens) */
+.side-deal{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:700;display:none;writing-mode:vertical-rl;text-orientation:mixed;background:linear-gradient(180deg,var(--violet),#4c1d95);color:#fff;border:3px solid var(--ink);border-left:none;border-radius:0 16px 16px 0;box-shadow:6px 6px 0 rgba(17,17,17,.22);padding:1.2rem .55rem;font-weight:800;font-size:.74rem;letter-spacing:1.4px;text-transform:uppercase;transition:padding .2s,box-shadow .2s,filter .2s}
+.side-deal:hover{padding-left:.85rem;box-shadow:9px 9px 0 rgba(17,17,17,.22);filter:brightness(1.1)}
+.side-deal b{color:var(--gold)}
+@media(min-width:1280px){.side-deal{display:block}.occ{display:none}}
 
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem}
@@ -578,6 +584,9 @@ footer{background:var(--ink);color:#eee;padding:2.6rem 2rem;margin-top:1rem}
     <div class="f-copy">© 2026 AuraFrags · Custom T-Shirt Printing · Pakistan 🇵🇰</div>
   </div>
 </footer>
+
+<!-- Vertical side deal banner (desktop) -->
+<a class="side-deal" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20know%20about%20special%20group%2Foccasion%20discounts!" target="_blank" title="Group & occasion discounts">🎉 Group Deals — <b>10%–20% OFF</b> · Get Discount →</a>
 
 <!-- Float WA -->
 <a class="fwa" href="https://wa.me/923396255508?text=Hi!%20I%20want%20to%20order!" target="_blank" title="WhatsApp">💬</a>
