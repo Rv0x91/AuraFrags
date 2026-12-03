@@ -235,10 +235,19 @@ button{font-family:inherit}
 .sd-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.7rem 1.2rem 1.2rem}
 .sd-logo{font-family:'Archivo Black',sans-serif;font-size:.82rem;letter-spacing:.5px;display:flex;align-items:center;gap:.35rem;text-transform:uppercase}
 .sd-logo i{width:10px;height:10px;border-radius:50%;background:var(--pink);display:inline-block}
-.sd-title{font-family:'Archivo Black',sans-serif;font-size:2.6rem;line-height:.88;text-transform:uppercase;margin-top:1.1rem}
+.sd-title{font-family:'Archivo Black',sans-serif;font-size:1.85rem;line-height:.92;text-transform:uppercase;margin-top:.35rem}
 .sd-up{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:#d8c9ff;margin-top:.7rem}
 .sd-off{font-family:'Archivo Black',sans-serif;font-size:3rem;color:var(--gold);line-height:1;margin-top:.2rem;text-shadow:0 2px 14px rgba(0,0,0,.6)}
 .sd-sub{font-size:.72rem;color:#e2dcf0;line-height:1.6;margin-top:.9rem;text-transform:uppercase;letter-spacing:.4px}
+.sd-kicker{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:.8rem}
+.sd-tiers{display:flex;flex-direction:column;gap:.4rem;width:100%;margin-top:.9rem}
+.sd-tier{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.24);border-radius:9px;padding:.42rem .65rem}
+.sd-tier .sd-q{font-size:.6rem;text-transform:uppercase;letter-spacing:.4px;color:#e8e2f6;font-weight:700}
+.sd-tier .sd-p{font-family:'Archivo Black',sans-serif;font-size:.95rem;color:var(--gold);line-height:1}
+.sd-tier:nth-child(2) .sd-p{color:var(--pink)}
+.sd-tier:nth-child(3) .sd-p{color:var(--violet-lt)}
+.sd-sub2{font-size:.6rem;color:#cfc4ec;line-height:1.6;margin-top:.8rem;text-transform:uppercase;letter-spacing:.4px}
+.sd-note{font-size:.55rem;color:#a99fd0;margin-top:.55rem;line-height:1.5}
 .sd-btn{margin-top:auto;background:var(--pink);color:#fff;font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.4px;padding:.85rem .6rem;border:2px solid #fff;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.35);width:100%}
 @media(min-width:1880px){.side-deal{display:flex}.occ{display:none}}
 
@@ -606,11 +615,16 @@ footer{background:var(--ink);color:#eee;padding:2.6rem 2rem;margin-top:1rem}
   <span class="sd-overlay"></span>
   <span class="sd-content">
     <span class="sd-logo"><i></i> AuraFrags</span>
-    <span class="sd-title">Group<br/>Deals</span>
-    <span class="sd-up">Up to</span>
-    <span class="sd-off">20% OFF</span>
-    <span class="sd-sub">Schools · Offices<br/>Birthdays · Parties<br/>&amp; many more</span>
-    <span class="sd-btn">Get Discount →</span>
+    <span class="sd-kicker">Group &amp; Occasion Deals</span>
+    <span class="sd-title">Save More<br/>Together</span>
+    <span class="sd-tiers">
+      <span class="sd-tier"><span class="sd-q">5–9 tees</span><span class="sd-p">10% OFF</span></span>
+      <span class="sd-tier"><span class="sd-q">10–24 tees</span><span class="sd-p">15% OFF</span></span>
+      <span class="sd-tier"><span class="sd-q">25+ tees</span><span class="sd-p">20% OFF</span></span>
+    </span>
+    <span class="sd-sub2">Schools · Offices · Birthdays<br/>Weddings · Sports &amp; more</span>
+    <span class="sd-note">Mix any designs · stacks with launch deal</span>
+    <span class="sd-btn">Get Group Discount →</span>
   </span>
 </a>
 
