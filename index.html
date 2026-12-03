@@ -731,8 +731,9 @@ let tx=0;
 document.getElementById('lb').addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
 document.getElementById('lb').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-tx;if(Math.abs(dx)>50){dx>0?navLB(-1):navLB(1)}},{passive:true});
 
-const ro=new IntersectionObserver(entries=>{entries.forEach(el=>{if(el.isIntersecting)el.target.classList.add('on')})},{threshold:.08});
+const ro=new IntersectionObserver(entries=>{entries.forEach(el=>{if(el.isIntersecting){el.target.classList.add('on');ro.unobserve(el.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+setTimeout(()=>document.querySelectorAll('.reveal:not(.on)').forEach(el=>el.classList.add('on')),2500);
 
 function countUp(el){
   const target=parseFloat(el.dataset.count), dec=parseInt(el.dataset.decimal||0), suf=el.dataset.suffix||'';
