@@ -75,12 +75,32 @@ function extOf(name) {
 }
 
 /* ---------- git ---------- */
-function run(cmd) {
+function run(cmd, timeout = 120000) {
   try {
-    return { ok: true, out: execSync(cmd, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim() };
+    return { ok: true, out: execSync(cmd, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout }).trim() };
   } catch (e) {
     return { ok: false, out: ((e.stdout || '') + (e.stderr || '')).trim() || e.message };
   }
+}
+
+function syncPull() {
+  const r = run('git pull --rebase --autostash', 60000);
+  if (!r.ok && /CONFLICT|unmerged|could not apply|needs merge/i.test(r.out)) {
+    return { ok: false, conflict: true, out: r.out };
+  }
+  return { ok: true, out: r.out };
+}
+
+function requireFresh(res) {
+  const s = syncPull();
+  if (!s.ok && s.conflict) {
+    sendJson(res, 409, {
+      error: 'GitHub has conflicting changes. Open a terminal in the project folder, run "git pull", resolve any conflicts, then retry.',
+      detail: s.out
+    });
+    return false;
+  }
+  return true;
 }
 
 function gitState() {
@@ -110,9 +130,20 @@ function publish() {
   log.push('$ git commit');
   log.push(commit.out);
 
-  const push = run('git push');
+  let push = run('git push');
   log.push('$ git push');
   log.push(push.out || '(pushed)');
+
+  if (!push.ok) {
+    log.push('$ git pull --rebase --autostash');
+    const pull = run('git pull --rebase --autostash', 60000);
+    log.push(pull.out || '(up to date)');
+    if (pull.ok) {
+      push = run('git push');
+      log.push('$ git push (retry)');
+      log.push(push.out || '(pushed)');
+    }
+  }
 
   return { ok: push.ok, output: log.join('\n') };
 }
@@ -151,6 +182,8 @@ async function handleAdd(req, res) {
   const buf = Buffer.from(match[1], 'base64');
   if (buf.length < 100) return sendJson(res, 400, { error: 'Image looks empty or invalid.' });
 
+  if (!requireFresh(res)) return;
+
   const designs = getDesigns();
   let id = nextId(designs);
   let ext = extOf(body.name);
@@ -168,6 +201,7 @@ async function handleAdd(req, res) {
 
 async function handleDelete(req, res) {
   const { id } = await readBody(req);
+  if (!requireFresh(res)) return;
   const designs = getDesigns();
   const idx = designs.findIndex(d => d.id === id);
   if (idx === -1) return sendJson(res, 404, { error: 'Design not found' });
@@ -188,6 +222,7 @@ async function handleDelete(req, res) {
 
 async function handleUpdate(req, res) {
   const { id, bg, out } = await readBody(req);
+  if (!requireFresh(res)) return;
   const designs = getDesigns();
   const d = designs.find(x => x.id === id);
   if (!d) return sendJson(res, 404, { error: 'Design not found' });
@@ -217,6 +252,8 @@ async function handleBanner(req, res) {
   if (!match) return sendJson(res, 400, { error: 'Please choose a valid image file.' });
   const buf = Buffer.from(match[1], 'base64');
   if (buf.length < 100) return sendJson(res, 400, { error: 'Image looks empty or invalid.' });
+
+  if (!requireFresh(res)) return;
 
   const ext = extOf(body.name);
   const filename = `banner${ext}`;
@@ -282,6 +319,15 @@ const server = http.createServer(async (req, res) => {
     sendJson(res, 500, { error: err.message });
   }
 });
+
+const bootSync = syncPull();
+if (bootSync.ok) {
+  if (bootSync.out && !/Already up.to.date|up to date/i.test(bootSync.out)) {
+    console.log('\n  Synced with GitHub:\n  ' + bootSync.out.replace(/\n/g, '\n  '));
+  }
+} else {
+  console.log('\n  (Auto-sync skipped: ' + (bootSync.out.split('\n')[0] || 'offline') + ')');
+}
 
 server.listen(PORT, '127.0.0.1', () => {
   const link = `http://localhost:${PORT}`;

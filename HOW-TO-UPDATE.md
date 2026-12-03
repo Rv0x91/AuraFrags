@@ -61,9 +61,13 @@ choose a tall/vertical photo (about 600×1160), and the site updates automatical
 1. Make all your changes in the dashboard.
 2. Click **Publish to site** (top right).
 3. It runs `git add`, `git commit` and `git push` for you.
+4. GitHub Actions then auto-uploads to your hosting — **aurafrags.com** updates in ~1 minute.
+
+The dashboard **auto-syncs** (`git pull --rebase`) when it starts and before every
+change/publish, so it is safe to work from more than one PC.
 
 > If publishing fails, check the log in the dashboard. It usually means Git is not
-> logged in or the remote/branch is not set up yet.
+> logged in, or the FTP unlock in StackCP has expired (re-unlock it for 28 days).
 
 ---
 
@@ -89,6 +93,23 @@ Only if you prefer editing by hand:
    {id:'87',bg:'black'},
    ```
    (`bg` is `black` or `white`.) Counters update automatically.
+
+---
+
+## 💻 Using another PC (home / office)
+
+The live site and auto-deploy live in the cloud (GitHub + your hosting), so they work
+from any PC. To use the **dashboard** on another computer:
+
+1. Install **Node.js**.
+2. Clone the project once:
+   ```bash
+   git clone https://github.com/Rv0x91/AuraFrags.git
+   ```
+3. Log in to GitHub once: `gh auth login`
+4. Double-click **`Start-Dashboard.bat`**.
+
+It auto-pulls the latest changes on startup, so both PCs stay in sync.
 
 ---
 
