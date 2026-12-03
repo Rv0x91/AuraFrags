@@ -1,0 +1,69 @@
+name: Deploy site to serverswp hosting
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "index.html"
+      - "images/**"
+      - ".htaccess"
+      - ".github/workflows/deploy-host.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "host-deploy"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install lftp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lftp
+
+      - name: Upload site to hosting via FTP/SFTP
+        env:
+          FTP_PROTOCOL: ${{ secrets.FTP_PROTOCOL }}
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          set -euo pipefail
+          PROTO="${FTP_PROTOCOL:-ftp}"
+          DESTPATH=""
+          if [ -n "${FTP_SERVER_DIR:-}" ]; then
+            DESTPATH="${FTP_SERVER_DIR%/}"
+            [ -z "$DESTPATH" ] && DESTPATH="/"
+          else
+            echo "Auto-detecting web root..."
+            if lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$PROTO://$FTP_SERVER" -e "cd /public_html; bye" >/dev/null 2>&1; then
+              DESTPATH="/public_html"
+            else
+              DESTPATH="/"
+            fi
+          fi
+          if [ "$DESTPATH" = "/" ]; then IMG="/images"; else IMG="$DESTPATH/images"; fi
+
+          echo "Deploying to $PROTO://$FTP_SERVER$DESTPATH"
+
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$PROTO://$FTP_SERVER" <<EOF
+          set ftp:ssl-allow yes
+          set ssl:verify-certificate no
+          set sftp:auto-confirm yes
+          set net:max-retries 3
+          set net:timeout 30
+          mkdir -p "$IMG"
+          mirror -R --verbose --no-perms images "$IMG"
+          put -O "$DESTPATH" index.html
+          put -O "$DESTPATH" .htaccess
+          bye
+          EOF
