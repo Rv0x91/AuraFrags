@@ -171,6 +171,11 @@ button{font-family:inherit}
 .gcard-price s{font-family:'Space Grotesk';font-size:.7rem;color:#aaa;font-weight:500;margin-left:.25rem}
 .gcard-order{display:inline-flex;align-items:center;gap:.3rem;background:var(--violet);color:#fff;border:3px solid var(--ink);border-radius:8px;font-weight:700;font-size:.72rem;padding:.45rem .7rem;box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-transform:uppercase}
 .gcard-order:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.gcard.soldout .gcard-img img{filter:grayscale(.85);opacity:.6}
+.gcard-sold{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;background:rgba(17,17,17,.4)}
+.gcard-sold span{background:var(--ink);color:#fff;font-family:'Archivo Black',sans-serif;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;padding:.45rem .85rem;border:2px solid #fff;border-radius:8px;transform:rotate(-6deg)}
+.gcard-order.off{background:#e2ded4;color:#8a8a8a;pointer-events:none;box-shadow:none;border-color:#c7c2b6}
+.lb-wa.off{background:#5a5a5a;color:#d6d0c4;pointer-events:none;box-shadow:none}
 
 /* ---------- feature banner ---------- */
 .feature{position:relative;overflow:hidden;background:var(--blue);border:3px solid var(--ink);border-radius:24px;padding:3.4rem 2rem;text-align:center;color:#fff;box-shadow:var(--sh)}
@@ -222,20 +227,20 @@ button{font-family:inherit}
 .occ .btn{background:var(--pink);color:#fff;box-shadow:5px 5px 0 rgba(255,255,255,.25)}
 
 /* vertical skyscraper deal banner (fills the blank side space on wide screens) */
-.side-deal{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:700;display:none;flex-direction:column;width:150px;height:520px;max-height:calc(100vh - 140px);border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:7px 7px 0 rgba(17,17,17,.25);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s,filter .2s}
-.side-deal:hover{transform:translateY(-50%) translateX(3px);box-shadow:10px 10px 0 rgba(17,17,17,.22);filter:brightness(1.06)}
+.side-deal{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:700;display:none;flex-direction:column;width:300px;height:580px;max-height:calc(100vh - 120px);border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 rgba(17,17,17,.25);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s,filter .2s}
+.side-deal:hover{transform:translateY(-50%) translateX(4px);box-shadow:12px 12px 0 rgba(17,17,17,.22);filter:brightness(1.06)}
 .sd-bg,.sd-overlay{position:absolute;inset:0}
 .sd-bg img{width:100%;height:100%;object-fit:cover}
-.sd-overlay{background:linear-gradient(180deg,rgba(76,29,149,.82) 0%,rgba(30,15,60,.93) 55%,rgba(17,17,17,.96) 100%)}
-.sd-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:1rem .55rem .8rem}
-.sd-logo{font-family:'Archivo Black',sans-serif;font-size:.58rem;letter-spacing:.4px;display:flex;align-items:center;gap:.25rem;text-transform:uppercase}
-.sd-logo i{width:7px;height:7px;border-radius:50%;background:var(--pink);display:inline-block}
-.sd-title{font-family:'Archivo Black',sans-serif;font-size:1.35rem;line-height:.88;text-transform:uppercase;margin-top:.7rem}
-.sd-up{font-size:.5rem;letter-spacing:2px;text-transform:uppercase;color:#d8c9ff;margin-top:.5rem}
-.sd-off{font-family:'Archivo Black',sans-serif;font-size:1.55rem;color:var(--gold);line-height:1;margin-top:.15rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.sd-sub{font-size:.5rem;color:#e2dcf0;line-height:1.55;margin-top:.6rem;text-transform:uppercase;letter-spacing:.3px}
-.sd-btn{margin-top:auto;background:var(--pink);color:#fff;font-weight:800;font-size:.6rem;text-transform:uppercase;letter-spacing:.4px;padding:.55rem .5rem;border:2px solid #fff;border-radius:9px;box-shadow:0 4px 0 rgba(0,0,0,.35);width:100%}
-@media(min-width:1520px){.side-deal{display:flex}.occ{display:none}}
+.sd-overlay{background:linear-gradient(180deg,rgba(76,29,149,.8) 0%,rgba(30,15,60,.92) 55%,rgba(17,17,17,.96) 100%)}
+.sd-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.7rem 1.2rem 1.2rem}
+.sd-logo{font-family:'Archivo Black',sans-serif;font-size:.82rem;letter-spacing:.5px;display:flex;align-items:center;gap:.35rem;text-transform:uppercase}
+.sd-logo i{width:10px;height:10px;border-radius:50%;background:var(--pink);display:inline-block}
+.sd-title{font-family:'Archivo Black',sans-serif;font-size:2.6rem;line-height:.88;text-transform:uppercase;margin-top:1.1rem}
+.sd-up{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:#d8c9ff;margin-top:.7rem}
+.sd-off{font-family:'Archivo Black',sans-serif;font-size:3rem;color:var(--gold);line-height:1;margin-top:.2rem;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.sd-sub{font-size:.72rem;color:#e2dcf0;line-height:1.6;margin-top:.9rem;text-transform:uppercase;letter-spacing:.4px}
+.sd-btn{margin-top:auto;background:var(--pink);color:#fff;font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.4px;padding:.85rem .6rem;border:2px solid #fff;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.35);width:100%}
+@media(min-width:1880px){.side-deal{display:flex}.occ{display:none}}
 
 /* ---------- steps ---------- */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem}
@@ -597,7 +602,7 @@ footer{background:var(--ink);color:#eee;padding:2.6rem 2rem;margin-top:1rem}
 
 <!-- Vertical skyscraper deal banner (wide screens) -->
 <a class="side-deal" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20know%20about%20special%20group%2Foccasion%20discounts!" target="_blank" title="Group & occasion discounts">
-  <span class="sd-bg"><img src="images/design-85.jpg" alt=""/></span>
+  <span class="sd-bg"><img src="images/banner.jpg" alt=""/></span>
   <span class="sd-overlay"></span>
   <span class="sd-content">
     <span class="sd-logo"><i></i> AuraFrags</span>
@@ -671,11 +676,15 @@ function renderGallery(){
   gal.innerHTML=curList.map((d,i)=>{
     const cls=d.bg==='white'?'wht':'blk';
     const lbl=d.bg==='white'?'White Tee':'Black Tee';
-    return `<div class="gcard" onclick="openLB(${i})">
+    const sold=!!d.out;
+    const orderBtn=sold
+      ? '<span class="gcard-order off">Unavailable</span>'
+      : `<a class="gcard-order" href="https://wa.me/${WA}?text=Hi%2C%20I%20want%20Design%20%23${d.id}!" target="_blank" onclick="event.stopPropagation()">📲 Order</a>`;
+    return `<div class="gcard ${sold?'soldout':''}" onclick="openLB(${i})">
       <div class="gcard-img">
         <img src="${imgSrc(d)}" alt="Design ${d.id}" loading="lazy"/>
         <span class="gcard-bg ${cls}">${lbl}</span>
-        <span class="gcard-sale">SALE</span>
+        ${sold ? '<span class="gcard-sold"><span>Sold Out</span></span>' : '<span class="gcard-sale">SALE</span>'}
       </div>
       <div class="gcard-body">
         <div class="gcard-num">Design #${d.id}</div>
@@ -683,7 +692,7 @@ function renderGallery(){
         <div class="gcard-stars">★★★★★</div>
         <div class="gcard-bottom">
           <div class="gcard-price">Rs. 1,499 <s>1,899</s></div>
-          <a class="gcard-order" href="https://wa.me/${WA}?text=Hi%2C%20I%20want%20Design%20%23${d.id}!" target="_blank" onclick="event.stopPropagation()">📲 Order</a>
+          ${orderBtn}
         </div>
       </div>
     </div>`;
@@ -704,7 +713,16 @@ function showLB(){
   const d=curList[cur];
   document.getElementById('lbImg').src=imgSrc(d);
   document.getElementById('lbNum').textContent='#'+d.id+' · '+(d.bg==='white'?'White':'Black')+' · '+(cur+1)+'/'+curList.length;
-  document.getElementById('lbWa').href='https://wa.me/'+WA+'?text=Hi%2C%20I%20want%20Design%20%23'+d.id+'!';
+  const lbWa=document.getElementById('lbWa');
+  if(d.out){
+    lbWa.removeAttribute('href');
+    lbWa.textContent='✖ Currently Unavailable';
+    lbWa.classList.add('off');
+  }else{
+    lbWa.href='https://wa.me/'+WA+'?text=Hi%2C%20I%20want%20Design%20%23'+d.id+'!';
+    lbWa.textContent='📲 Order This Design';
+    lbWa.classList.remove('off');
+  }
 }
 renderGallery();
 refreshCounts();

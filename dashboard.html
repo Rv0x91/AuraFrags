@@ -74,6 +74,16 @@ select{width:100%;background:var(--panel2);border:1px solid var(--line);color:va
 .badge.white{background:#fff;color:#000}
 .card .row{display:flex;gap:.35rem}
 .card .row .btn{flex:1;justify-content:center;padding:.42rem .3rem;font-size:.64rem}
+.card .availb{margin-bottom:.45rem}
+.card .avail-toggle{width:100%;justify-content:center;margin-bottom:.4rem;padding:.45rem;font-size:.64rem}
+.avail-badge{font-size:.56rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;padding:.16rem .42rem;border-radius:5px;border:1px solid}
+.avail-badge.on{background:rgba(37,211,102,.14);color:#6ee7a0;border-color:rgba(37,211,102,.35)}
+.avail-badge.off{background:rgba(255,77,94,.14);color:#ff9aa4;border-color:rgba(255,77,94,.35)}
+.col{display:flex;flex-direction:column;gap:1.2rem}
+.banner-preview{width:100%;max-height:280px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#000;display:block;margin-bottom:.8rem}
+.tiny-drop{border:2px dashed var(--line);border-radius:10px;padding:.7rem;text-align:center;cursor:pointer;position:relative;font-size:.75rem;color:var(--muted);transition:border-color .2s,background .2s}
+.tiny-drop:hover{border-color:var(--violet);background:rgba(139,92,246,.06)}
+.tiny-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;border:1px dashed var(--line);border-radius:12px}
 
 #log{background:#0a0810;border:1px solid var(--line);border-radius:12px;padding:.8rem;margin-top:1rem;font-family:Consolas,monospace;font-size:.72rem;color:#a9e7c0;max-height:180px;overflow:auto;white-space:pre-wrap;line-height:1.5;display:none}
@@ -109,6 +119,8 @@ select{width:100%;background:var(--panel2);border:1px solid var(--line);color:va
   </div>
 
   <div class="grid2">
+    <!-- LEFT COLUMN -->
+    <div class="col">
     <!-- ADD -->
     <div class="panel">
       <h2>➕ Add new design</h2>
@@ -128,6 +140,19 @@ select{width:100%;background:var(--panel2);border:1px solid var(--line);color:va
       </div>
       <button class="btn primary full" id="addBtn" onclick="addDesign()">Add to gallery</button>
       <div class="hint">The design is saved as <b>images/design-NN.jpg</b> and inserted into the gallery automatically.</div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="panel">
+      <h2>🖼️ Side banner image</h2>
+      <img class="banner-preview" id="bannerPrev" alt="Side banner"/>
+      <div class="tiny-drop" id="bannerDrop">
+        <input type="file" id="bannerFile" accept="image/jpeg,image/png,image/webp"/>
+        Click to choose a new banner image
+      </div>
+      <button class="btn primary full" id="bannerBtn" onclick="replaceBanner()">Replace banner image</button>
+      <div class="hint">Use a tall / vertical photo (about 600×1160). Shown in the side space on large screens.</div>
+    </div>
     </div>
 
     <!-- LIST -->
@@ -172,13 +197,17 @@ function render(){
   $('#listSub').textContent = state.total + ' designs · ' + state.black + ' black · ' + state.white + ' white';
 
   const grid = $('#grid');
-  if(!state.designs.length){ grid.innerHTML = '<div class="empty">No designs yet. Add your first one on the left.</div>'; return; }
+  if(!state.designs.length){ grid.innerHTML = '<div class="empty">No designs yet. Add your first one on the left.</div>'; }
+  else {
   grid.innerHTML = state.designs.map(d => {
     const next = d.bg === 'black' ? 'white' : 'black';
+    const sold = !!d.out;
     return `<div class="card">
       <img src="${thumb(d)}" loading="lazy" alt="Design ${d.id}"/>
       <div class="body">
         <div class="meta"><span class="id">#${d.id}</span><span class="badge ${d.bg}">${d.bg}</span></div>
+        <div class="availb"><span class="avail-badge ${sold ? 'off' : 'on'}">${sold ? 'Unavailable' : 'Available'}</span></div>
+        <button class="btn ${sold ? 'live' : 'ghost'} avail-toggle" onclick="toggleAvail('${d.id}', ${!sold})">${sold ? '✓ Mark available' : '✕ Mark unavailable'}</button>
         <div class="row">
           <button class="btn ghost" onclick="toggleBg('${d.id}','${next}')">↔ ${next}</button>
           <button class="btn danger" onclick="delDesign('${d.id}')">Delete</button>
@@ -186,6 +215,10 @@ function render(){
       </div>
     </div>`;
   }).join('');
+  }
+
+  const bp = $('#bannerPrev');
+  if(bp) bp.src = state.banner ? ('/' + state.banner.replace(/^\//, '')) : '';
 }
 
 $('#file').addEventListener('change', e => {
@@ -236,6 +269,39 @@ async function toggleBg(id, bg){
     log('↔ Design #' + id + ' set to ' + bg + ' tee');
     await load();
   }catch(e){ log('✖ ' + e.message); }
+}
+
+async function toggleAvail(id, out){
+  try{
+    const r = await fetch('/api/update', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id, out }) });
+    if(!r.ok) throw new Error((await r.json()).error || 'Update failed');
+    log((out ? '✓ Design #' + id + ' marked available' : '✕ Design #' + id + ' marked unavailable'));
+    await load();
+  }catch(e){ log('✖ ' + e.message); }
+}
+
+let pickedBanner = null;
+$('#bannerFile').addEventListener('change', e => { pickedBanner = e.target.files[0] || null; });
+async function replaceBanner(){
+  if(!pickedBanner){ toast('Choose a banner image first'); return; }
+  const btn = $('#bannerBtn'); btn.disabled = true; btn.textContent = 'Uploading…';
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try{
+      const res = await fetch('/api/banner', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ name: pickedBanner.name, data: reader.result })
+      });
+      const j = await res.json();
+      if(!res.ok) throw new Error(j.error || 'Upload failed');
+      log('🖼 Banner updated: ' + j.banner);
+      pickedBanner = null; $('#bannerFile').value = '';
+      await load();
+      toast('Banner image updated');
+    }catch(err){ log('✖ ' + err.message); toast(err.message); }
+    finally{ btn.disabled = false; btn.textContent = 'Replace banner image'; }
+  };
+  reader.readAsDataURL(pickedBanner);
 }
 
 async function delDesign(id){

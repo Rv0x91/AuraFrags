@@ -39,6 +39,21 @@ Click **Delete** on any design card. This removes it from the gallery **and** de
 
 Click the **↔ black / white** button on a card to switch which shirt it shows on.
 
+## ✅ Mark a design available / unavailable
+
+Each design card has a green **Available** badge and a **Mark unavailable** button.
+Click it to flip between:
+
+- **Available** — customers can order it.
+- **Unavailable** — the website shows a **SOLD OUT** overlay and the order button is disabled.
+
+Click **✓ Mark available** to put it back on sale.
+
+## 🖼️ Change the side banner image
+
+In the left panel under **Side banner image**, click **Replace banner image**,
+choose a tall/vertical photo (about 600×1160), and the site updates automatically.
+
 ---
 
 ## 🚀 Publish (update the live site)

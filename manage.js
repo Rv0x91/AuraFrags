@@ -35,16 +35,21 @@ function parseDesigns(html) {
   const block = html.match(/const DESIGNS=\[([\s\S]*?)\];/);
   if (!block) throw new Error('DESIGNS array not found in index.html');
   const designs = [];
-  const re = /\{id:'([^']+)',bg:'([^']+)'(?:,f:'([^']+)')?\}/g;
+  const re = /\{([^}]*)\}/g;
   let m;
   while ((m = re.exec(block[1]))) {
-    designs.push({ id: m[1], bg: m[2], f: m[3] || null });
+    const o = m[1];
+    const id = (o.match(/id:'([^']+)'/) || [])[1];
+    const bg = (o.match(/bg:'([^']+)'/) || [])[1];
+    const f = (o.match(/f:'([^']+)'/) || [])[1] || null;
+    const out = /out:true/.test(o);
+    if (id && bg) designs.push({ id, bg, f, out });
   }
   return designs;
 }
 
 function serializeDesigns(arr) {
-  const items = arr.map(d => `{id:'${d.id}',bg:'${d.bg}'${d.f ? `,f:'${d.f}'` : ''}}`);
+  const items = arr.map(d => `{id:'${d.id}',bg:'${d.bg}'${d.f ? `,f:'${d.f}'` : ''}${d.out ? ',out:true' : ''}}`);
   const lines = [];
   for (let i = 0; i < items.length; i += 4) lines.push('  ' + items.slice(i, i + 4).join(','));
   return 'const DESIGNS=[\n' + lines.join(',\n') + '\n];';
@@ -182,14 +187,50 @@ async function handleDelete(req, res) {
 }
 
 async function handleUpdate(req, res) {
-  const { id, bg } = await readBody(req);
-  if (!['black', 'white'].includes(bg)) return sendJson(res, 400, { error: 'Invalid color' });
+  const { id, bg, out } = await readBody(req);
   const designs = getDesigns();
   const d = designs.find(x => x.id === id);
   if (!d) return sendJson(res, 404, { error: 'Design not found' });
-  d.bg = bg;
+  if (bg !== undefined) {
+    if (!['black', 'white'].includes(bg)) return sendJson(res, 400, { error: 'Invalid color' });
+    d.bg = bg;
+  }
+  if (out !== undefined) d.out = !!out;
   saveDesigns(designs);
   sendJson(res, 200, { ok: true, design: d });
+}
+
+/* ---------- side banner ---------- */
+function getBanner() {
+  const m = readHtml().match(/class="sd-bg"><img src="([^"]+)"/);
+  return m ? m[1] : 'images/banner.jpg';
+}
+
+function setBannerSrc(newSrc) {
+  const html = readHtml().replace(/(class="sd-bg"><img src=")[^"]+(")/, `$1${newSrc}$2`);
+  writeHtml(html);
+}
+
+async function handleBanner(req, res) {
+  const body = await readBody(req);
+  const match = /^data:image\/[a-z0-9.+-]+;base64,(.+)$/i.exec(body.data || '');
+  if (!match) return sendJson(res, 400, { error: 'Please choose a valid image file.' });
+  const buf = Buffer.from(match[1], 'base64');
+  if (buf.length < 100) return sendJson(res, 400, { error: 'Image looks empty or invalid.' });
+
+  const ext = extOf(body.name);
+  const filename = `banner${ext}`;
+  fs.writeFileSync(path.join(IMG_DIR, filename), buf);
+
+  const old = getBanner();
+  setBannerSrc('images/' + filename);
+
+  // remove previous banner file (only if it was a banner, never a design image)
+  const oldBase = path.basename(old || '');
+  if (oldBase.startsWith('banner') && oldBase !== filename) {
+    try { const p = path.join(IMG_DIR, oldBase); if (fs.existsSync(p)) fs.unlinkSync(p); } catch {}
+  }
+  sendJson(res, 200, { ok: true, banner: 'images/' + filename });
 }
 
 /* ---------- server ---------- */
@@ -212,6 +253,7 @@ const server = http.createServer(async (req, res) => {
         total: designs.length,
         black,
         white: designs.length - black,
+        banner: getBanner(),
         ...gitState()
       });
     }
@@ -228,6 +270,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/add') return await handleAdd(req, res);
     if (req.method === 'POST' && url.pathname === '/api/delete') return await handleDelete(req, res);
     if (req.method === 'POST' && url.pathname === '/api/update') return await handleUpdate(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/banner') return await handleBanner(req, res);
     if (req.method === 'POST' && url.pathname === '/api/publish') {
       const result = publish();
       return sendJson(res, result.ok ? 200 : 500, { ...result, ...gitState() });
