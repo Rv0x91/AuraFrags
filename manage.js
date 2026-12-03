@@ -133,15 +133,13 @@ function run(cmd, timeout = 120000) {
 
 function syncPull() {
   const r = run('git pull --rebase --autostash', 60000);
-  if (!r.ok && /CONFLICT|unmerged|could not apply|needs merge/i.test(r.out)) {
-    return { ok: false, conflict: true, out: r.out };
-  }
-  return { ok: true, out: r.out };
+  const conflict = !r.ok && /CONFLICT|unmerged|could not apply|needs merge/i.test(r.out);
+  return { ok: r.ok, conflict, out: r.out };
 }
 
 function requireFresh(res) {
   const s = syncPull();
-  if (!s.ok && s.conflict) {
+  if (s.conflict) {
     sendJson(res, 409, {
       error: 'GitHub has conflicting changes. Open a terminal in the project folder, run "git pull", resolve any conflicts, then retry.',
       detail: s.out
