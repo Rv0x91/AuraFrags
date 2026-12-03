@@ -35,6 +35,10 @@ All counters (61, 33, 28, etc.) update on the website by themselves.
 
 Click **Delete** on any design card. This removes it from the gallery **and** deletes the image file.
 
+The remaining designs are **automatically renumbered** (`01, 02, 03 …`) and their image
+files renamed to match — so deleting #3 makes the old #4 become #3, with no gaps.
+Featured banner images and the WhatsApp "Design #NN" links are updated to the new numbers too.
+
 ## ↔️ Change a design's color
 
 Click the **↔ black / white** button on a card to switch which shirt it shows on.
