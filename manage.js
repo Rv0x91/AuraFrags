@@ -1,0 +1,250 @@
+#!/usr/bin/env node
+'use strict';
+
+/*
+  AuraFrags Design Manager (local dashboard)
+  - Run with: node manage.js   (or double-click Start-Dashboard.bat)
+  - Add / delete / recolor designs in index.html
+  - One-click publish: git add + commit + push
+  - No external dependencies required
+*/
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { execSync, exec } = require('child_process');
+
+const ROOT = __dirname;
+const HTML_FILE = path.join(ROOT, 'index.html');
+const IMG_DIR = path.join(ROOT, 'images');
+const DASH_FILE = path.join(ROOT, 'dashboard.html');
+const PORT = process.env.PORT || 4173;
+const MAX_UPLOAD = 25 * 1024 * 1024;
+
+const MIME = {
+  '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
+  '.webp': 'image/webp', '.gif': 'image/gif'
+};
+const ALLOWED_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+
+/* ---------- html <-> designs ---------- */
+function readHtml() { return fs.readFileSync(HTML_FILE, 'utf8'); }
+function writeHtml(s) { fs.writeFileSync(HTML_FILE, s, 'utf8'); }
+
+function parseDesigns(html) {
+  const block = html.match(/const DESIGNS=\[([\s\S]*?)\];/);
+  if (!block) throw new Error('DESIGNS array not found in index.html');
+  const designs = [];
+  const re = /\{id:'([^']+)',bg:'([^']+)'(?:,f:'([^']+)')?\}/g;
+  let m;
+  while ((m = re.exec(block[1]))) {
+    designs.push({ id: m[1], bg: m[2], f: m[3] || null });
+  }
+  return designs;
+}
+
+function serializeDesigns(arr) {
+  const items = arr.map(d => `{id:'${d.id}',bg:'${d.bg}'${d.f ? `,f:'${d.f}'` : ''}}`);
+  const lines = [];
+  for (let i = 0; i < items.length; i += 4) lines.push('  ' + items.slice(i, i + 4).join(','));
+  return 'const DESIGNS=[\n' + lines.join(',\n') + '\n];';
+}
+
+function saveDesigns(arr) {
+  const html = readHtml();
+  if (!/const DESIGNS=\[[\s\S]*?\];/.test(html)) throw new Error('DESIGNS block not found');
+  writeHtml(html.replace(/const DESIGNS=\[[\s\S]*?\];/, serializeDesigns(arr)));
+}
+
+function getDesigns() { return parseDesigns(readHtml()); }
+
+function nextId(arr) {
+  let max = 0;
+  for (const d of arr) { const n = parseInt(d.id, 10); if (!isNaN(n) && n > max) max = n; }
+  return String(max + 1).padStart(2, '0');
+}
+
+function extOf(name) {
+  const e = path.extname(name || '').toLowerCase();
+  return ALLOWED_EXT.includes(e) ? (e === '.jpeg' ? '.jpg' : e) : '.jpg';
+}
+
+/* ---------- git ---------- */
+function run(cmd) {
+  try {
+    return { ok: true, out: execSync(cmd, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim() };
+  } catch (e) {
+    return { ok: false, out: ((e.stdout || '') + (e.stderr || '')).trim() || e.message };
+  }
+}
+
+function gitState() {
+  const branch = run('git rev-parse --abbrev-ref HEAD');
+  const status = run('git status --porcelain');
+  return {
+    branch: branch.ok ? branch.out : '-',
+    dirty: status.ok ? status.out.length > 0 : false
+  };
+}
+
+function publish() {
+  const log = [];
+  const add = run('git add -A');
+  log.push('$ git add -A');
+  if (!add.ok) { log.push(add.out); return { ok: false, output: log.join('\n') }; }
+
+  // exit code 0 from --quiet => nothing staged
+  const diff = run('git diff --cached --quiet');
+  if (diff.ok) {
+    log.push('Nothing new to publish — everything is already saved.');
+    return { ok: true, output: log.join('\n'), nochanges: true };
+  }
+
+  const stamp = new Date().toISOString().slice(0, 19).replace('T', ' ');
+  const commit = run(`git commit -m "Dashboard update: designs synced (${stamp})"`);
+  log.push('$ git commit');
+  log.push(commit.out);
+
+  const push = run('git push');
+  log.push('$ git push');
+  log.push(push.out || '(pushed)');
+
+  return { ok: push.ok, output: log.join('\n') };
+}
+
+/* ---------- http helpers ---------- */
+function sendJson(res, code, obj) {
+  const b = Buffer.from(JSON.stringify(obj));
+  res.writeHead(code, { 'Content-Type': 'application/json', 'Content-Length': b.length, 'Cache-Control': 'no-store' });
+  res.end(b);
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', c => {
+      size += c.length;
+      if (size > MAX_UPLOAD) { reject(new Error('File too large (max 25MB)')); req.destroy(); }
+      else chunks.push(c);
+    });
+    req.on('end', () => {
+      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')); }
+      catch { reject(new Error('Invalid request body')); }
+    });
+    req.on('error', reject);
+  });
+}
+
+/* ---------- api handlers ---------- */
+async function handleAdd(req, res) {
+  const body = await readBody(req);
+  const bg = body.bg === 'white' ? 'white' : 'black';
+  const match = /^data:image\/[a-z0-9.+-]+;base64,(.+)$/i.exec(body.data || '');
+  if (!match) return sendJson(res, 400, { error: 'Please choose a valid image file.' });
+
+  const buf = Buffer.from(match[1], 'base64');
+  if (buf.length < 100) return sendJson(res, 400, { error: 'Image looks empty or invalid.' });
+
+  const designs = getDesigns();
+  let id = nextId(designs);
+  let ext = extOf(body.name);
+  // avoid filename collision
+  while (fs.existsSync(path.join(IMG_DIR, `design-${id}${ext}`))) {
+    id = String(parseInt(id, 10) + 1).padStart(2, '0');
+  }
+  const filename = `design-${id}${ext}`;
+  fs.writeFileSync(path.join(IMG_DIR, filename), buf);
+
+  designs.push({ id, bg, f: filename });
+  saveDesigns(designs);
+  sendJson(res, 200, { ok: true, added: { id, bg, f: filename } });
+}
+
+async function handleDelete(req, res) {
+  const { id } = await readBody(req);
+  const designs = getDesigns();
+  const idx = designs.findIndex(d => d.id === id);
+  if (idx === -1) return sendJson(res, 404, { error: 'Design not found' });
+
+  const [removed] = designs.splice(idx, 1);
+  saveDesigns(designs);
+
+  // remove the image file
+  const candidates = [];
+  if (removed.f) candidates.push(removed.f);
+  for (const e of ALLOWED_EXT) candidates.push(`design-${id}${e}`);
+  for (const c of candidates) {
+    const p = path.join(IMG_DIR, path.basename(c));
+    try { if (fs.existsSync(p)) fs.unlinkSync(p); } catch {}
+  }
+  sendJson(res, 200, { ok: true, removed });
+}
+
+async function handleUpdate(req, res) {
+  const { id, bg } = await readBody(req);
+  if (!['black', 'white'].includes(bg)) return sendJson(res, 400, { error: 'Invalid color' });
+  const designs = getDesigns();
+  const d = designs.find(x => x.id === id);
+  if (!d) return sendJson(res, 404, { error: 'Design not found' });
+  d.bg = bg;
+  saveDesigns(designs);
+  sendJson(res, 200, { ok: true, design: d });
+}
+
+/* ---------- server ---------- */
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host}`);
+  const parts = url.pathname.split('/').filter(Boolean);
+
+  try {
+    if (req.method === 'GET' && url.pathname === '/') {
+      const html = fs.readFileSync(DASH_FILE);
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(html);
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/state') {
+      const designs = getDesigns();
+      const black = designs.filter(d => d.bg === 'black').length;
+      return sendJson(res, 200, {
+        designs,
+        total: designs.length,
+        black,
+        white: designs.length - black,
+        ...gitState()
+      });
+    }
+
+    if (req.method === 'GET' && parts[0] === 'images' && parts.length === 2) {
+      const safe = path.basename(decodeURIComponent(parts[1]));
+      const file = path.join(IMG_DIR, safe);
+      if (!file.startsWith(IMG_DIR) || !fs.existsSync(file)) { res.writeHead(404); return res.end('Not found'); }
+      const ext = path.extname(file).toLowerCase();
+      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+      return fs.createReadStream(file).pipe(res);
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/add') return await handleAdd(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/delete') return await handleDelete(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/update') return await handleUpdate(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/publish') {
+      const result = publish();
+      return sendJson(res, result.ok ? 200 : 500, { ...result, ...gitState() });
+    }
+
+    res.writeHead(404);
+    res.end('Not found');
+  } catch (err) {
+    sendJson(res, 500, { error: err.message });
+  }
+});
+
+server.listen(PORT, '127.0.0.1', () => {
+  const link = `http://localhost:${PORT}`;
+  console.log('\n  AuraFrags Design Manager');
+  console.log('  ------------------------');
+  console.log('  Dashboard: ' + link);
+  console.log('  Press Ctrl+C to stop.\n');
+  if (process.platform === 'win32' && process.env.NO_OPEN !== '1') exec(`start "" "${link}"`);
+});

@@ -1,122 +1,90 @@
-# AuraFrags Website – How To Update Guide
+# AuraFrags — How To Manage The Site
 
-## 📁 Folder Structure
+The easiest way to add / delete / update designs is the **Design Manager dashboard**.
+It also publishes your changes to Git (and thus your live site) in one click.
+
+---
+
+## 🚀 One-time setup
+
+1. Install **Node.js** (once): https://nodejs.org  (LTS version).
+2. That's it. No other installs needed.
+
+---
+
+## 🖥️ Open the dashboard
+
+Double-click **`Start-Dashboard.bat`** in this folder.
+
+- A browser window opens at `http://localhost:4173`
+- Keep the black command window open while you work
+- Close it (or press `Ctrl + C`) when you're done
+
+---
+
+## ➕ Add a new design
+
+1. In the dashboard, **choose or drag an image** (JPG / PNG / WEBP, max 25MB).
+2. Pick the **T-shirt color** (Black or White).
+3. Click **Add to gallery**.
+
+The image is saved as `images/design-NN.jpg` and added to `index.html` automatically.
+All counters (61, 33, 28, etc.) update on the website by themselves.
+
+## 🗑️ Delete a design
+
+Click **Delete** on any design card. This removes it from the gallery **and** deletes the image file.
+
+## ↔️ Change a design's color
+
+Click the **↔ black / white** button on a card to switch which shirt it shows on.
+
+---
+
+## 🚀 Publish (update the live site)
+
+1. Make all your changes in the dashboard.
+2. Click **Publish to site** (top right).
+3. It runs `git add`, `git commit` and `git push` for you.
+
+> If publishing fails, check the log in the dashboard. It usually means Git is not
+> logged in or the remote/branch is not set up yet.
+
+---
+
+## ✍️ Edit text, prices & phone number (manual)
+
+Open `index.html` in any text editor:
+
+- **Prices:** search for `1,499`, `2,799`, `1,199` and update them.
+- **Deal banner:** search for `Flat Rs. 400` to change the launch deal.
+- **WhatsApp number:** search for `923396255508` and replace with your number
+  (country code, no `+` or spaces).
+- **Occasion discounts / reviews / FAQ:** edit the matching sections directly.
+
+---
+
+## 🖼️ Manual add (without the dashboard)
+
+Only if you prefer editing by hand:
+
+1. Put your image in `images/` named like `design-87.jpg`.
+2. In `index.html`, find `const DESIGNS=[` and add:
+   ```js
+   {id:'87',bg:'black'},
+   ```
+   (`bg` is `black` or `white`.) Counters update automatically.
+
+---
+
+## 🌐 First-time Git setup (once)
+
+If `Publish` complains, run these in this folder once:
+
+```bash
+git init
+git remote add origin https://github.com/USERNAME/REPO.git
+git branch -M main
 ```
-AuraFrags/
-├── index.html        ← Main website file (upload this to your hosting)
-├── images/           ← Put all your T-shirt design photos here
-│   ├── design1.jpg
-│   ├── design2.jpg
-│   └── ...
-└── HOW-TO-UPDATE.md  ← This guide
-```
 
----
-
-## 📱 Step 1 — Add Your WhatsApp Number
-
-Open `index.html` in Notepad (right-click → Open with → Notepad).
-
-Press **Ctrl+H** (Find & Replace):
-- Find:    `923XXXXXXXXX`
-- Replace: `923001234567`  ← your actual number with country code, no + or spaces
-
-Click "Replace All". Save the file.
-
-> Example: If your number is 0300-1234567, enter: 923001234567
-
----
-
-## 🖼️ Step 2 — Add Your Own Design Photos
-
-1. Take photos of your T-shirt designs (or get product mockup images)
-2. Save them inside the `images/` folder
-3. Name them simply: `design1.jpg`, `design2.jpg` etc.
-
-Then in `index.html`, find this comment inside a card:
-```html
-<!-- Replace src with your image: <img src="images/design1.jpg" alt="Design Name"> -->
-<div class="placeholder-art">🌆</div>
-```
-
-Replace those two lines with:
-```html
-<img src="images/design1.jpg" alt="Streetwear City Graphic">
-```
-
----
-
-## ➕ Step 3 — Add a New Design Card
-
-Copy this block and paste it inside the `<div class="grid" id="designGrid">` section:
-
-```html
-<div class="card" data-category="graphic">
-  <div class="card-img">
-    <img src="images/YOUR-IMAGE.jpg" alt="Your Design Name">
-    <span class="card-badge new">New</span>
-    <span class="price-tag">Rs. 850</span>
-  </div>
-  <div class="card-body">
-    <div class="card-title">Your Design Name</div>
-    <div class="card-desc">Short description of this design.</div>
-    <div class="card-tags">
-      <span class="tag">Graphic</span>
-      <span class="tag">Unisex</span>
-      <span class="tag">S–XXL</span>
-    </div>
-    <div class="card-footer">
-      <a class="btn-sm wa" href="https://wa.me/923XXXXXXXXX?text=Hi%2C%20I%20want%20to%20order%20YOUR%20DESIGN!" target="_blank">
-        📲 Order
-      </a>
-      <button class="btn-sm info" onclick="showDetails('Your Design Name', 'Full description here.', 'Rs. 850')">
-        ℹ️ Info
-      </button>
-    </div>
-  </div>
-</div>
-```
-
-**data-category options:** `graphic` | `plain` | `quote` | `couple` | `custom`
-
----
-
-## 🌐 Step 4 — Upload to Your Hosting
-
-1. Login to your hosting control panel (cPanel, Plesk, etc.)
-2. Go to **File Manager**
-3. Open the `public_html` folder (or `www` folder)
-4. Upload:
-   - `index.html`
-   - The entire `images/` folder
-5. Visit your domain — your website is live! ✅
-
----
-
-## 📷 Step 5 — Generate QR Code for Panaflex
-
-1. Go to: **https://qr.io** or **https://www.qrcode-monkey.com**
-2. Enter your website URL (e.g. `https://yourdomain.com`)
-3. Customize color (use your brand color: orange #ff6b35)
-4. Download as **PNG** at high resolution (minimum 1000×1000 px)
-5. Give this PNG to your panaflex/banner designer
-
-> 💡 Tip: Add text near the QR code on the banner:
-> "Scan to browse designs & order" or "اسکین کریں اور ڈیزائن دیکھیں"
-
----
-
-## 📞 Step 6 — Update Contact Info
-
-In `index.html`, search for `[Your City, Pakistan]` and replace with your actual city.
-Search for `0300-XXXXXXX` and replace with your phone number.
-
----
-
-## 🎨 Change Brand Color
-
-The orange color is `#ff6b35`. To change it, press Ctrl+H in Notepad:
-- Find:    `#ff6b35`
-- Replace: your color code (e.g. `#3498db` for blue)
-
-Click Replace All and save.
+After that, the dashboard's **Publish to site** button handles everything.
