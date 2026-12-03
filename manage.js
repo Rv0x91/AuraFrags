@@ -61,6 +61,54 @@ function saveDesigns(arr) {
   writeHtml(html.replace(/const DESIGNS=\[[\s\S]*?\];/, serializeDesigns(arr)));
 }
 
+function saveDesignsAndRefs(arr, mapping) {
+  const html = readHtml();
+  let out = html.replace(/const DESIGNS=\[[\s\S]*?\];/, serializeDesigns(arr));
+  if (mapping) {
+    const fallback = arr.length ? arr[0].id : null;
+    out = out.replace(/images\/design-(\d+)(\.[a-z0-9]+)/gi, (m, id, ext) => {
+      const nid = mapping[id];
+      if (nid) return `images/design-${nid}${ext}`;
+      if (fallback) return `images/design-${fallback}${ext}`;
+      return m;
+    });
+  }
+  writeHtml(out);
+}
+
+// Renumber all designs to 01..N and rename their image files to match.
+// Returns a map of oldId -> newId so hard-coded <img> references can be fixed.
+function renumberDesigns(arr) {
+  const mapping = {};
+  const moves = [];
+  arr.forEach((d, i) => {
+    const oldId = d.id;
+    const newId = String(i + 1).padStart(2, '0');
+    mapping[oldId] = newId;
+    const oldFile = d.f ? path.basename(d.f) : `design-${oldId}.jpg`;
+    const ext = (path.extname(oldFile) || '.jpg').toLowerCase();
+    const newFile = `design-${newId}${ext}`;
+    if (oldFile !== newFile) moves.push([oldFile, newFile]);
+    d.id = newId;
+    if (ext === '.jpg') delete d.f; else d.f = newFile;
+  });
+
+  const temps = [];
+  moves.forEach(([from, to], i) => {
+    const src = path.join(IMG_DIR, from);
+    if (!fs.existsSync(src)) return;
+    const tmp = path.join(IMG_DIR, `.__ren-${process.pid}-${i}-${from}`);
+    try { fs.renameSync(src, tmp); temps.push([tmp, path.join(IMG_DIR, to)]); } catch {}
+  });
+  temps.forEach(([tmp, dest]) => {
+    try {
+      if (fs.existsSync(dest)) fs.unlinkSync(dest);
+      fs.renameSync(tmp, dest);
+    } catch {}
+  });
+  return mapping;
+}
+
 function getDesigns() { return parseDesigns(readHtml()); }
 
 function nextId(arr) {
@@ -207,9 +255,8 @@ async function handleDelete(req, res) {
   if (idx === -1) return sendJson(res, 404, { error: 'Design not found' });
 
   const [removed] = designs.splice(idx, 1);
-  saveDesigns(designs);
 
-  // remove the image file
+  // remove the deleted design's image file first (frees its number for reuse)
   const candidates = [];
   if (removed.f) candidates.push(removed.f);
   for (const e of ALLOWED_EXT) candidates.push(`design-${id}${e}`);
@@ -217,6 +264,11 @@ async function handleDelete(req, res) {
     const p = path.join(IMG_DIR, path.basename(c));
     try { if (fs.existsSync(p)) fs.unlinkSync(p); } catch {}
   }
+
+  // renumber the rest to 01..N so there are no gaps, and rename files to match
+  const mapping = renumberDesigns(designs);
+  saveDesignsAndRefs(designs, mapping);
+
   sendJson(res, 200, { ok: true, removed });
 }
 
