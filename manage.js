@@ -345,10 +345,13 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    if (req.method === 'GET' && parts[0] === 'images' && parts.length === 2) {
-      const safe = path.basename(decodeURIComponent(parts[1]));
-      const file = path.join(IMG_DIR, safe);
-      if (!file.startsWith(IMG_DIR) || !fs.existsSync(file)) { res.writeHead(404); return res.end('Not found'); }
+    if (req.method === 'GET' && parts[0] === 'images' && parts.length >= 2) {
+      const rel = parts.slice(1).map(p => decodeURIComponent(p)).join('/');
+      const file = path.join(IMG_DIR, rel);
+      const inside = file === IMG_DIR || file.startsWith(IMG_DIR + path.sep);
+      let stat = null;
+      try { stat = fs.statSync(file); } catch {}
+      if (!inside || !stat || stat.isDirectory()) { res.writeHead(404); return res.end('Not found'); }
       const ext = path.extname(file).toLowerCase();
       res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-store' });
       return fs.createReadStream(file).pipe(res);

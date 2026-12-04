@@ -90,6 +90,30 @@ select{width:100%;background:var(--panel2);border:1px solid var(--line);color:va
 #log.show{display:block}
 .toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:.7rem 1.1rem;border-radius:10px;font-size:.82rem;opacity:0;pointer-events:none;transition:all .25s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* design color-preview modal */
+.card img{cursor:zoom-in}
+.pm-backdrop{position:fixed;inset:0;background:rgba(6,4,12,.82);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:1rem}
+.pm-backdrop.show{display:flex}
+.pm{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;width:min(980px,100%);max-height:94vh;display:grid;grid-template-columns:1fr 300px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.pm-stage{position:relative;background:#0a0810;min-height:420px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pm-tee{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none}
+.pm-print{position:absolute;width:52%;aspect-ratio:3/4;left:24%;top:22%;cursor:grab;touch-action:none;will-change:left,top,width}
+.pm-print.drag{cursor:grabbing}
+.pm-print img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.pm-empty{position:absolute;bottom:.6rem;left:.6rem;right:.6rem;font-size:.66rem;color:var(--muted);background:rgba(0,0,0,.55);padding:.4rem .55rem;border-radius:8px;text-align:center;line-height:1.4}
+.pm-side{padding:1.2rem;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:.9rem;overflow:auto}
+.pm-close{position:absolute;top:.7rem;right:.7rem;z-index:3;background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+.pm-title{font-weight:800;font-size:1rem}
+.pm-label{font-size:.68rem;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:.35rem}
+.pm-swatches{display:flex;flex-wrap:wrap;gap:.45rem}
+.sw{width:34px;height:34px;border-radius:8px;border:2px solid rgba(255,255,255,.18);cursor:pointer;transition:transform .12s,border-color .2s}
+.sw:hover{transform:scale(1.1)}
+.sw.on{border-color:var(--violet2);box-shadow:0 0 0 2px rgba(139,92,246,.4)}
+.pm-ctrl input[type=range]{width:100%;accent-color:var(--violet)}
+.pm-note{font-size:.68rem;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:.7rem}
+.pm-note code{color:var(--violet2);font-size:.66rem}
+@media(max-width:760px){.pm{grid-template-columns:1fr;max-height:94vh;overflow:auto}.pm-stage{min-height:52vh}.pm-side{border-left:none;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -171,6 +195,33 @@ select{width:100%;background:var(--panel2);border:1px solid var(--line);color:va
 
 <div class="toast" id="toast"></div>
 
+<div class="pm-backdrop" id="pmBackdrop" onclick="if(event.target===this)closePreview()">
+  <div class="pm">
+    <button class="pm-close" onclick="closePreview()" aria-label="Close">✕</button>
+    <div class="pm-stage" id="pmStage">
+      <img class="pm-tee" id="pmTee" alt=""/>
+      <div class="pm-print" id="pmPrint"><img id="pmDesign" alt="design preview"/></div>
+      <div class="pm-empty" id="pmEmpty" style="display:none"></div>
+    </div>
+    <div class="pm-side">
+      <div>
+        <div class="pm-title">Design #<span id="pmId"></span></div>
+        <div class="pm-label" style="margin-top:.3rem">Shirt colour</div>
+      </div>
+      <div class="pm-swatches" id="pmSwatches"></div>
+      <div>
+        <div class="pm-label">Size</div>
+        <input type="range" id="pmScale" min="20" max="120" value="52"/>
+      </div>
+      <div>
+        <div class="pm-label">Opacity</div>
+        <input type="range" id="pmOpacity" min="30" max="100" value="100"/>
+      </div>
+      <div class="pm-note">Drag the design to position it on the shirt.<br/>For a real photo preview, add blank tee photos to <code>images/mockups/tee-&lt;colour&gt;.jpg</code>.</div>
+    </div>
+  </div>
+</div>
+
 <script>
 const $ = s => document.querySelector(s);
 let state = { designs: [] };
@@ -203,13 +254,16 @@ function render(){
     const next = d.bg === 'black' ? 'white' : 'black';
     const sold = !!d.out;
     return `<div class="card">
-      <img src="${thumb(d)}" loading="lazy" alt="Design ${d.id}"/>
+      <img src="${thumb(d)}" loading="lazy" alt="Design ${d.id}" onclick="openPreview('${d.id}')"/>
       <div class="body">
         <div class="meta"><span class="id">#${d.id}</span><span class="badge ${d.bg}">${d.bg}</span></div>
         <div class="availb"><span class="avail-badge ${sold ? 'off' : 'on'}">${sold ? 'Unavailable' : 'Available'}</span></div>
         <button class="btn ${sold ? 'live' : 'ghost'} avail-toggle" onclick="toggleAvail('${d.id}', ${!sold})">${sold ? '✓ Mark available' : '✕ Mark unavailable'}</button>
         <div class="row">
+          <button class="btn ghost" onclick="openPreview('${d.id}')">🎨 Preview</button>
           <button class="btn ghost" onclick="toggleBg('${d.id}','${next}')">↔ ${next}</button>
+        </div>
+        <div class="row" style="margin-top:.35rem">
           <button class="btn danger" onclick="delDesign('${d.id}')">Delete</button>
         </div>
       </div>
@@ -341,6 +395,92 @@ function toast(msg){
   t.textContent = msg; t.classList.add('show');
   clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200);
 }
+
+/* ---------- design colour / model preview ---------- */
+const SHIRT_COLORS = [
+  {name:'black', hex:'#111111'},
+  {name:'white', hex:'#f3f1ec'},
+  {name:'navy',  hex:'#1c2a4a'},
+  {name:'grey',  hex:'#8a8f98'},
+  {name:'maroon',hex:'#5b1f2a'},
+  {name:'olive', hex:'#4d5330'},
+  {name:'red',   hex:'#a3202a'},
+  {name:'royal', hex:'#1f48a8'},
+  {name:'forest',hex:'#1f4030'},
+  {name:'sand',  hex:'#c9b48f'}
+];
+let pv = { design:null, color:'black', scale:52, x:24, y:22 };
+
+function openPreview(id){
+  const d = state.designs.find(x => x.id === id);
+  if(!d) return;
+  pv.design = d;
+  pv.color = d.bg === 'white' ? 'white' : 'black';
+  pv.scale = 52; pv.x = 24; pv.y = 22;
+  $('#pmId').textContent = d.id;
+  $('#pmDesign').src = thumb(d);
+  $('#pmDesign').style.mixBlendMode = d.bg === 'white' ? 'multiply' : 'screen';
+  $('#pmScale').value = pv.scale;
+  $('#pmOpacity').value = 100;
+  buildSwatches();
+  applyPreview();
+  $('#pmBackdrop').classList.add('show');
+}
+
+function closePreview(){ $('#pmBackdrop').classList.remove('show'); }
+
+function buildSwatches(){
+  $('#pmSwatches').innerHTML = SHIRT_COLORS.map(c =>
+    `<button class="sw ${c.name === pv.color ? 'on' : ''}" style="background:${c.hex}" title="${c.name}" onclick="selectColor('${c.name}')"></button>`
+  ).join('');
+}
+
+function selectColor(name){ pv.color = name; buildSwatches(); applyPreview(); }
+
+function applyPreview(){
+  const c = SHIRT_COLORS.find(x => x.name === pv.color) || SHIRT_COLORS[0];
+  const stage = $('#pmStage'), tee = $('#pmTee'), empty = $('#pmEmpty');
+  stage.style.background = c.hex;
+  empty.style.display = 'none';
+  tee.style.display = 'block';
+  tee.onload = () => { empty.style.display = 'none'; };
+  tee.onerror = () => {
+    tee.style.display = 'none';
+    empty.style.display = 'block';
+    empty.innerHTML = 'Flat colour preview — add a real photo at <code>images/mockups/tee-' + pv.color + '.jpg</code>';
+  };
+  tee.src = 'images/mockups/tee-' + pv.color + '.jpg';
+  const p = $('#pmPrint');
+  p.style.width = pv.scale + '%';
+  p.style.left = pv.x + '%';
+  p.style.top = pv.y + '%';
+  p.style.opacity = ($('#pmOpacity').value / 100);
+}
+
+$('#pmScale').addEventListener('input', e => { pv.scale = +e.target.value; $('#pmPrint').style.width = pv.scale + '%'; });
+$('#pmOpacity').addEventListener('input', e => { $('#pmPrint').style.opacity = e.target.value / 100; });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closePreview(); });
+
+(function(){
+  const p = $('#pmPrint');
+  let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, st = null;
+  p.addEventListener('pointerdown', e => {
+    dragging = true; p.classList.add('drag');
+    try { p.setPointerCapture(e.pointerId); } catch(_) {}
+    st = $('#pmStage').getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY; ox = pv.x; oy = pv.y;
+  });
+  p.addEventListener('pointermove', e => {
+    if(!dragging) return;
+    pv.x = ox + (e.clientX - sx) / st.width * 100;
+    pv.y = oy + (e.clientY - sy) / st.height * 100;
+    p.style.left = pv.x + '%';
+    p.style.top = pv.y + '%';
+  });
+  const end = () => { dragging = false; p.classList.remove('drag'); };
+  p.addEventListener('pointerup', end);
+  p.addEventListener('pointercancel', end);
+})();
 
 load();
 </script>
