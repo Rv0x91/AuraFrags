@@ -3,776 +3,350 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>AuraFrags 🔥 Custom T-Shirt Designs</title>
-<meta name="description" content="Anime, streetwear & Peaky Blinders print-ready T-shirt designs. Order in 10 seconds on WhatsApp. Cash on Delivery, 48hr delivery, nationwide."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<style>
-:root{
-  --cream:#F4F0E6;--paper:#FFFDF7;--ink:#111111;
-  --violet:#7C3AED;--violet-lt:#C4B5FD;--pink:#FF2E88;--blue:#2B4EFF;--orange:#FF6B35;--gold:#FFC93C;
-  --sh:6px 6px 0 var(--ink);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{background:var(--cream);color:var(--ink);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{text-decoration:none;color:inherit}
-img{display:block;max-width:100%}
-button{font-family:inherit}
-::selection{background:var(--pink);color:#fff}
-.display{font-family:'Archivo Black',sans-serif;letter-spacing:-.5px;line-height:.92;text-transform:uppercase}
-
-/* ---------- announcement marquee ---------- */
-.ann{background:var(--ink);color:var(--violet-lt);overflow:hidden;padding:.55rem 0;border-bottom:3px solid var(--ink)}
-.ann-track{display:flex;gap:2.5rem;width:max-content;animation:marq 26s linear infinite;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
-.ann-track span{display:flex;align-items:center;gap:.6rem}
-.ann-track b{color:#fff}
-@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:500;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 2rem;height:72px;background:var(--cream);border-bottom:3px solid var(--ink)}
-.nav-logo{font-family:'Archivo Black',sans-serif;font-size:1.35rem;letter-spacing:-.5px;text-transform:uppercase;display:flex;align-items:center;gap:.4rem}
-.nav-logo .blob{width:22px;height:22px;background:var(--pink);border:3px solid var(--ink);border-radius:50%;display:inline-block;animation:spin 6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.nav-links{display:flex;gap:1.6rem;align-items:center}
-.nav-links a{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;position:relative;padding:.2rem 0}
-.nav-links a::after{content:'';position:absolute;left:0;bottom:-2px;width:0;height:3px;background:var(--pink);transition:width .2s}
-.nav-links a:hover::after{width:100%}
-.nav-order{display:inline-flex;align-items:center;gap:.4rem;background:var(--ink);color:var(--violet-lt);border:3px solid var(--ink);border-radius:10px;font-weight:700;font-size:.8rem;padding:.55rem 1.1rem;text-transform:uppercase;box-shadow:3px 3px 0 var(--pink);transition:transform .15s,box-shadow .15s}
-.nav-order:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pink)}
-@media(max-width:820px){.nav-links{display:none}.nav{padding:0 1.2rem}}
-
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:700;font-size:.9rem;padding:.95rem 1.7rem;border:3px solid var(--ink);border-radius:12px;background:var(--violet);color:#fff;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-transform:uppercase;letter-spacing:.4px;cursor:pointer}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
-.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
-.btn.pink{background:var(--pink);color:#fff}
-.btn.blue{background:var(--blue);color:#fff}
-.btn.white{background:var(--paper);color:var(--ink)}
-.btn.sm{font-size:.78rem;padding:.7rem 1.1rem;box-shadow:4px 4px 0 var(--ink)}
-
-/* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;padding:3rem 2rem 4rem;background:
-  radial-gradient(circle at 12% 18%,rgba(124,58,237,.4) 0,transparent 22%),
-  radial-gradient(circle at 88% 12%,rgba(43,78,255,.16) 0,transparent 24%),
-  radial-gradient(circle at 78% 92%,rgba(255,46,136,.18) 0,transparent 26%),
-  var(--cream)}
-.hero-inner{max-width:1220px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:var(--paper);border:3px solid var(--ink);border-radius:50px;padding:.35rem .9rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;box-shadow:3px 3px 0 var(--ink);margin-bottom:1.4rem}
-.eyebrow .live{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.3s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.55)}}
-.hero h1{font-size:clamp(2.9rem,7.5vw,5.6rem);margin-bottom:1.3rem}
-.hero h1 .mark{position:relative;display:inline-block;z-index:0}
-.hero h1 .mark::before{content:'';position:absolute;inset:8% -2% 6% -2%;background:var(--violet);z-index:-1;transform:rotate(-1.5deg);border:3px solid var(--ink);border-radius:8px}
-.hero h1 .mark.pink::before{background:var(--pink)}
-.hero h1 .mark.pink{color:#fff}
-.hero-sub{font-size:1.02rem;color:#3a3a3a;max-width:470px;line-height:1.6;margin-bottom:1.8rem}
-.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
-.hero-trust{display:flex;gap:1.3rem;flex-wrap:wrap;margin-top:1.8rem}
-.htrust{display:flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600}
-.htrust span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--violet);color:#fff;border:2px solid var(--ink);font-size:.7rem}
-
-/* hero visual */
-.hero-visual{position:relative;height:540px;display:flex;align-items:center;justify-content:center}
-.hero-blob{position:absolute;width:380px;height:380px;background:var(--blue);border:3px solid var(--ink);border-radius:48% 52% 58% 42%/45% 40% 60% 55%;animation:morph 8s ease-in-out infinite;box-shadow:10px 10px 0 rgba(17,17,17,.15)}
-@keyframes morph{0%,100%{border-radius:48% 52% 58% 42%/45% 40% 60% 55%;transform:rotate(0)}50%{border-radius:58% 42% 45% 55%/55% 60% 40% 45%;transform:rotate(8deg)}}
-.hv-card{position:relative;z-index:2;width:300px;background:var(--paper);border:3px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-4deg);overflow:hidden;animation:floaty 5s ease-in-out infinite}
-.hv-card img{width:100%;aspect-ratio:3/4;object-fit:cover}
-@keyframes floaty{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-14px)}}
-.hv-mini{position:absolute;z-index:3;width:110px;background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:5px 5px 0 var(--ink);overflow:hidden}
-.hv-mini img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.hv-mini.a{top:20px;right:0;transform:rotate(8deg);animation:floaty 6s ease-in-out infinite}
-.hv-mini.b{bottom:10px;left:-10px;transform:rotate(-9deg);animation:floaty 7s ease-in-out infinite .5s}
-.stk{position:absolute;z-index:4;display:flex;align-items:center;gap:.3rem;font-family:'Archivo Black',sans-serif;font-size:.72rem;text-transform:uppercase;padding:.45rem .8rem;border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--ink)}
-.stk.s1{top:8%;left:2%;background:var(--gold);transform:rotate(-8deg)}
-.stk.s2{top:44%;right:-4%;background:var(--violet);color:#fff;transform:rotate(6deg)}
-.stk.s3{bottom:6%;right:16%;background:var(--pink);color:#fff;transform:rotate(-4deg)}
-@media(max-width:900px){
-  .hero-inner{grid-template-columns:1fr;text-align:center;gap:1rem}
-  .hero-sub{margin-left:auto;margin-right:auto}
-  .hero-ctas,.hero-trust{justify-content:center}
-  .hero-visual{height:430px;margin-top:1rem}
-  .hero-blob{width:300px;height:300px}
-  .hv-card{width:240px}
-}
-
-/* ---------- deal banner ---------- */
-.deal{max-width:1220px;margin:0 auto;padding:1rem 2rem 0}
-.deal-inner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:1.6rem;flex-wrap:wrap;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:22px;padding:2rem 2.2rem;box-shadow:8px 8px 0 var(--violet)}
-.deal-inner::before{content:'';position:absolute;width:320px;height:320px;background:radial-gradient(circle,rgba(124,58,237,.55),transparent 65%);top:-55%;right:8%;animation:gp 5s ease-in-out infinite;pointer-events:none}
-.deal-tag{display:inline-flex;align-items:center;gap:.45rem;background:var(--violet);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.35rem .85rem;border:2px solid #fff;border-radius:50px;margin-bottom:.8rem}
-.deal h2{font-family:'Archivo Black',sans-serif;font-size:clamp(1.7rem,4.5vw,2.7rem);text-transform:uppercase;line-height:1}
-.deal h2 .hl{display:inline-block;background:var(--violet);color:#fff;padding:0 .35rem;border-radius:7px;transform:rotate(-1.5deg)}
-.deal p{color:#c9c9c9;font-size:.9rem;margin-top:.55rem}
-.deal p s{color:#777}
-.deal-right{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:.9rem}
-.cdown{display:flex;gap:.5rem}
-.cd-box{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:10px;min-width:60px;text-align:center;padding:.45rem .3rem;box-shadow:3px 3px 0 var(--violet)}
-.cd-box b{display:block;font-family:'Archivo Black',sans-serif;font-size:1.45rem;line-height:1}
-.cd-box span{display:block;font-size:.55rem;text-transform:uppercase;letter-spacing:.6px;color:#666;font-weight:700;margin-top:.15rem}
-@media(max-width:640px){.deal{padding:1rem 1.2rem 0}.deal-inner{padding:1.7rem 1.4rem}}
-
-/* ---------- ticker strip ---------- */
-.strip{background:var(--violet);color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;padding:.7rem 0}
-.strip-track{display:flex;gap:2rem;width:max-content;animation:marq 22s linear infinite;white-space:nowrap}
-.strip-track span{font-family:'Archivo Black',sans-serif;font-size:1rem;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:2rem}
-.strip-track b{color:var(--pink)}
-.strip:hover .strip-track{animation-play-state:paused}
-
-/* ---------- section shell ---------- */
-.wrap{max-width:1220px;margin:0 auto;padding:4.5rem 2rem}
-.sec-head{margin-bottom:2.4rem}
-.s-tag{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:var(--violet-lt);font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.35rem .85rem;border-radius:50px;margin-bottom:.9rem;transform:rotate(-1.5deg)}
-.s-title{font-size:clamp(2rem,5.5vw,3.6rem);margin-bottom:.5rem}
-.s-sub{color:#555;font-size:.95rem;max-width:560px}
-
-/* reveal */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
-.reveal.on{opacity:1;transform:none}
-
-/* ---------- stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:1.6rem 1rem;text-align:center;box-shadow:var(--sh);transition:transform .18s}
-.stat:hover{transform:translate(-3px,-3px)}
-.stat:nth-child(1){background:var(--violet);color:#fff}
-.stat:nth-child(2){background:var(--pink);color:#fff}
-.stat:nth-child(3){background:var(--blue);color:#fff}
-.stat:nth-child(4){background:var(--gold)}
-.stat-n{font-family:'Archivo Black',sans-serif;font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1}
-.stat-l{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:.4rem;opacity:.8}
-
-/* ---------- gallery ---------- */
-.gallery-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:2rem}
-.filters{display:flex;gap:.5rem;flex-wrap:wrap}
-.fbtn{font-size:.75rem;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:.55rem 1rem;border-radius:50px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;transition:all .15s;box-shadow:3px 3px 0 var(--ink)}
-.fbtn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
-.fbtn.on{background:var(--ink);color:var(--violet-lt)}
-.count-badge{margin-left:auto;font-size:.75rem;font-weight:700;background:var(--violet);color:#fff;border:3px solid var(--ink);border-radius:50px;padding:.5rem 1rem;box-shadow:3px 3px 0 var(--ink)}
-@media(max-width:560px){.count-badge{margin-left:0}}
-
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
-.gcard{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:5px 5px 0 var(--ink);transition:transform .18s,box-shadow .18s}
-.gcard:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
-.gcard-img{position:relative;aspect-ratio:3/4;overflow:hidden;background:#E9E5DB}
-.gcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.gcard:hover .gcard-img img{transform:scale(1.07)}
-.gcard-bg{position:absolute;top:.6rem;left:.6rem;font-size:.6rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:.22rem .55rem;border-radius:6px;border:2px solid var(--ink);z-index:2}
-.gcard-bg.blk{background:var(--ink);color:#fff}
-.gcard-bg.wht{background:#fff;color:var(--ink)}
-.gcard-sale{position:absolute;top:.6rem;right:.6rem;background:var(--pink);color:#fff;font-family:'Archivo Black',sans-serif;font-size:.58rem;padding:.3rem .5rem;border-radius:6px;border:2px solid var(--ink);z-index:2;transform:rotate(6deg)}
-.gcard-body{padding:.85rem .9rem 1rem}
-.gcard-num{font-size:.66rem;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px}
-.gcard-name{font-family:'Archivo Black',sans-serif;font-size:.95rem;margin:.15rem 0 .35rem;text-transform:uppercase}
-.gcard-stars{color:var(--orange);font-size:.72rem;letter-spacing:1px;margin-bottom:.55rem}
-.gcard-bottom{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.gcard-price{font-family:'Archivo Black',sans-serif;font-size:1.15rem}
-.gcard-price s{font-family:'Space Grotesk';font-size:.7rem;color:#aaa;font-weight:500;margin-left:.25rem}
-.gcard-order{display:inline-flex;align-items:center;gap:.3rem;background:var(--violet);color:#fff;border:3px solid var(--ink);border-radius:8px;font-weight:700;font-size:.72rem;padding:.45rem .7rem;box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s;text-transform:uppercase}
-.gcard-order:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
-.gcard.soldout .gcard-img img{filter:grayscale(.85);opacity:.6}
-.gcard-sold{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;background:rgba(17,17,17,.4)}
-.gcard-sold span{background:var(--ink);color:#fff;font-family:'Archivo Black',sans-serif;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;padding:.45rem .85rem;border:2px solid #fff;border-radius:8px;transform:rotate(-6deg)}
-.gcard-order.off{background:#e2ded4;color:#8a8a8a;pointer-events:none;box-shadow:none;border-color:#c7c2b6}
-.lb-wa.off{background:#5a5a5a;color:#d6d0c4;pointer-events:none;box-shadow:none}
-
-/* ---------- feature banner ---------- */
-.feature{position:relative;overflow:hidden;background:var(--blue);border:3px solid var(--ink);border-radius:24px;padding:3.4rem 2rem;text-align:center;color:#fff;box-shadow:var(--sh)}
-.feature::before{content:'';position:absolute;width:460px;height:460px;background:radial-gradient(circle,rgba(124,58,237,.35),transparent 65%);top:-40%;right:-10%;animation:gp 5s ease-in-out infinite}
-.feature::after{content:'';position:absolute;width:360px;height:360px;background:radial-gradient(circle,rgba(255,46,136,.5),transparent 65%);bottom:-50%;left:-5%;animation:gp 6s ease-in-out infinite}
-@keyframes gp{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
-.feature h2{position:relative;z-index:1;font-size:clamp(1.8rem,5vw,3rem);margin-bottom:.7rem}
-.feature h2 .mark{background:var(--violet);color:#fff;padding:0 .3rem;border-radius:6px}
-.feature p{position:relative;z-index:1;max-width:540px;margin:0 auto 1.6rem;color:rgba(255,255,255,.85);line-height:1.6}
-.feature .btn{position:relative;z-index:1}
-
-/* ---------- pricing ---------- */
-.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.4rem}
-.price-card{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:2rem 1.5rem;text-align:center;box-shadow:var(--sh);transition:transform .18s,box-shadow .18s}
-.price-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
-.price-card.hot{background:var(--gold)}
-.price-badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg);background:var(--pink);color:#fff;font-family:'Archivo Black',sans-serif;font-size:.62rem;letter-spacing:.5px;text-transform:uppercase;padding:.35rem .9rem;border:3px solid var(--ink);border-radius:50px;white-space:nowrap}
-.price-tier{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#777;margin-bottom:.7rem}
-.price-card.hot .price-tier{color:#334000}
-.price-amt{font-family:'Archivo Black',sans-serif;font-size:3rem;line-height:1}
-.price-amt small{font-size:.95rem;font-family:'Space Grotesk';font-weight:600;color:#666}
-.price-old{font-size:.85rem;color:#999;text-decoration:line-through;margin-top:.2rem}
-.price-desc{font-size:.82rem;color:#555;line-height:1.6;margin:.9rem 0 1.4rem}
-.price-card .btn{width:100%;font-size:.82rem;padding:.8rem 1rem}
-
-/* ---------- occasions banner (full-bleed) ---------- */
-.occ{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:3.4rem 0;margin-top:.5rem}
-.occ::before{content:'';position:absolute;width:540px;height:540px;background:radial-gradient(circle,rgba(255,46,136,.38),transparent 65%);top:-45%;right:-5%;animation:gp 6s ease-in-out infinite;pointer-events:none}
-.occ::after{content:'';position:absolute;width:440px;height:440px;background:radial-gradient(circle,rgba(124,58,237,.55),transparent 65%);bottom:-55%;left:-5%;animation:gp 7s ease-in-out infinite;pointer-events:none}
-.occ-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 2rem;text-align:center}
-.occ-tag{display:inline-flex;align-items:center;gap:.4rem;background:var(--gold);color:var(--ink);font-size:.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:.4rem 1rem;border:2px solid #fff;border-radius:50px;transform:rotate(-1.5deg)}
-.occ h2{font-family:'Archivo Black',sans-serif;font-size:clamp(1.8rem,5vw,3.2rem);text-transform:uppercase;line-height:1;margin:1rem 0 .8rem}
-.occ h2 .hl{color:var(--gold)}
-.occ p{color:#c9c9c9;max-width:640px;margin:0 auto 1.6rem;line-height:1.65;font-size:.95rem}
-.occ-pills{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1.9rem}
-.occ-pill{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.22);color:#fff;border-radius:50px;padding:.5rem 1rem;font-size:.8rem;font-weight:600;transition:transform .15s,background .15s}
-.occ-pill:hover{transform:translateY(-3px);background:rgba(255,255,255,.16)}
-.occ-pill b{color:var(--gold)}
-.occ-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:640px;margin:0 auto 1.9rem}
-@media(max-width:560px){.occ-tiers{grid-template-columns:1fr}}
-.occ-tier{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:1rem .5rem;text-align:center;transition:transform .15s,border-color .2s}
-.occ-tier:hover{transform:translateY(-3px);border-color:var(--gold)}
-.occ-tier .q{font-size:.66rem;letter-spacing:1px;text-transform:uppercase;color:#c9c9c9;font-weight:700}
-.occ-tier .p{font-family:'Archivo Black',sans-serif;font-size:1.7rem;line-height:1;margin-top:.3rem;color:var(--gold)}
-.occ-tier:nth-child(2) .p{color:var(--pink)}
-.occ-tier:nth-child(3) .p{color:var(--violet-lt)}
-.occ-tier small{display:block;font-size:.6rem;color:#9a9a9a;margin-top:.25rem;letter-spacing:.3px}
-.occ-note{font-size:.72rem;color:#9a9a9a;margin:-1.1rem 0 1.6rem}
-.occ .btn{background:var(--pink);color:#fff;box-shadow:5px 5px 0 rgba(255,255,255,.25)}
-
-/* vertical skyscraper deal banner (fills the blank side space on wide screens) */
-.side-deal{position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:700;display:none;flex-direction:column;width:300px;height:580px;max-height:calc(100vh - 120px);border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 rgba(17,17,17,.25);color:#fff;text-decoration:none;transition:transform .2s,box-shadow .2s,filter .2s}
-.side-deal:hover{transform:translateY(-50%) translateX(4px);box-shadow:12px 12px 0 rgba(17,17,17,.22);filter:brightness(1.06)}
-.sd-bg,.sd-overlay{position:absolute;inset:0}
-.sd-bg img{width:100%;height:100%;object-fit:cover}
-.sd-overlay{background:linear-gradient(180deg,rgba(76,29,149,.8) 0%,rgba(30,15,60,.92) 55%,rgba(17,17,17,.96) 100%)}
-.sd-content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.7rem 1.2rem 1.2rem}
-.sd-logo{font-family:'Archivo Black',sans-serif;font-size:.82rem;letter-spacing:.5px;display:flex;align-items:center;gap:.35rem;text-transform:uppercase}
-.sd-logo i{width:10px;height:10px;border-radius:50%;background:var(--pink);display:inline-block}
-.sd-title{font-family:'Archivo Black',sans-serif;font-size:1.85rem;line-height:.92;text-transform:uppercase;margin-top:.35rem}
-.sd-up{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:#d8c9ff;margin-top:.7rem}
-.sd-off{font-family:'Archivo Black',sans-serif;font-size:3rem;color:var(--gold);line-height:1;margin-top:.2rem;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.sd-sub{font-size:.72rem;color:#e2dcf0;line-height:1.6;margin-top:.9rem;text-transform:uppercase;letter-spacing:.4px}
-.sd-kicker{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:.8rem}
-.sd-tiers{display:flex;flex-direction:column;gap:.4rem;width:100%;margin-top:.9rem}
-.sd-tier{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.24);border-radius:9px;padding:.42rem .65rem}
-.sd-tier .sd-q{font-size:.6rem;text-transform:uppercase;letter-spacing:.4px;color:#e8e2f6;font-weight:700}
-.sd-tier .sd-p{font-family:'Archivo Black',sans-serif;font-size:.95rem;color:var(--gold);line-height:1}
-.sd-tier:nth-child(2) .sd-p{color:var(--pink)}
-.sd-tier:nth-child(3) .sd-p{color:var(--violet-lt)}
-.sd-sub2{font-size:.6rem;color:#cfc4ec;line-height:1.6;margin-top:.8rem;text-transform:uppercase;letter-spacing:.4px}
-.sd-note{font-size:.55rem;color:#a99fd0;margin-top:.55rem;line-height:1.5}
-.sd-btn{margin-top:auto;background:var(--pink);color:#fff;font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.4px;padding:.85rem .6rem;border:2px solid #fff;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.35);width:100%}
-@media(min-width:1880px){.side-deal{display:flex}.occ{display:none}}
-
-/* ---------- steps ---------- */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem}
-.step{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:2rem 1.5rem;box-shadow:var(--sh);overflow:hidden;transition:transform .18s}
-.step:hover{transform:translate(-3px,-3px)}
-.step:nth-child(1){background:#fff}
-.step:nth-child(2){background:#FFE9F1}
-.step:nth-child(3){background:#EAF1FF}
-.step:nth-child(4){background:#FFF6D6}
-.step-n{font-family:'Archivo Black',sans-serif;font-size:4rem;line-height:1;color:rgba(17,17,17,.08);position:absolute;top:.4rem;right:1rem}
-.step-icon{font-size:1.9rem;margin-bottom:.8rem}
-.step h3{font-family:'Archivo Black',sans-serif;font-size:1rem;text-transform:uppercase;margin-bottom:.4rem}
-.step p{font-size:.82rem;color:#555;line-height:1.6}
-
-/* ---------- reviews ---------- */
-.rating-hero{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;background:var(--gold);border:3px solid var(--ink);border-radius:16px;padding:1.2rem 1.5rem;box-shadow:var(--sh);width:fit-content}
-.rating-big{font-family:'Archivo Black',sans-serif;font-size:2.6rem;line-height:1}
-.rating-stars{color:var(--pink);letter-spacing:2px;font-size:1rem;-webkit-text-stroke:1px var(--ink)}
-.rating-sub{font-size:.8rem;font-weight:600;color:#333}
-.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem}
-.rev{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:1.6rem;box-shadow:var(--sh);transition:transform .18s}
-.rev:hover{transform:translate(-3px,-3px)}
-.rev-stars{color:var(--orange);letter-spacing:2px;font-size:.9rem;margin-bottom:.7rem}
-.rev-text{font-size:.88rem;line-height:1.7;font-weight:500;margin-bottom:1.1rem}
-.rev-who{display:flex;align-items:center;gap:.7rem}
-.rev-av{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Archivo Black',sans-serif;font-size:.9rem;border:3px solid var(--ink)}
-.rev-name{font-weight:700;font-size:.85rem}
-.rev-loc{font-size:.72rem;color:#888}
-.rev-verified{font-size:.6rem;color:#0a9d4d;font-weight:700;margin-left:auto;background:#E4FBEA;border:2px solid #0a9d4d;padding:.12rem .4rem;border-radius:50px}
-.rev-verified::before{content:'✓ '}
-
-/* ---------- faq ---------- */
-.faq{display:flex;flex-direction:column;gap:.8rem;max-width:820px}
-.faq details{background:var(--paper);border:3px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:4px 4px 0 var(--ink);transition:background .2s}
-.faq details[open]{background:#FFF9E6}
-.faq summary{cursor:pointer;list-style:none;padding:1.1rem 1.3rem;font-weight:700;font-size:.92rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';font-family:'Archivo Black',sans-serif;font-size:1.4rem;color:var(--pink);transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{padding:0 1.3rem 1.2rem;font-size:.86rem;color:#555;line-height:1.7}
-
-/* ---------- contact ---------- */
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
-@media(max-width:720px){.cgrid{grid-template-columns:1fr}}
-.ci{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:2rem 1.6rem;display:flex;flex-direction:column;gap:1.3rem;box-shadow:var(--sh)}
-.ci-row{display:flex;gap:.9rem;align-items:flex-start}
-.ci-icon{width:42px;height:42px;border-radius:10px;flex-shrink:0;background:var(--violet);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-.ci-label{font-size:.66rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:.15rem}
-.ci-val{font-size:.88rem;font-weight:500;line-height:1.6}
-.ppills{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}
-.ppill{font-size:.7rem;font-weight:700;padding:.28rem .6rem;border-radius:6px;background:#EEEADF;border:2px solid var(--ink)}
-.cwa{background:var(--pink);border:3px solid var(--ink);border-radius:18px;padding:2rem 1.6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center;color:#fff;box-shadow:var(--sh)}
-.cwa-icon{font-size:3.4rem;animation:floaty 4s ease-in-out infinite}
-.cwa h3{font-family:'Archivo Black',sans-serif;font-size:1.8rem;text-transform:uppercase}
-.cwa p{font-size:.85rem;line-height:1.6;max-width:280px}
-.cwa .btn{box-shadow:4px 4px 0 rgba(17,17,17,.9)}
-
-/* ---------- footer ---------- */
-footer{background:var(--ink);color:#eee;padding:2.6rem 2rem;margin-top:1rem}
-.foot-inner{max-width:1220px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
-.f-logo{font-family:'Archivo Black',sans-serif;font-size:1.5rem;color:var(--violet-lt);text-transform:uppercase;display:flex;align-items:center;gap:.5rem}
-.f-dot{width:14px;height:14px;background:var(--pink);border-radius:50%}
-.f-copy{font-size:.76rem;color:#888}
-.f-tags{display:flex;gap:.6rem;flex-wrap:wrap;font-size:.74rem;color:#bbb}
-
-/* float + mobile bar */
-.fwa{position:fixed;bottom:1.4rem;right:1.4rem;z-index:800;width:58px;height:58px;border-radius:50%;background:var(--violet);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:4px 4px 0 var(--ink);animation:wap 2.5s ease-in-out infinite}
-@keyframes wap{0%,100%{box-shadow:4px 4px 0 var(--ink),0 0 0 0 rgba(124,58,237,.6)}50%{box-shadow:4px 4px 0 var(--ink),0 0 0 14px rgba(124,58,237,0)}}
-.mbar{position:fixed;bottom:0;left:0;right:0;z-index:801;display:none;gap:.6rem;padding:.6rem .8rem;background:var(--cream);border-top:3px solid var(--ink)}
-.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;font-weight:700;font-size:.82rem;padding:.8rem;border-radius:10px;border:3px solid var(--ink);text-transform:uppercase;box-shadow:3px 3px 0 var(--ink)}
-.mbar .mbar-browse{background:var(--paper)}
-.mbar .mbar-wa{background:var(--violet);color:#fff}
-@media(max-width:820px){.mbar{display:flex}.fwa{bottom:5.4rem}}
-
-/* ---------- lightbox ---------- */
-.lb{position:fixed;inset:0;z-index:1000;background:rgba(17,17,17,.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;padding:1rem}
-.lb.open{display:flex}
-.lb-img-wrap{position:relative;max-width:430px;width:100%}
-.lb-img{width:100%;border-radius:14px;border:3px solid var(--paper);box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.lb-close{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;background:var(--pink);border:3px solid var(--ink);color:#fff;cursor:pointer;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:transform .2s;box-shadow:3px 3px 0 var(--ink)}
-.lb-close:hover{transform:scale(1.1)}
-.lb-nav{display:flex;gap:.8rem;align-items:center}
-.lb-btn{width:46px;height:46px;border-radius:50%;background:var(--violet);border:3px solid var(--ink);color:#fff;cursor:pointer;font-size:1.1rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
-.lb-btn:hover{transform:translate(-2px,-2px)}
-.lb-num{font-family:'Archivo Black',sans-serif;font-size:.9rem;letter-spacing:1px;color:#fff;display:flex;align-items:center;text-transform:uppercase}
-.lb-wa{display:flex;align-items:center;gap:.6rem;background:var(--violet);color:#fff;font-weight:700;font-size:.95rem;padding:.85rem 2rem;border-radius:12px;border:3px solid var(--ink);box-shadow:4px 4px 0 rgba(255,255,255,.2);text-transform:uppercase;transition:transform .2s}
-.lb-wa:hover{transform:translate(-2px,-2px)}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-</style>
+<title>AuraFrags — Custom Printed T-Shirts in Pakistan | Wear Your Identity</title>
+<meta name="description" content="AuraFrags designs editorial custom-printed t-shirts in Pakistan. Shop the collection or print your own design. Cash on delivery, 48-hour dispatch, sizes S–XXL."/>
+<link rel="canonical" href="https://aurafrags.com/"/>
+<meta property="og:title" content="AuraFrags — Wear Your Identity"/>
+<meta property="og:description" content="Editorial custom-printed tees, made to order. Cash on delivery nationwide."/>
+<meta property="og:type" content="website"/>
+<link rel="stylesheet" href="assets/css/brand.css"/>
 </head>
 <body>
 
 <!-- ANNOUNCEMENT -->
 <div class="ann">
   <div class="ann-track">
-    <span>⚡ FREE DELIVERY ON ORDERS ABOVE RS. 2,000</span><span>✦</span>
-    <span><b>CASH ON DELIVERY</b> NATIONWIDE</span><span>✦</span>
-    <span>ORDER TODAY · WEAR THIS WEEK 🔥</span><span>✦</span>
-    <span>⚡ FREE DELIVERY ON ORDERS ABOVE RS. 2,000</span><span>✦</span>
-    <span><b>CASH ON DELIVERY</b> NATIONWIDE</span><span>✦</span>
-    <span>ORDER TODAY · WEAR THIS WEEK 🔥</span><span>✦</span>
+    <span>Free delivery over Rs. 3,000 <i>✦</i></span>
+    <span>Cash on delivery nationwide <i>✦</i></span>
+    <span>48-hour dispatch <i>✦</i></span>
+    <span>Sizes S–XXL <i>✦</i></span>
+    <span>Free delivery over Rs. 3,000 <i>✦</i></span>
+    <span>Cash on delivery nationwide <i>✦</i></span>
+    <span>48-hour dispatch <i>✦</i></span>
+    <span>Sizes S–XXL <i>✦</i></span>
   </div>
 </div>
 
 <!-- NAV -->
 <nav class="nav">
-  <a href="#" class="nav-logo"><span class="blob"></span> AuraFrags</a>
-  <div class="nav-links">
-    <a href="#shop">Shop</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#how">How It Works</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#faq">FAQ</a>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><b>AuraFrags</b><small>Wear your identity</small></a>
+    <div class="nav-links">
+      <a href="shop.html">Shop</a>
+      <a href="index.html#collections">Collections</a>
+      <a href="custom.html">Create</a>
+      <a href="about.html">About</a>
+      <a href="index.html#bulk">Bulk</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-search aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="icon-btn" href="cart.html" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </a>
+      <button class="icon-btn nav-burger" data-open-drawer aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
   </div>
-  <a class="nav-order" href="https://wa.me/923396255508?text=Hi!%20I%20want%20to%20order%20a%20T-shirt%20%F0%9F%91%95" target="_blank">💬 Order Now</a>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <div class="eyebrow"><span class="live"></span> New Drop · <span class="dcount-total">61</span> Designs Live</div>
-      <h1 class="display">
-        Wear<br/>
-        Your<br/>
-        <span class="mark pink">Vibe.</span>
-      </h1>
-      <p class="hero-sub">Anime, streetwear, Peaky Blinders &amp; custom tees — print-ready on premium cotton. Pick a design, tap order, and it's at your door in 48 hours. 🫡</p>
-      <div class="hero-ctas">
-        <a class="btn" href="#shop">👕 Shop Designs</a>
-        <a class="btn white" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20print%20my%20own%20custom%20design!" target="_blank">🎨 Custom Print</a>
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-scrim" data-close-drawer></div>
+  <aside class="drawer-panel" aria-label="Menu">
+    <div class="drawer-head">
+      <span class="brand"><b>AuraFrags</b><small>Wear your identity</small></span>
+      <button class="drawer-close" data-close-drawer aria-label="Close">✕</button>
+    </div>
+    <a href="shop.html">Shop</a>
+    <a href="index.html#collections">Collections</a>
+    <a href="custom.html">Create your design</a>
+    <a href="about.html">Our story</a>
+    <a href="index.html#bulk">Bulk &amp; corporate</a>
+    <a href="policies.html">Policies &amp; FAQ</a>
+    <div class="drawer-foot">
+      <a class="btn btn--block" href="cart.html">View bag</a>
+      <a class="btn btn--ghost btn--block" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20I%20have%20a%20question" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </aside>
+</div>
+
+<!-- SEARCH -->
+<div class="search" id="searchOverlay">
+  <div class="search-inner">
+    <button class="search-close" data-close-search aria-label="Close">✕</button>
+    <form class="search-form" role="search">
+      <input id="searchInput" name="q" type="search" placeholder="Search designs, collections…" autocomplete="off" aria-label="Search"/>
+      <button class="btn btn--sm" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Try “Noir”, “Ivory”, or a design number like 42.</p>
+  </div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Custom printed tees · Pakistan</span>
+        <h1 style="margin-top:1rem">Wear your<br/><em>identity.</em></h1>
+        <p class="hero-sub">Editorial tees, printed to order. Choose from the collection or bring your own artwork — delivered to your door with cash on delivery.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="shop.html">Shop collection</a>
+          <a class="btn btn--ghost" href="custom.html">Create your design</a>
+        </div>
+        <div class="hero-trust">
+          <div><b data-design-count>58</b>Original designs</div>
+          <div><b>48h</b>Dispatch</div>
+          <div><b>COD</b>Nationwide</div>
+        </div>
       </div>
-      <div class="hero-trust">
-        <div class="htrust"><span>✓</span> Cash on Delivery</div>
-        <div class="htrust"><span>✓</span> 48hr Delivery</div>
-        <div class="htrust"><span>★</span> 4.9/5 Rated</div>
+      <div class="hero-art">
+        <div class="frame a"><img src="images/design-42.jpg" alt="Featured AuraFrags design"/></div>
+        <div class="frame b"><img src="images/design-57.jpg" alt="AuraFrags design detail"/></div>
+        <div class="badge">The drop<b>No. 01</b></div>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="hero-blob"></div>
-      <div class="hv-card"><img src="images/design-42.jpg" alt="Featured design"/></div>
-      <div class="hv-mini a"><img src="images/design-57.jpg" alt="Design"/></div>
-      <div class="hv-mini b"><img src="images/design-27.jpg" alt="Design"/></div>
-      <div class="stk s1">🔥 Hot</div>
-      <div class="stk s2">Rs. 1,499</div>
-      <div class="stk s3">COD ✓</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="strip">
+    <div class="strip-track">
+      <span>AuraFrags <i>✦</i> Print-ready designs <i>✦</i> Cash on delivery <i>✦</i> 100% cotton <i>✦</i> Ships nationwide <i>✦</i> No minimum order <i>✦</i></span>
+      <span>AuraFrags <i>✦</i> Print-ready designs <i>✦</i> Cash on delivery <i>✦</i> 100% cotton <i>✦</i> Ships nationwide <i>✦</i> No minimum order <i>✦</i></span>
     </div>
   </div>
-</section>
 
-<!-- DEAL BANNER -->
-<section class="deal reveal">
-  <div class="deal-inner">
-    <div>
-      <span class="deal-tag">🔥 Limited Launch Deal</span>
-      <h2>Flat Rs. 400 <span class="hl">OFF</span></h2>
-      <p>Every design now Rs. <b>1,499</b> <s>Rs. 1,899</s> — offer ends tonight.</p>
-    </div>
-    <div class="deal-right">
-      <div class="cdown">
-        <div class="cd-box"><b id="cdH">00</b><span>Hours</span></div>
-        <div class="cd-box"><b id="cdM">00</b><span>Mins</span></div>
-        <div class="cd-box"><b id="cdS">00</b><span>Secs</span></div>
+  <!-- COLLECTIONS -->
+  <section class="section" id="collections">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="section-tag">Collections</span><h2>Directed by mood.</h2></div>
+        <p class="note">Two palettes. One standard. Every tee is printed to order on heavyweight cotton, finished by hand.</p>
       </div>
-      <a class="btn" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20claim%20the%20Rs.%20400%20OFF%20deal!" target="_blank">Claim the Deal →</a>
-    </div>
-  </div>
-</section>
-
-<!-- TICKER -->
-<div class="strip">
-  <div class="strip-track">
-    <span><span class="dcount-total">61</span> Print-Ready Designs <b>✦</b> 48hr Delivery <b>✦</b> Cash on Delivery <b>✦</b> 100% Cotton <b>✦</b> Ships Nationwide <b>✦</b> Sizes S–XXL <b>✦</b> No Min Order</span>
-    <span><span class="dcount-total">61</span> Print-Ready Designs <b>✦</b> 48hr Delivery <b>✦</b> Cash on Delivery <b>✦</b> 100% Cotton <b>✦</b> Ships Nationwide <b>✦</b> Sizes S–XXL <b>✦</b> No Min Order</span>
-  </div>
-</div>
-
-<!-- STATS -->
-<div class="wrap" style="padding-bottom:0">
-  <div class="stats reveal">
-    <div class="stat"><div class="stat-n" data-stat-designs data-count="61" data-suffix="+">0</div><div class="stat-l">Premium Designs</div></div>
-    <div class="stat"><div class="stat-n" data-count="2000" data-suffix="+">0</div><div class="stat-l">Happy Customers</div></div>
-    <div class="stat"><div class="stat-n" data-count="48" data-suffix="hr">0</div><div class="stat-l">Fast Delivery</div></div>
-    <div class="stat"><div class="stat-n" data-count="4.9" data-suffix="/5" data-decimal="1">0</div><div class="stat-l">Rated by Buyers</div></div>
-  </div>
-</div>
-
-<!-- SHOP / GALLERY -->
-<div class="wrap" id="shop">
-  <div class="sec-head reveal">
-    <div class="s-tag">The Collection</div>
-    <h2 class="display s-title">Shop the drop 🔥</h2>
-    <p class="s-sub">Clean designs made for black &amp; white tees. Tap any card to zoom, or order straight on WhatsApp.</p>
-    <div class="gallery-toolbar" style="margin-top:1.6rem">
-      <div class="filters">
-        <button class="fbtn on" onclick="setFilter('all',this)">All (<span class="dcount-total">61</span>)</button>
-        <button class="fbtn" onclick="setFilter('black',this)">🖤 Black (<span class="dcount-black">33</span>)</button>
-        <button class="fbtn" onclick="setFilter('white',this)">🤍 White (<span class="dcount-white">28</span>)</button>
+      <div class="collections reveal">
+        <a class="coll" href="shop.html?collection=noir">
+          <img src="images/design-13.jpg" alt="The Noir collection"/>
+          <div class="coll-body"><span class="eyebrow">Dark palette</span><h3>The Noir Edit</h3><span>Shop noir</span></div>
+        </a>
+        <a class="coll" href="shop.html?collection=ivory">
+          <img src="images/design-45.jpg" alt="The Ivory collection"/>
+          <div class="coll-body"><span class="eyebrow">Light palette</span><h3>The Ivory Edit</h3><span>Shop ivory</span></div>
+        </a>
+        <a class="coll" href="shop.html?collection=best">
+          <img src="images/design-27.jpg" alt="Best sellers"/>
+          <div class="coll-body"><span class="eyebrow">Most loved</span><h3>Best Sellers</h3><span>Shop best sellers</span></div>
+        </a>
       </div>
-      <div class="count-badge">👕 <span class="dcount-total">61</span> Designs</div>
     </div>
-  </div>
-  <div class="gallery reveal" id="gal"></div>
-</div>
+  </section>
 
-<!-- FEATURE / CUSTOM -->
-<div class="wrap reveal" style="padding-top:0">
-  <div class="feature">
-    <h2 class="display">Got your <span class="mark">own design?</span></h2>
-    <p>Send us any image, logo or artwork on WhatsApp — we print it. 1-piece minimum, no design fee, no limits.</p>
-    <a class="btn" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20print%20my%20custom%20design!" target="_blank">📲 WhatsApp Your Design</a>
-  </div>
-</div>
+  <!-- TRENDING -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="section-tag">Trending now</span><h2>This week's favourites.</h2></div>
+        <a class="linkline" href="shop.html">View all designs</a>
+      </div>
+      <div class="pgrid reveal" id="grid-trending"></div>
+    </div>
+  </section>
 
-<!-- PRICING -->
-<div class="wrap reveal" id="pricing" style="padding-top:0">
-  <div class="sec-head">
-    <div class="s-tag">Simple Pricing</div>
-    <h2 class="display s-title">Pick your pack 💸</h2>
-    <p class="s-sub">Premium cotton tees · print included · zero hidden charges.</p>
-  </div>
-  <div class="pricing">
-    <div class="price-card">
-      <div class="price-tier">Single Tee</div>
-      <div class="price-amt">Rs. 1,499</div>
-      <div class="price-old">Rs. 1,899 · Save Rs. 400</div>
-      <div class="price-desc">1 premium cotton tee<br/>Any gallery design</div>
-      <a class="btn white" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%201%20T-shirt%20(Rs.%201499)!" target="_blank">Order 1 Tee</a>
+  <!-- CUSTOM PROCESS -->
+  <section class="section" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)" id="custom-process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="section-tag">Create</span><h2>Your idea, printed.</h2></div>
+        <p class="note">One-piece minimum. No design fee. Send any image, logo or artwork and we handle the rest.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><div class="n">01</div><h3>Upload</h3><p>Choose a design from the collection, or upload your own artwork on the create page.</p></div>
+        <div class="step"><div class="n">02</div><h3>Choose fit</h3><p>Pick black or ivory, size S–XXL and quantity. We confirm the proof with you.</p></div>
+        <div class="step"><div class="n">03</div><h3>Delivered</h3><p>Cash on delivery nationwide, dispatched within 48 hours of confirmation.</p></div>
+      </div>
+      <div style="margin-top:2.4rem"><a class="btn" href="custom.html">Create your design</a></div>
     </div>
-    <div class="price-card hot">
-      <div class="price-badge">🔥 Best Value</div>
-      <div class="price-tier">Pack of 2</div>
-      <div class="price-amt">Rs. 2,799</div>
-      <div class="price-old">Rs. 3,199 · Save Rs. 400</div>
-      <div class="price-desc">2 premium cotton tees<br/>Mix any designs</div>
-      <a class="btn pink" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20the%20Pack%20of%202%20(Rs.%202799)!" target="_blank">Order 2 Tees</a>
-    </div>
-    <div class="price-card">
-      <div class="price-tier">Bulk / Custom</div>
-      <div class="price-amt">Rs. 1,199<small> /tee</small></div>
-      <div class="price-old">Rs. 1,499 · Save Rs. 300</div>
-      <div class="price-desc">3+ tees or custom artwork<br/>Great for groups &amp; teams</div>
-      <a class="btn white" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20a%20bulk%20order!" target="_blank">Get Bulk Price</a>
-    </div>
-  </div>
-</div>
+  </section>
 
-<!-- OCCASIONS DISCOUNT BANNER -->
-<section class="occ reveal">
-  <div class="occ-inner">
-    <span class="occ-tag">🎉 Group &amp; Occasion Deals</span>
-    <h2>Special discounts for <span class="hl">every occasion</span></h2>
-    <p>Planning a school trip, office event, birthday, party or theme night? Get special group rates on custom tees — the more you order, the more you save (up to <b>20% OFF</b>).</p>
-    <div class="occ-pills">
-      <span class="occ-pill">🎓 Schools &amp; Colleges</span>
-      <span class="occ-pill">🏢 Offices &amp; Teams</span>
-      <span class="occ-pill">🎂 Birthdays</span>
-      <span class="occ-pill">🎉 Parties</span>
-      <span class="occ-pill">🎭 Theme Events</span>
-      <span class="occ-pill">💍 Weddings</span>
-      <span class="occ-pill">🏏 Sports Teams</span>
-      <span class="occ-pill">🏫 Universities</span>
-      <span class="occ-pill"><b>&amp; many more →</b></span>
+  <!-- EDITORIAL STORY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split reveal">
+        <div class="split-art"><img src="images/design-34.jpg" alt="AuraFrags editorial"/></div>
+        <div class="split-copy">
+          <span class="section-tag">Our story</span>
+          <h2>Made for people who wear who they are.</h2>
+          <p>AuraFrags began with a simple idea: your shirt should say something. We curate print-ready artwork and print it on premium cotton, one order at a time — no warehouses of dead stock, no compromise on detail.</p>
+          <div class="nums">
+            <div><b>2,000+</b><span>Customers served</span></div>
+            <div><b>4.9/5</b><span>Average rating</span></div>
+            <div><b>48h</b><span>Dispatch time</span></div>
+          </div>
+          <a class="linkline" href="about.html">Read the story</a>
+        </div>
+      </div>
     </div>
-    <div class="occ-tiers">
-      <div class="occ-tier"><div class="q">5–9 tees</div><div class="p">10% OFF</div><small>Small groups</small></div>
-      <div class="occ-tier"><div class="q">10–24 tees</div><div class="p">15% OFF</div><small>Teams &amp; classes</small></div>
-      <div class="occ-tier"><div class="q">25+ tees</div><div class="p">20% OFF</div><small>Big events</small></div>
-    </div>
-    <div class="occ-note">Discounts apply to bulk / custom orders · mix any designs · stack on top of the launch deal</div>
-    <a class="btn" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20know%20about%20special%20group%2Foccasion%20discounts!" target="_blank">💬 Get Group Discount</a>
-  </div>
-</section>
+  </section>
 
-<!-- HOW IT WORKS -->
-<div class="wrap reveal" id="how" style="padding-top:0">
-  <div class="sec-head">
-    <div class="s-tag">Process</div>
-    <h2 class="display s-title">4 steps. That's it.</h2>
-    <p class="s-sub">No app. No signup. Just WhatsApp.</p>
-  </div>
-  <div class="steps">
-    <div class="step"><div class="step-n">01</div><div class="step-icon">🔍</div><h3>Browse</h3><p>Scroll the gallery and pick the design that speaks to your soul.</p></div>
-    <div class="step"><div class="step-n">02</div><div class="step-icon">📲</div><h3>Tap Order</h3><p>Hit WhatsApp — your order message is already pre-filled.</p></div>
-    <div class="step"><div class="step-n">03</div><div class="step-icon">✅</div><h3>Confirm</h3><p>Tell us size, color &amp; address. We start printing right away.</p></div>
-    <div class="step"><div class="step-n">04</div><div class="step-icon">🚀</div><h3>Delivered</h3><p>At your door in 48 hours. Cash on Delivery nationwide.</p></div>
-  </div>
-</div>
-
-<!-- REVIEWS -->
-<div class="wrap reveal" id="reviews" style="padding-top:0">
-  <div class="sec-head">
-    <div class="s-tag">Reviews</div>
-    <h2 class="display s-title">Real talk ❤️</h2>
-  </div>
-  <div class="rating-hero">
-    <div class="rating-big">4.9</div>
-    <div>
-      <div class="rating-stars">★★★★★</div>
-      <div class="rating-sub">From 2,000+ happy customers across Pakistan</div>
+  <!-- BULK -->
+  <section class="section band" id="bulk">
+    <div class="wrap">
+      <div class="split reveal">
+        <div class="split-copy">
+          <span class="section-tag" style="color:var(--accent)">Bulk &amp; corporate</span>
+          <h2>Team kits, events and gifting.</h2>
+          <p>Universities, offices, sports teams and weddings — we handle volume with the same finish. Mix designs, add logos, and scale the discount as you go.</p>
+          <div class="nums">
+            <div><b>5–9</b><span>Tees · 10% off</span></div>
+            <div><b>10–24</b><span>Tees · 15% off</span></div>
+            <div><b>25+</b><span>Tees · 20% off</span></div>
+          </div>
+          <a class="btn btn--accent" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20I%27d%20like%20a%20bulk%20quote" target="_blank" rel="noopener">Request a bulk quote</a>
+        </div>
+        <div class="split-art"><img src="images/design-46.jpg" alt="Bulk custom tees"/></div>
+      </div>
     </div>
-  </div>
-  <div class="reviews">
-    <div class="rev"><div class="rev-stars">★★★★★</div><div class="rev-text">"Peaky Blinders designs look insane on the tee. Quality is next level."</div><div class="rev-who"><div class="rev-av" style="background:var(--violet);color:#fff">A</div><div><div class="rev-name">Ahmed K.</div><div class="rev-loc">Lahore</div></div><span class="rev-verified">Verified</span></div></div>
-    <div class="rev"><div class="rev-stars">★★★★★</div><div class="rev-text">"Ordered 3 designs for my brothers. Fast delivery, perfect print. 10/10."</div><div class="rev-who"><div class="rev-av" style="background:var(--pink);color:#fff">S</div><div><div class="rev-name">Sara M.</div><div class="rev-loc">Karachi</div></div><span class="rev-verified">Verified</span></div></div>
-    <div class="rev"><div class="rev-stars">★★★★★</div><div class="rev-text">"By order of the Peaky Blinders — this tee gets compliments everywhere I go!"</div><div class="rev-who"><div class="rev-av" style="background:var(--blue);color:#fff">Z</div><div><div class="rev-name">Zain R.</div><div class="rev-loc">Islamabad</div></div><span class="rev-verified">Verified</span></div></div>
-  </div>
-</div>
+  </section>
 
-<!-- FAQ -->
-<div class="wrap reveal" id="faq" style="padding-top:0">
-  <div class="sec-head">
-    <div class="s-tag">FAQ</div>
-    <h2 class="display s-title">Quick answers ❓</h2>
-    <p class="s-sub">Everything you need to know before ordering.</p>
-  </div>
-  <div class="faq">
-    <details open><summary>How do I place an order?</summary><p>Tap any “Order” button — it opens WhatsApp with your chosen design pre-filled. Send the message, tell us your size &amp; address, and we handle the rest.</p></details>
-    <details><summary>What sizes and colors are available?</summary><p>All designs come in S, M, L, XL and XXL, on both Black and White premium cotton tees. Choose your color on the product card.</p></details>
-    <details><summary>Is Cash on Delivery available?</summary><p>Yes! Pay when your order arrives at your door. We also accept EasyPaisa, JazzCash and bank transfer if you prefer to pay in advance.</p></details>
-    <details><summary>How long does delivery take?</summary><p>Most orders arrive within 48 hours in major cities. Nationwide shipping via TCS &amp; Leopard with tracking.</p></details>
-    <details><summary>Can I print my own design?</summary><p>Absolutely. Send any image, logo or artwork on WhatsApp — we print it with a 1-piece minimum and no extra design fee.</p></details>
-  </div>
-</div>
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="section-tag">Reviews</span><h2>Worn and loved.</h2></div>
+        <p class="note">Verified orders from across Pakistan. Read the story behind the fit.</p>
+      </div>
+      <div class="tgrid reveal">
+        <div class="tcard">
+          <div class="tstars">★★★★★</div>
+          <p>“The print quality is genuinely better than what I get from international brands — and it arrived in two days.”</p>
+          <div class="tperson"><span class="tav">A</span><div><b>Ahmed R.</b><span>Lahore</span></div></div>
+        </div>
+        <div class="tcard">
+          <div class="tstars">★★★★★</div>
+          <p>“Ordered a custom design for my birthday. The team sent a proof within an hour and the fit was perfect.”</p>
+          <div class="tperson"><span class="tav">S</span><div><b>Sana M.</b><span>Karachi</span></div></div>
+        </div>
+        <div class="tcard">
+          <div class="tstars">★★★★★</div>
+          <p>“We used AuraFrags for 40 office tees. Smooth, priced fairly, and every single one looked premium.”</p>
+          <div class="tperson"><span class="tav">B</span><div><b>Bilal K.</b><span>Islamabad</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- CONTACT -->
-<div class="wrap reveal" id="contact" style="padding-top:0">
-  <div class="sec-head">
-    <div class="s-tag">Contact</div>
-    <h2 class="display s-title">Let's talk 👋</h2>
-    <p class="s-sub">We reply fast — usually within minutes.</p>
-  </div>
-  <div class="cgrid">
-    <div class="ci">
-      <div class="ci-row"><div class="ci-icon">📱</div><div><div class="ci-label">WhatsApp / Phone</div><div class="ci-val"><strong>0339-6255508</strong></div></div></div>
-      <div class="ci-row"><div class="ci-icon">🕐</div><div><div class="ci-label">Working Hours</div><div class="ci-val">Mon – Sat · 9 AM – 9 PM</div></div></div>
-      <div class="ci-row"><div class="ci-icon">🚚</div><div><div class="ci-label">Delivery</div><div class="ci-val">Nationwide · TCS &amp; Leopard<br/>Cash on Delivery available</div></div></div>
-      <div class="ci-row"><div class="ci-icon">📍</div><div><div class="ci-label">Based In</div><div class="ci-val">Pakistan 🇵🇰</div></div></div>
-      <div><div class="ci-label">Payment</div><div class="ppills"><span class="ppill">Cash on Delivery</span><span class="ppill">EasyPaisa</span><span class="ppill">JazzCash</span><span class="ppill">Bank Transfer</span></div></div>
+  <!-- WHY US -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><div><span class="section-tag">Why AuraFrags</span><h2>The details, considered.</h2></div></div>
+      <div class="trustrow reveal">
+        <div class="trustcell"><div class="ic">✦</div><b>Premium cotton</b><p>Heavyweight combed cotton that keeps its shape wash after wash.</p></div>
+        <div class="trustcell"><div class="ic">✦</div><b>Cash on delivery</b><p>Pay when it arrives, anywhere in Pakistan. No card needed.</p></div>
+        <div class="trustcell"><div class="ic">✦</div><b>48-hour dispatch</b><p>Printed and packed within two working days of confirmation.</p></div>
+        <div class="trustcell"><div class="ic">✦</div><b>Made to order</b><p>No dead stock. Every tee is produced for the person who chose it.</p></div>
+      </div>
     </div>
-    <div class="cwa">
-      <div class="cwa-icon">💬</div>
-      <h3>Hit us on WhatsApp</h3>
-      <p>Ask anything — size guide, colors, custom prints, bulk orders.</p>
-      <a class="btn white" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20order%20a%20T-shirt!" target="_blank">💬 Start Chat</a>
+  </section>
+
+  <!-- FRAGRANCE COMING SOON -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="frag reveal">
+        <div class="frag-art"><div class="bottle">Aura</div></div>
+        <div class="frag-copy">
+          <span class="tag-soon">Coming soon</span>
+          <h2>Aura Frags.</h2>
+          <p>The same house, a new sense. A debut fragrance collection is in development — quiet, warm and unmistakably ours.</p>
+          <a class="linkline" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20notify%20me%20when%20the%20fragrance%20drops" target="_blank" rel="noopener">Be first to know</a>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="news">
+    <div class="wrap news-inner reveal">
+      <div>
+        <h2>Join the house list.</h2>
+        <p>New drops, private restocks and early access. No noise — a few emails a month.</p>
+      </div>
+      <form class="news-form" id="newsForm">
+        <input type="email" name="email" placeholder="Your email address" required aria-label="Email address"/>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+</main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="foot-inner">
-    <div class="f-logo"><span class="f-dot"></span> AuraFrags</div>
-    <div class="f-tags"><span>🔥 Custom Prints</span><span>·</span><span>Nationwide</span><span>·</span><span>COD</span></div>
-    <div class="f-copy">© 2026 AuraFrags · Custom T-Shirt Printing · Pakistan 🇵🇰</div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand"><b>AuraFrags</b><small>Wear your identity</small></div>
+        <p class="footer-about">Premium custom-printed tees, designed in Pakistan and delivered nationwide with cash on delivery. Made for people who wear who they are.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/923396255508" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Zm-3 4c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.4l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.1-1.3-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.4l-.7-1.7c-.2-.4-.3-.4-.5-.4Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 22v-8h2.7l.4-3H13V9.3c0-.9.3-1.5 1.6-1.5H16V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.3-3.8 3.9V11H7.5v3H10v8h3Z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2 1.5 3.4 3.5 3.7v2.5c-1.2.1-2.4-.2-3.6-.9v6.3a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v2.6a3 3 0 1 0 2.1 2.9V3h2.7Z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="shop.html">All designs</a></li>
+        <li><a href="shop.html?collection=noir">Noir collection</a></li>
+        <li><a href="shop.html?collection=ivory">Ivory collection</a></li>
+        <li><a href="shop.html?collection=best">Best sellers</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="custom.html">Custom design</a></li>
+        <li><a href="policies.html#shipping">Shipping</a></li>
+        <li><a href="policies.html#returns">Returns</a></li>
+        <li><a href="policies.html#faq">FAQ</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="https://wa.me/923396255508" target="_blank" rel="noopener">WhatsApp · 0339 6255508</a></li>
+        <li>Mon–Sat, 10am–8pm</li>
+        <li>Lahore, Pakistan</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> AuraFrags. All rights reserved.</span>
+      <span>Cash on delivery · Made in Pakistan</span>
+    </div>
   </div>
 </footer>
 
-<!-- Vertical skyscraper deal banner (wide screens) -->
-<a class="side-deal" href="https://wa.me/923396255508?text=Hi%2C%20I%20want%20to%20know%20about%20special%20group%2Foccasion%20discounts!" target="_blank" title="Group & occasion discounts">
-  <span class="sd-bg"><img src="images/banner.png" alt=""/></span>
-  <span class="sd-overlay"></span>
-  <span class="sd-content">
-    <span class="sd-logo"><i></i> AuraFrags</span>
-    <span class="sd-kicker">Group &amp; Occasion Deals</span>
-    <span class="sd-title">Save More<br/>Together</span>
-    <span class="sd-tiers">
-      <span class="sd-tier"><span class="sd-q">5–9 tees</span><span class="sd-p">10% OFF</span></span>
-      <span class="sd-tier"><span class="sd-q">10–24 tees</span><span class="sd-p">15% OFF</span></span>
-      <span class="sd-tier"><span class="sd-q">25+ tees</span><span class="sd-p">20% OFF</span></span>
-    </span>
-    <span class="sd-sub2">Schools · Offices · Birthdays<br/>Weddings · Sports &amp; more</span>
-    <span class="sd-note">Mix any designs · stacks with launch deal</span>
-    <span class="sd-btn">Get Group Discount →</span>
-  </span>
+<a class="sidepromo" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20I%27d%20like%20a%20group%20or%20occasion%20discount" target="_blank" rel="noopener" title="Group & occasion discounts">
+  <img id="sideBanner" src="images/banner.png" alt="Group and occasion discounts"/>
+  <span class="sidepromo-tag">Group &amp; occasion discounts</span>
 </a>
 
-<!-- Float WA -->
-<a class="fwa" href="https://wa.me/923396255508?text=Hi!%20I%20want%20to%20order!" target="_blank" title="WhatsApp">💬</a>
+<a class="fwa" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Zm-3 4c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.4l-1.5-.7c-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.1-1.3-1.3-1.6-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3.2-.5 0-.2 0-.3-.1-.4l-.7-1.7c-.2-.4-.3-.4-.5-.4Z"/></svg>
+</a>
 
-<!-- Sticky mobile bar -->
-<div class="mbar">
-  <a class="mbar-browse" href="#shop">👕 Shop</a>
-  <a class="mbar-wa" href="https://wa.me/923396255508?text=Hi!%20I%20want%20to%20order%20a%20T-shirt!" target="_blank">💬 Order Now</a>
-</div>
-
-<!-- LIGHTBOX -->
-<div class="lb" id="lb">
-  <div class="lb-img-wrap">
-    <img class="lb-img" id="lbImg" src="" alt=""/>
-    <button class="lb-close" onclick="closeLB()">✕</button>
-  </div>
-  <div class="lb-nav">
-    <button class="lb-btn" onclick="navLB(-1)">◀</button>
-    <span class="lb-num" id="lbNum"></span>
-    <button class="lb-btn" onclick="navLB(1)">▶</button>
-  </div>
-  <a class="lb-wa" id="lbWa" href="#" target="_blank">📲 Order This Design</a>
-</div>
-
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
 <script>
-const WA='923396255508';
-const DESIGNS=[
-  {id:'01',bg:'black'},{id:'02',bg:'black'},{id:'03',bg:'black'},{id:'04',bg:'black'},
-  {id:'05',bg:'black'},{id:'06',bg:'black'},{id:'07',bg:'black'},{id:'08',bg:'black'},
-  {id:'09',bg:'black'},{id:'10',bg:'white'},{id:'11',bg:'black'},{id:'12',bg:'black',out:true},
-  {id:'13',bg:'black',out:true},{id:'14',bg:'black'},{id:'15',bg:'black'},{id:'16',bg:'black'},
-  {id:'17',bg:'black'},{id:'18',bg:'black'},{id:'19',bg:'black'},{id:'20',bg:'black'},
-  {id:'21',bg:'white'},{id:'22',bg:'black'},{id:'23',bg:'black'},{id:'24',bg:'black',out:true},
-  {id:'25',bg:'white'},{id:'26',bg:'black'},{id:'27',bg:'white'},{id:'28',bg:'white'},
-  {id:'29',bg:'white'},{id:'30',bg:'white'},{id:'31',bg:'white'},{id:'32',bg:'white'},
-  {id:'33',bg:'white'},{id:'34',bg:'white'},{id:'35',bg:'black'},{id:'36',bg:'white'},
-  {id:'37',bg:'white'},{id:'38',bg:'white'},{id:'39',bg:'white'},{id:'40',bg:'white'},
-  {id:'41',bg:'white'},{id:'42',bg:'black'},{id:'43',bg:'white'},{id:'44',bg:'white'},
-  {id:'45',bg:'black'},{id:'46',bg:'white'},{id:'47',bg:'white'},{id:'48',bg:'white'},
-  {id:'49',bg:'white'},{id:'50',bg:'white'},{id:'51',bg:'white'},{id:'52',bg:'black'},
-  {id:'53',bg:'black'},{id:'54',bg:'white'},{id:'55',bg:'black'},{id:'56',bg:'white'},
-  {id:'57',bg:'black'},{id:'58',bg:'white'}
-];
-let curList=DESIGNS, cur=0;
+document.getElementById('yr').textContent = new Date().getFullYear();
+const dc = document.querySelector('[data-design-count]');
+if (dc) dc.textContent = DESIGNS.length;
+const trending = DESIGNS.filter(d => !d.out).slice(0, 8);
+renderProductGrid(document.getElementById('grid-trending'), trending);
 
-function refreshCounts(){
-  const total=DESIGNS.length;
-  const nb=DESIGNS.filter(d=>d.bg==='black').length;
-  const nw=total-nb;
-  document.querySelectorAll('.dcount-total').forEach(e=>e.textContent=total);
-  document.querySelectorAll('.dcount-black').forEach(e=>e.textContent=nb);
-  document.querySelectorAll('.dcount-white').forEach(e=>e.textContent=nw);
-  const stat=document.querySelector('[data-stat-designs]');
-  if(stat)stat.dataset.count=total;
-}
-function imgSrc(d){return d.f ? 'images/'+d.f : 'images/design-'+d.id+'.jpg'}
-
-function renderGallery(){
-  const gal=document.getElementById('gal');
-  gal.innerHTML=curList.map((d,i)=>{
-    const cls=d.bg==='white'?'wht':'blk';
-    const lbl=d.bg==='white'?'White Tee':'Black Tee';
-    const sold=!!d.out;
-    const orderBtn=sold
-      ? '<span class="gcard-order off">Unavailable</span>'
-      : `<a class="gcard-order" href="https://wa.me/${WA}?text=Hi%2C%20I%20want%20Design%20%23${d.id}!" target="_blank" onclick="event.stopPropagation()">📲 Order</a>`;
-    return `<div class="gcard ${sold?'soldout':''}" onclick="openLB(${i})">
-      <div class="gcard-img">
-        <img src="${imgSrc(d)}" alt="Design ${d.id}" loading="lazy"/>
-        <span class="gcard-bg ${cls}">${lbl}</span>
-        ${sold ? '<span class="gcard-sold"><span>Sold Out</span></span>' : '<span class="gcard-sale">SALE</span>'}
-      </div>
-      <div class="gcard-body">
-        <div class="gcard-num">Design #${d.id}</div>
-        <div class="gcard-name">Premium Tee</div>
-        <div class="gcard-stars">★★★★★</div>
-        <div class="gcard-bottom">
-          <div class="gcard-price">Rs. 1,499 <s>1,899</s></div>
-          ${orderBtn}
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function setFilter(f,btn){
-  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  curList=f==='all'?DESIGNS:DESIGNS.filter(d=>d.bg===f);
-  renderGallery();
-}
-
-function openLB(i){cur=i;showLB();document.getElementById('lb').classList.add('open')}
-function closeLB(){document.getElementById('lb').classList.remove('open')}
-function navLB(d){cur=(cur+d+curList.length)%curList.length;showLB()}
-function showLB(){
-  const d=curList[cur];
-  document.getElementById('lbImg').src=imgSrc(d);
-  document.getElementById('lbNum').textContent='#'+d.id+' · '+(d.bg==='white'?'White':'Black')+' · '+(cur+1)+'/'+curList.length;
-  const lbWa=document.getElementById('lbWa');
-  if(d.out){
-    lbWa.removeAttribute('href');
-    lbWa.textContent='✖ Currently Unavailable';
-    lbWa.classList.add('off');
-  }else{
-    lbWa.href='https://wa.me/'+WA+'?text=Hi%2C%20I%20want%20Design%20%23'+d.id+'!';
-    lbWa.textContent='📲 Order This Design';
-    lbWa.classList.remove('off');
-  }
-}
-renderGallery();
-refreshCounts();
-document.getElementById('lb').addEventListener('click',e=>{if(e.target===document.getElementById('lb'))closeLB()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')navLB(-1);if(e.key==='ArrowRight')navLB(1)});
-let tx=0;
-document.getElementById('lb').addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
-document.getElementById('lb').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-tx;if(Math.abs(dx)>50){dx>0?navLB(-1):navLB(1)}},{passive:true});
-
-const ro=new IntersectionObserver(entries=>{entries.forEach(el=>{if(el.isIntersecting){el.target.classList.add('on');ro.unobserve(el.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
-setTimeout(()=>document.querySelectorAll('.reveal:not(.on)').forEach(el=>el.classList.add('on')),2500);
-
-function countUp(el){
-  const target=parseFloat(el.dataset.count), dec=parseInt(el.dataset.decimal||0), suf=el.dataset.suffix||'';
-  const dur=1500, t0=performance.now();
-  function step(t){
-    const p=Math.min((t-t0)/dur,1);
-    el.textContent=(target*(1-Math.pow(1-p,3))).toFixed(dec)+suf;
-    if(p<1)requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-const so=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){countUp(e.target);so.unobserve(e.target)}})},{threshold:.5});
-document.querySelectorAll('.stat-n').forEach(el=>so.observe(el));
-
-/* deal countdown — resets at midnight */
-function tickDeal(){
-  const now=new Date();
-  const end=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,0,0);
-  const d=Math.max(0,end-now);
-  const h=Math.floor(d/3600000), m=Math.floor(d%3600000/60000), s=Math.floor(d%60000/1000);
-  const pad=n=>String(n).padStart(2,'0');
-  const H=document.getElementById('cdH'),M=document.getElementById('cdM'),S=document.getElementById('cdS');
-  if(H){H.textContent=pad(h);M.textContent=pad(m);S.textContent=pad(s);}
-}
-tickDeal(); setInterval(tickDeal,1000);
+const nf = document.getElementById('newsForm');
+if (nf) nf.addEventListener('submit', e => {
+  e.preventDefault();
+  const email = (new FormData(nf).get('email') || '').toString().trim();
+  if (!email) return;
+  window.open('https://wa.me/923396255508?text=' + encodeURIComponent('Please add me to the AuraFrags list: ' + email), '_blank', 'noopener');
+  nf.reset();
+  toast('Opening WhatsApp to confirm your subscription');
+});
 </script>
 </body>
 </html>

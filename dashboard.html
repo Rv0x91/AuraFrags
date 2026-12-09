@@ -85,6 +85,15 @@ select{width:100%;background:var(--panel2);border:1px solid var(--line);color:va
 .tiny-drop:hover{border-color:var(--violet);background:rgba(139,92,246,.06)}
 .tiny-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem;border:1px dashed var(--line);border-radius:12px}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.theme-field{display:flex;align-items:center;gap:.5rem;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:.4rem .5rem}
+.theme-field input[type=color]{width:26px;height:26px;border:none;background:none;padding:0;border-radius:6px;cursor:pointer;flex:0 0 auto;-webkit-appearance:none;appearance:none}
+.theme-field input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.theme-field input[type=color]::-webkit-color-swatch{border:1px solid var(--line);border-radius:6px}
+.theme-field span{font-size:.66rem;color:var(--muted);line-height:1.15}
+.theme-presets{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.preset{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:50px;padding:.35rem .7rem;font-size:.68rem;font-weight:600;cursor:pointer;transition:border-color .2s}
+.preset:hover{border-color:var(--violet)}
 
 #log{background:#0a0810;border:1px solid var(--line);border-radius:12px;padding:.8rem;margin-top:1rem;font-family:Consolas,monospace;font-size:.72rem;color:#a9e7c0;max-height:180px;overflow:auto;white-space:pre-wrap;line-height:1.5;display:none}
 #log.show{display:block}
@@ -123,6 +132,7 @@ select{width:100%;background:var(--panel2);border:1px solid var(--line);color:va
     <div class="head-right">
       <span class="chip">branch <b id="branch">-</b></span>
       <span id="syncBadge" class="badge-status sync">synced</span>
+      <a class="btn ghost" href="/index.html" target="_blank" rel="noopener">↗ Preview site</a>
       <button class="btn ghost" onclick="load()">↻ Refresh</button>
       <button class="btn live" id="pubBtn" onclick="publish()">🚀 Publish to site</button>
     </div>
@@ -176,6 +186,15 @@ select{width:100%;background:var(--panel2);border:1px solid var(--line);color:va
       </div>
       <button class="btn primary full" id="bannerBtn" onclick="replaceBanner()">Replace banner image</button>
       <div class="hint">Use a tall / vertical photo (about 600×1160). Shown in the side space on large screens.</div>
+    </div>
+
+    <!-- THEME -->
+    <div class="panel">
+      <h2>🎨 Site theme</h2>
+      <div class="theme-grid" id="themeFields"></div>
+      <div class="theme-presets" id="themePresets"></div>
+      <button class="btn primary full" id="themeBtn" onclick="saveTheme()">Save theme</button>
+      <div class="hint">Recolours the live site: background, paper, ink and accent colours. Pick a preset or fine-tune, then Publish.</div>
     </div>
     </div>
 
@@ -273,6 +292,8 @@ function render(){
 
   const bp = $('#bannerPrev');
   if(bp) bp.src = state.banner ? ('/' + state.banner.replace(/^\//, '')) : '';
+
+  renderTheme(state.theme);
 }
 
 $('#file').addEventListener('change', e => {
@@ -394,6 +415,76 @@ function toast(msg){
   const t = $('#toast');
   t.textContent = msg; t.classList.add('show');
   clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- site theme editor ---------- */
+const THEME_FIELDS = [
+  ['bg','Background'],['surface','Surface'],['surface-2','Surface 2'],['ink','Ink'],
+  ['ink-2','Ink 2'],['muted','Muted'],['accent','Accent'],['accent-deep','Accent deep'],
+  ['charcoal','Charcoal'],['ivory','Ivory']
+];
+const THEME_PRESETS = {
+  'Classic':{bg:'#F6F1E7',surface:'#FFFFFF','surface-2':'#EFE8D9',ink:'#141414','ink-2':'#3B3A36',muted:'#8A857B',accent:'#C7A96B','accent-deep':'#A8894B',charcoal:'#1C1C1C',ivory:'#F6F1E7'},
+  'Champagne':{bg:'#F3EAD8',surface:'#FBF6EC','surface-2':'#E8DCC4',ink:'#2A2118','ink-2':'#4A3F30',muted:'#8C7F6A',accent:'#B8934E','accent-deep':'#9C7A3C',charcoal:'#24201A',ivory:'#F6EEDD'},
+  'Taupe':{bg:'#F1ECE4',surface:'#FBF8F2','surface-2':'#E4DBCE',ink:'#221E19','ink-2':'#453E35',muted:'#8A8174',accent:'#B39B72','accent-deep':'#967E56',charcoal:'#23201B',ivory:'#F5F0E8'},
+  'Sage':{bg:'#EEF0E8',surface:'#FBFCF7','surface-2':'#E1E5D6',ink:'#1E241B','ink-2':'#3C4636',muted:'#808874',accent:'#8A9A6B','accent-deep':'#6E7E52',charcoal:'#20261D',ivory:'#F2F4EC'},
+  'Blush':{bg:'#F7EDE8',surface:'#FFFAF7','surface-2':'#EFDDD4',ink:'#2A1B18','ink-2':'#4A342E',muted:'#977F76',accent:'#C08B72','accent-deep':'#A8745C',charcoal:'#261A17',ivory:'#FAF1EC'},
+  'Mono':{bg:'#F2F2F0',surface:'#FFFFFF','surface-2':'#E3E3E0',ink:'#111111','ink-2':'#3A3A3A',muted:'#8A8A8A',accent:'#9A9A9A','accent-deep':'#707070',charcoal:'#141414',ivory:'#F2F2F0'}
+};
+
+function normalizeHex(h){
+  h = String(h || '').trim();
+  if(/^#[0-9a-f]{3}$/i.test(h)) return '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3];
+  return h;
+}
+
+function renderTheme(theme){
+  if(!theme) return;
+  const box = $('#themeFields');
+  if(!box.dataset.built){
+    box.innerHTML = THEME_FIELDS.map(([k, label]) =>
+      `<label class="theme-field"><input type="color" data-key="${k}"/><span>${label}</span></label>`
+    ).join('');
+    box.dataset.built = '1';
+  }
+  THEME_FIELDS.forEach(([k]) => {
+    const inp = box.querySelector('input[data-key="' + k + '"]');
+    if(inp && theme[k]) inp.value = normalizeHex(theme[k]);
+  });
+  $('#themePresets').innerHTML = Object.keys(THEME_PRESETS).map(n =>
+    `<button class="preset" onclick="applyPreset('${n}')">${n}</button>`
+  ).join('');
+}
+
+function applyPreset(name){
+  const p = THEME_PRESETS[name];
+  if(!p) return;
+  THEME_FIELDS.forEach(([k]) => {
+    const inp = $('#themeFields').querySelector('input[data-key="' + k + '"]');
+    if(inp && p[k]) inp.value = p[k];
+  });
+}
+
+function readThemeInputs(){
+  const t = {};
+  THEME_FIELDS.forEach(([k]) => {
+    const inp = $('#themeFields').querySelector('input[data-key="' + k + '"]');
+    if(inp) t[k] = inp.value;
+  });
+  return t;
+}
+
+async function saveTheme(){
+  const btn = $('#themeBtn'); btn.disabled = true; btn.textContent = 'Saving…';
+  try{
+    const r = await fetch('/api/theme', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ theme: readThemeInputs() }) });
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error || 'Theme save failed');
+    log('🎨 Site theme updated');
+    await load();
+    toast('Theme saved — hit Publish to update the site');
+  }catch(e){ log('✖ ' + e.message); toast(e.message); }
+  finally{ btn.disabled = false; btn.textContent = 'Save theme'; }
 }
 
 /* ---------- design colour / model preview ---------- */

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shop All Designs — AuraFrags</title>
+<meta name="description" content="Browse every AuraFrags custom-printed tee. Filter the Noir and Ivory edits, search by design, and order with cash on delivery."/>
+<link rel="canonical" href="https://aurafrags.com/shop.html"/>
+<link rel="stylesheet" href="assets/css/brand.css"/>
+</head>
+<body>
+
+<div class="ann">
+  <div class="ann-track">
+    <span>Free delivery over Rs. 3,000 <i>✦</i></span>
+    <span>Cash on delivery nationwide <i>✦</i></span>
+    <span>48-hour dispatch <i>✦</i></span>
+    <span>Sizes S–XXL <i>✦</i></span>
+    <span>Free delivery over Rs. 3,000 <i>✦</i></span>
+    <span>Cash on delivery nationwide <i>✦</i></span>
+    <span>48-hour dispatch <i>✦</i></span>
+    <span>Sizes S–XXL <i>✦</i></span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><b>AuraFrags</b><small>Wear your identity</small></a>
+    <div class="nav-links">
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="index.html#collections">Collections</a>
+      <a href="custom.html">Create</a>
+      <a href="about.html">About</a>
+      <a href="index.html#bulk">Bulk</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-search aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <a class="icon-btn" href="cart.html" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </a>
+      <button class="icon-btn nav-burger" data-open-drawer aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-scrim" data-close-drawer></div>
+  <aside class="drawer-panel" aria-label="Menu">
+    <div class="drawer-head">
+      <span class="brand"><b>AuraFrags</b><small>Wear your identity</small></span>
+      <button class="drawer-close" data-close-drawer aria-label="Close">✕</button>
+    </div>
+    <a href="shop.html">Shop</a>
+    <a href="index.html#collections">Collections</a>
+    <a href="custom.html">Create your design</a>
+    <a href="about.html">Our story</a>
+    <a href="index.html#bulk">Bulk &amp; corporate</a>
+    <a href="policies.html">Policies &amp; FAQ</a>
+    <div class="drawer-foot"><a class="btn btn--block" href="cart.html">View bag</a></div>
+  </aside>
+</div>
+
+<div class="search" id="searchOverlay">
+  <div class="search-inner">
+    <button class="search-close" data-close-search aria-label="Close">✕</button>
+    <form class="search-form" role="search">
+      <input id="searchInput" name="q" type="search" placeholder="Search designs, collections…" autocomplete="off" aria-label="Search"/>
+      <button class="btn btn--sm" type="submit">Search</button>
+    </form>
+    <p class="search-hint">Try “Noir”, “Ivory”, or a design number like 42.</p>
+  </div>
+</div>
+
+<main>
+  <section class="section" style="padding-bottom:0">
+    <div class="wrap">
+      <span class="eyebrow">The collection</span>
+      <h1 style="font-size:clamp(2.6rem,6vw,4.4rem);margin:.7rem 0 .9rem">Shop all designs</h1>
+      <p class="note" style="max-width:540px">Original artwork, printed to order on noir and ivory cotton. Filter, search, or browse the full edit.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:2.2rem">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="shopChips">
+          <button class="chip" data-collection="all">All</button>
+          <button class="chip" data-collection="noir">Noir</button>
+          <button class="chip" data-collection="ivory">Ivory</button>
+          <button class="chip" data-collection="best">Best sellers</button>
+          <button class="chip" data-collection="new">New arrivals</button>
+        </div>
+        <div class="shop-controls">
+          <input class="input" id="shopSearch" type="search" placeholder="Search designs…" aria-label="Search designs"/>
+          <select class="input" id="sortSel" aria-label="Sort">
+            <option value="featured">Featured</option>
+            <option value="id-asc">Design no. ↑</option>
+            <option value="id-desc">Design no. ↓</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-line" id="result-line"></p>
+      <div class="pgrid" id="grid-shop"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand"><b>AuraFrags</b><small>Wear your identity</small></div>
+        <p class="footer-about">Premium custom-printed tees, designed in Pakistan and delivered nationwide with cash on delivery.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/923396255508" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Shop</h4><ul>
+        <li><a href="shop.html">All designs</a></li>
+        <li><a href="shop.html?collection=noir">Noir collection</a></li>
+        <li><a href="shop.html?collection=ivory">Ivory collection</a></li>
+        <li><a href="shop.html?collection=best">Best sellers</a></li>
+      </ul></div>
+      <div><h4>Support</h4><ul>
+        <li><a href="custom.html">Custom design</a></li>
+        <li><a href="policies.html#shipping">Shipping</a></li>
+        <li><a href="policies.html#returns">Returns</a></li>
+        <li><a href="policies.html#faq">FAQ</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="https://wa.me/923396255508" target="_blank" rel="noopener">WhatsApp · 0339 6255508</a></li>
+        <li>Mon–Sat, 10am–8pm</li>
+        <li>Lahore, Pakistan</li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="yr"></span> AuraFrags. All rights reserved.</span><span>Cash on delivery · Made in Pakistan</span></div>
+  </div>
+</footer>
+
+<a class="fwa" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Z"/></svg>
+</a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const grid = document.getElementById('grid-shop');
+const resultLine = document.getElementById('result-line');
+const searchInput = document.getElementById('shopSearch');
+const sortSel = document.getElementById('sortSel');
+const chips = [...document.querySelectorAll('#shopChips .chip')];
+const params = new URLSearchParams(location.search);
+
+let query = (params.get('q') || '').trim();
+let collection = params.get('collection') || 'all';
+let sort = 'featured';
+
+searchInput.value = query;
+function syncChips(){
+  chips.forEach(c => c.classList.toggle('on', c.getAttribute('data-collection') === collection));
+}
+
+function inCollection(d){
+  if (collection === 'noir') return d.bg === 'black';
+  if (collection === 'ivory') return d.bg === 'white';
+  if (collection === 'best') return !d.out;
+  return true;
+}
+function applyShop(){
+  let list = DESIGNS.filter(inCollection);
+  if (query) {
+    const needle = query.toLowerCase();
+    list = list.filter(d =>
+      productName(d).toLowerCase().includes(needle) ||
+      d.id.includes(needle) ||
+      colorLabel(d).toLowerCase().includes(needle)
+    );
+  }
+  if (sort === 'id-asc') list = [...list].sort((a, b) => a.id.localeCompare(b.id));
+  else if (sort === 'id-desc') list = [...list].sort((a, b) => b.id.localeCompare(a.id));
+  if (collection === 'new') list = [...list].sort((a, b) => b.id.localeCompare(a.id)).slice(0, 12);
+
+  renderProductGrid(grid, list);
+  resultLine.textContent = list.length + ' design' + (list.length === 1 ? '' : 's');
+  syncChips();
+}
+
+chips.forEach(c => c.addEventListener('click', () => { collection = c.getAttribute('data-collection'); applyShop(); }));
+searchInput.addEventListener('input', () => { query = searchInput.value.trim(); applyShop(); });
+sortSel.addEventListener('change', () => { sort = sortSel.value; applyShop(); });
+
+applyShop();
+</script>
+</body>
+</html>

@@ -4,7 +4,8 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "index.html"
+      - "*.html"
+      - "assets/**"
       - "images/**"
       - ".htaccess"
       - ".github/workflows/deploy-host.yml"
@@ -51,7 +52,7 @@ jobs:
               DESTPATH="/"
             fi
           fi
-          if [ "$DESTPATH" = "/" ]; then IMG="/images"; else IMG="$DESTPATH/images"; fi
+          if [ "$DESTPATH" = "/" ]; then IMG="/images"; ASSETS="/assets"; else IMG="$DESTPATH/images"; ASSETS="$DESTPATH/assets"; fi
 
           echo "Deploying to $PROTO://$FTP_SERVER$DESTPATH"
 
@@ -62,8 +63,10 @@ jobs:
           set net:max-retries 3
           set net:timeout 30
           mkdir -p "$IMG"
+          mkdir -p "$ASSETS"
           mirror -R --verbose --no-perms images "$IMG"
-          put -O "$DESTPATH" index.html
+          mirror -R --verbose --no-perms assets "$ASSETS"
+          mput -O "$DESTPATH" *.html
           put -O "$DESTPATH" .htaccess
           bye
           EOF

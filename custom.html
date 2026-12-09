@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Create Your Design — AuraFrags</title>
+<meta name="description" content="Upload your own artwork and print it on a premium AuraFrags tee. One-piece minimum, cash on delivery."/>
+<link rel="stylesheet" href="assets/css/brand.css"/>
+</head>
+<body>
+
+<div class="ann"><div class="ann-track">
+  <span>Free delivery over Rs. 3,000 <i>✦</i></span><span>Cash on delivery nationwide <i>✦</i></span><span>48-hour dispatch <i>✦</i></span><span>Sizes S–XXL <i>✦</i></span>
+  <span>Free delivery over Rs. 3,000 <i>✦</i></span><span>Cash on delivery nationwide <i>✦</i></span><span>48-hour dispatch <i>✦</i></span><span>Sizes S–XXL <i>✦</i></span>
+</div></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><b>AuraFrags</b><small>Wear your identity</small></a>
+    <div class="nav-links">
+      <a href="shop.html">Shop</a><a href="index.html#collections">Collections</a><a href="custom.html" aria-current="page">Create</a><a href="about.html">About</a><a href="index.html#bulk">Bulk</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="icon-btn" href="cart.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+      <button class="icon-btn nav-burger" data-open-drawer aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-scrim" data-close-drawer></div>
+  <aside class="drawer-panel" aria-label="Menu">
+    <div class="drawer-head"><span class="brand"><b>AuraFrags</b><small>Wear your identity</small></span><button class="drawer-close" data-close-drawer aria-label="Close">✕</button></div>
+    <a href="shop.html">Shop</a><a href="index.html#collections">Collections</a><a href="custom.html">Create your design</a><a href="about.html">Our story</a><a href="index.html#bulk">Bulk &amp; corporate</a><a href="policies.html">Policies &amp; FAQ</a>
+    <div class="drawer-foot"><a class="btn btn--block" href="cart.html">View bag</a></div>
+  </aside>
+</div>
+
+<div class="search" id="searchOverlay">
+  <div class="search-inner">
+    <button class="search-close" data-close-search aria-label="Close">✕</button>
+    <form class="search-form" role="search"><input id="searchInput" name="q" type="search" placeholder="Search designs, collections…" autocomplete="off" aria-label="Search"/><button class="btn btn--sm" type="submit">Search</button></form>
+    <p class="search-hint">Try “Noir”, “Ivory”, or a design number like 42.</p>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Create</span>
+      <h1 style="font-size:clamp(2.4rem,5.4vw,4rem);margin:.6rem 0 .9rem">Your idea, printed.</h1>
+      <p class="note" style="max-width:520px;margin-bottom:2.6rem">Upload your artwork, choose your fit, and we'll confirm a digital proof before printing. One-piece minimum, no design fee.</p>
+
+      <div class="studio">
+        <form class="form-card" id="customForm">
+          <div class="upload">
+            <input type="file" id="artFile" accept="image/*"/>
+            <b>Upload your artwork</b>
+            <span>PNG, JPG or WEBP · high resolution preferred</span>
+          </div>
+          <div class="upload-preview empty" id="artPreview">Your design preview appears here</div>
+
+          <div class="pdp-group">
+            <span class="lbl">T-shirt colour</span>
+            <div class="opt-row" id="colorOpts">
+              <button type="button" class="opt on" data-color="black">Noir</button>
+              <button type="button" class="opt" data-color="white">Ivory</button>
+            </div>
+          </div>
+          <div class="pdp-group">
+            <span class="lbl">Size</span>
+            <div class="opt-row" id="sizeOpts">
+              <button type="button" class="opt" data-size="S">S</button>
+              <button type="button" class="opt on" data-size="M">M</button>
+              <button type="button" class="opt" data-size="L">L</button>
+              <button type="button" class="opt" data-size="XL">XL</button>
+              <button type="button" class="opt" data-size="XXL">XXL</button>
+            </div>
+          </div>
+          <div class="pdp-group">
+            <span class="lbl">Quantity</span>
+            <div class="qty"><button type="button" id="qMinus" aria-label="Decrease">−</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="Increase">+</button></div>
+          </div>
+          <div class="field"><label for="cNotes">Notes (optional)</label><textarea id="cNotes" placeholder="Placement, size of print, deadline, gift note…" style="min-height:80px"></textarea></div>
+          <button class="btn btn--block" type="submit">Send design on WhatsApp</button>
+          <p class="summary-note" style="margin-bottom:0">WhatsApp opens with your details — attach the same image in the chat and press send. We'll reply with a proof and price.</p>
+        </form>
+
+        <div>
+          <div class="split-art" style="aspect-ratio:4/3.6;margin-bottom:1.6rem"><img src="images/design-31.jpg" alt="Custom printed tee"/></div>
+          <div class="steps" style="grid-template-columns:1fr;gap:1.2rem">
+            <div class="step"><div class="n">01</div><h3>Share artwork</h3><p>Any image, logo or handwritten idea — we clean it up for print.</p></div>
+            <div class="step"><div class="n">02</div><h3>Approve proof</h3><p>We send a mock-up with price. Nothing is printed until you say yes.</p></div>
+            <div class="step"><div class="n">03</div><h3>Cash on delivery</h3><p>Printed, packed and dispatched within 48 hours of approval.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="brand"><b>AuraFrags</b><small>Wear your identity</small></div><p class="footer-about">Premium custom-printed tees, designed in Pakistan and delivered nationwide with cash on delivery.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="shop.html">All designs</a></li><li><a href="shop.html?collection=noir">Noir</a></li><li><a href="shop.html?collection=ivory">Ivory</a></li><li><a href="shop.html?collection=best">Best sellers</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="custom.html">Custom design</a></li><li><a href="policies.html#shipping">Shipping</a></li><li><a href="policies.html#returns">Returns</a></li><li><a href="policies.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://wa.me/923396255508" target="_blank" rel="noopener">WhatsApp · 0339 6255508</a></li><li>Mon–Sat, 10am–8pm</li><li>Lahore, Pakistan</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="yr"></span> AuraFrags. All rights reserved.</span><span>Cash on delivery · Made in Pakistan</span></div>
+  </div>
+</footer>
+
+<a class="fwa" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Z"/></svg></a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const form = document.getElementById('customForm');
+const fileInput = document.getElementById('artFile');
+const preview = document.getElementById('artPreview');
+let color = 'black';
+let size = 'M';
+let qty = 1;
+let fileName = '';
+
+const COLORS = { black: '#1C1C1C', white: '#F6F1E7' };
+function paint(){
+  preview.style.background = COLORS[color];
+  preview.style.color = color === 'white' ? '#8A857B' : 'rgba(255,255,255,.5)';
+}
+
+fileInput.addEventListener('change', () => {
+  const f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  fileName = f.name;
+  const rd = new FileReader();
+  rd.onload = () => {
+    preview.classList.remove('empty');
+    preview.innerHTML = '<img src="' + rd.result + '" alt="Your uploaded design"/>';
+    paint();
+  };
+  rd.readAsDataURL(f);
+});
+
+document.querySelectorAll('#colorOpts .opt').forEach(b => b.addEventListener('click', () => {
+  color = b.getAttribute('data-color');
+  document.querySelectorAll('#colorOpts .opt').forEach(x => x.classList.toggle('on', x === b));
+  paint();
+}));
+document.querySelectorAll('#sizeOpts .opt').forEach(b => b.addEventListener('click', () => {
+  size = b.getAttribute('data-size');
+  document.querySelectorAll('#sizeOpts .opt').forEach(x => x.classList.toggle('on', x === b));
+}));
+const qVal = document.getElementById('qVal');
+const setQty = n => { qty = Math.max(1, n); qVal.textContent = qty; };
+document.getElementById('qMinus').addEventListener('click', () => setQty(qty - 1));
+document.getElementById('qPlus').addEventListener('click', () => setQty(qty + 1));
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const notes = document.getElementById('cNotes').value.trim();
+  if (!fileName) { toast('Please upload your artwork first'); return; }
+
+  const msg =
+    'CUSTOM DESIGN REQUEST — AuraFrags\n\n' +
+    'Artwork file: ' + fileName + '\n' +
+    'Colour: ' + (color === 'white' ? 'Ivory' : 'Noir') + '\n' +
+    'Size: ' + size + '\n' +
+    'Quantity: ' + qty + '\n' +
+    (notes ? 'Notes: ' + notes + '\n' : '') +
+    '\nI am attaching my design image to this chat. Please send a proof and price.';
+
+  const url = waLink(msg);
+  window.open(url, '_blank', 'noopener');
+  document.querySelector('main .wrap').innerHTML = `<div class="order-ok">
+    <div class="tick">✓</div>
+    <span class="eyebrow">Almost there</span>
+    <h1>Attach &amp; send.</h1>
+    <p>WhatsApp has opened with your request details. <b>Attach your design image</b> in the chat and press send — our team will reply with a proof and price.</p>
+    <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem">
+      <a class="btn" href="${url}" target="_blank" rel="noopener">Reopen WhatsApp</a>
+      <a class="btn btn--ghost" href="shop.html">Browse designs instead</a>
+    </div>
+  </div>`;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+paint();
+</script>
+</body>
+</html>

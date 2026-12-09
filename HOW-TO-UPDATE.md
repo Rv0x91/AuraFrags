@@ -28,8 +28,8 @@ Double-click **`Start-Dashboard.bat`** in this folder.
 2. Pick the **T-shirt color** (Black or White).
 3. Click **Add to gallery**.
 
-The image is saved as `images/design-NN.jpg` and added to `index.html` automatically.
-All counters (61, 33, 28, etc.) update on the website by themselves.
+The image is saved as `images/design-NN.jpg` and added to `assets/js/data.js` automatically.
+All counters and product grids across the site update by themselves.
 
 ## 🗑️ Delete a design
 
@@ -77,13 +77,12 @@ change/publish, so it is safe to work from more than one PC.
 
 ## ✍️ Edit text, prices & phone number (manual)
 
-Open `index.html` in any text editor:
-
-- **Prices:** search for `1,499`, `2,799`, `1,199` and update them.
-- **Deal banner:** search for `Flat Rs. 400` to change the launch deal.
-- **WhatsApp number:** search for `923396255508` and replace with your number
-  (country code, no `+` or spaces).
-- **Occasion discounts / reviews / FAQ:** edit the matching sections directly.
+- **Prices & delivery:** edit `assets/js/store.js` (`PRICE`, `SHIP_FEE`, `FREE_SHIP_OVER`).
+- **WhatsApp number:** edit `WA` in `assets/js/store.js` (country code, no `+` or spaces).
+  Also update the direct `wa.me/923396255508` links in the `.html` pages if you change it.
+- **Page text, story, reviews, FAQ, policies:** edit the matching `.html` file
+  (`index.html`, `about.html`, `policies.html`, etc.).
+- **Site colours / theme:** use the dashboard's **Site theme** panel (saves to `assets/css/brand.css`).
 
 ---
 
@@ -92,11 +91,11 @@ Open `index.html` in any text editor:
 Only if you prefer editing by hand:
 
 1. Put your image in `images/` named like `design-87.jpg`.
-2. In `index.html`, find `const DESIGNS=[` and add:
+2. In `assets/js/data.js`, find `const DESIGNS=[` and add:
    ```js
    {id:'87',bg:'black'},
    ```
-   (`bg` is `black` or `white`.) Counters update automatically.
+   (`bg` is `black` or `white`.) Counters and grids update automatically.
 
 ---
 

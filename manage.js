@@ -16,6 +16,8 @@ const { execSync, exec } = require('child_process');
 
 const ROOT = __dirname;
 const HTML_FILE = path.join(ROOT, 'index.html');
+const DATA_FILE = path.join(ROOT, 'assets', 'js', 'data.js');
+const THEME_FILE = path.join(ROOT, 'assets', 'css', 'brand.css');
 const IMG_DIR = path.join(ROOT, 'images');
 const DASH_FILE = path.join(ROOT, 'dashboard.html');
 const PORT = process.env.PORT || 4173;
@@ -27,13 +29,15 @@ const MIME = {
 };
 const ALLOWED_EXT = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
 
-/* ---------- html <-> designs ---------- */
+/* ---------- html/data <-> designs ---------- */
 function readHtml() { return fs.readFileSync(HTML_FILE, 'utf8'); }
 function writeHtml(s) { fs.writeFileSync(HTML_FILE, s, 'utf8'); }
+function readData() { return fs.readFileSync(DATA_FILE, 'utf8'); }
+function writeData(s) { fs.writeFileSync(DATA_FILE, s, 'utf8'); }
 
-function parseDesigns(html) {
-  const block = html.match(/const DESIGNS=\[([\s\S]*?)\];/);
-  if (!block) throw new Error('DESIGNS array not found in index.html');
+function parseDesigns(src) {
+  const block = src.match(/const DESIGNS=\[([\s\S]*?)\];/);
+  if (!block) throw new Error('DESIGNS array not found in data.js');
   const designs = [];
   const re = /\{([^}]*)\}/g;
   let m;
@@ -56,24 +60,29 @@ function serializeDesigns(arr) {
 }
 
 function saveDesigns(arr) {
-  const html = readHtml();
-  if (!/const DESIGNS=\[[\s\S]*?\];/.test(html)) throw new Error('DESIGNS block not found');
-  writeHtml(html.replace(/const DESIGNS=\[[\s\S]*?\];/, serializeDesigns(arr)));
+  const src = readData();
+  if (!/const DESIGNS=\[[\s\S]*?\];/.test(src)) throw new Error('DESIGNS block not found in data.js');
+  writeData(src.replace(/const DESIGNS=\[[\s\S]*?\];/, serializeDesigns(arr)));
 }
 
 function saveDesignsAndRefs(arr, mapping) {
-  const html = readHtml();
-  let out = html.replace(/const DESIGNS=\[[\s\S]*?\];/, serializeDesigns(arr));
+  saveDesigns(arr);
   if (mapping) {
     const fallback = arr.length ? arr[0].id : null;
-    out = out.replace(/images\/design-(\d+)(\.[a-z0-9]+)/gi, (m, id, ext) => {
-      const nid = mapping[id];
-      if (nid) return `images/design-${nid}${ext}`;
-      if (fallback) return `images/design-${fallback}${ext}`;
-      return m;
-    });
+    for (const file of fs.readdirSync(ROOT)) {
+      if (!file.toLowerCase().endsWith('.html')) continue;
+      const p = path.join(ROOT, file);
+      let out = fs.readFileSync(p, 'utf8');
+      const before = out;
+      out = out.replace(/images\/design-(\d+)(\.[a-z0-9]+)/gi, (m, id, ext) => {
+        const nid = mapping[id];
+        if (nid) return `images/design-${nid}${ext}`;
+        if (fallback) return `images/design-${fallback}${ext}`;
+        return m;
+      });
+      if (out !== before) fs.writeFileSync(p, out, 'utf8');
+    }
   }
-  writeHtml(out);
 }
 
 // Renumber all designs to 01..N and rename their image files to match.
@@ -109,7 +118,7 @@ function renumberDesigns(arr) {
   return mapping;
 }
 
-function getDesigns() { return parseDesigns(readHtml()); }
+function getDesigns() { return parseDesigns(readData()); }
 
 function nextId(arr) {
   let max = 0;
@@ -287,12 +296,18 @@ async function handleUpdate(req, res) {
 
 /* ---------- side banner ---------- */
 function getBanner() {
-  const m = readHtml().match(/class="sd-bg"><img src="([^"]+)"/);
-  return m ? m[1] : 'images/banner.jpg';
+  const html = readHtml();
+  const m = html.match(/id="sideBanner"[^>]*src="([^"]+)"/) || html.match(/class="sd-bg"><img src="([^"]+)"/);
+  return m ? m[1] : 'images/banner.png';
 }
 
 function setBannerSrc(newSrc) {
-  const html = readHtml().replace(/(class="sd-bg"><img src=")[^"]+(")/, `$1${newSrc}$2`);
+  let html = readHtml();
+  if (/id="sideBanner"[^>]*src="[^"]+"/.test(html)) {
+    html = html.replace(/(id="sideBanner"[^>]*src=")[^"]+(")/, `$1${newSrc}$2`);
+  } else {
+    html = html.replace(/(class="sd-bg"><img src=")[^"]+(")/, `$1${newSrc}$2`);
+  }
   writeHtml(html);
 }
 
@@ -320,6 +335,47 @@ async function handleBanner(req, res) {
   sendJson(res, 200, { ok: true, banner: 'images/' + filename });
 }
 
+/* ---------- site theme ---------- */
+const THEME_KEYS = ['bg', 'surface', 'surface-2', 'ink', 'ink-2', 'muted', 'line', 'line-strong', 'accent', 'accent-deep', 'charcoal', 'ivory', 'success', 'sale'];
+const HEX_RE = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+
+function readThemeFile() { return fs.readFileSync(THEME_FILE, 'utf8'); }
+function writeThemeFile(s) { fs.writeFileSync(THEME_FILE, s, 'utf8'); }
+
+function getTheme() {
+  const m = readThemeFile().match(/:root\{([\s\S]*?)\}/);
+  const theme = {};
+  if (m) {
+    const re = /--([a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,6})/g;
+    let x;
+    while ((x = re.exec(m[1]))) theme[x[1]] = x[2];
+  }
+  return theme;
+}
+
+function setTheme(theme) {
+  let css = readThemeFile();
+  const m = css.match(/:root\{([\s\S]*?)\}/);
+  if (!m) throw new Error(':root block not found in brand.css');
+  let block = m[0];
+  for (const k of THEME_KEYS) {
+    if (theme[k] === undefined) continue;
+    const v = String(theme[k]).trim();
+    if (!HEX_RE.test(v)) throw new Error('Invalid colour for --' + k);
+    const re = new RegExp('--' + k.replace(/[-]/g, '\\-') + '\\s*:\\s*#[0-9a-fA-F]{3,6}');
+    if (re.test(block)) block = block.replace(re, '--' + k + ':' + v);
+  }
+  css = css.replace(/:root\{[\s\S]*?\}/, block);
+  writeThemeFile(css);
+}
+
+async function handleTheme(req, res) {
+  const body = await readBody(req);
+  if (!requireFresh(res)) return;
+  setTheme(body.theme || {});
+  sendJson(res, 200, { ok: true, theme: getTheme() });
+}
+
 /* ---------- server ---------- */
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -341,6 +397,7 @@ const server = http.createServer(async (req, res) => {
         black,
         white: designs.length - black,
         banner: getBanner(),
+        theme: getTheme(),
         ...gitState()
       });
     }
@@ -357,10 +414,31 @@ const server = http.createServer(async (req, res) => {
       return fs.createReadStream(file).pipe(res);
     }
 
-    if (req.method === 'POST' && url.pathname === '/api/add') return await handleAdd(req, res);
-    if (req.method === 'POST' && url.pathname === '/api/delete') return await handleDelete(req, res);
+    if (req.method === 'GET') {
+      const rel = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
+      const file = path.join(ROOT, rel);
+      const inside = file === ROOT || file.startsWith(ROOT + path.sep);
+      const ext = path.extname(file).toLowerCase();
+      const STATIC_MIME = {
+        '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+        '.js': 'application/javascript; charset=utf-8', '.png': 'image/png',
+        '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
+        '.gif': 'image/gif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8'
+      };
+      if (rel && inside && STATIC_MIME[ext]) {
+        let st = null;
+        try { st = fs.statSync(file); } catch {}
+        if (st && st.isFile()) {
+          res.writeHead(200, { 'Content-Type': STATIC_MIME[ext], 'Cache-Control': 'no-store' });
+          return fs.createReadStream(file).pipe(res);
+        }
+      }
+    }
+
+    if (req.method === 'POST' && url.pathname === '/api/add') return await handleAdd(req, res);    if (req.method === 'POST' && url.pathname === '/api/delete') return await handleDelete(req, res);
     if (req.method === 'POST' && url.pathname === '/api/update') return await handleUpdate(req, res);
     if (req.method === 'POST' && url.pathname === '/api/banner') return await handleBanner(req, res);
+    if (req.method === 'POST' && url.pathname === '/api/theme') return await handleTheme(req, res);
     if (req.method === 'POST' && url.pathname === '/api/publish') {
       const result = publish();
       return sendJson(res, result.ok ? 200 : 500, { ...result, ...gitState() });

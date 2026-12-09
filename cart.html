@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Your Bag — AuraFrags</title>
+<meta name="description" content="Review your AuraFrags bag and checkout with cash on delivery."/>
+<link rel="stylesheet" href="assets/css/brand.css"/>
+</head>
+<body>
+
+<div class="ann"><div class="ann-track">
+  <span>Free delivery over Rs. 3,000 <i>✦</i></span><span>Cash on delivery nationwide <i>✦</i></span><span>48-hour dispatch <i>✦</i></span><span>Sizes S–XXL <i>✦</i></span>
+  <span>Free delivery over Rs. 3,000 <i>✦</i></span><span>Cash on delivery nationwide <i>✦</i></span><span>48-hour dispatch <i>✦</i></span><span>Sizes S–XXL <i>✦</i></span>
+</div></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><b>AuraFrags</b><small>Wear your identity</small></a>
+    <div class="nav-links">
+      <a href="shop.html">Shop</a><a href="index.html#collections">Collections</a><a href="custom.html">Create</a><a href="about.html">About</a><a href="index.html#bulk">Bulk</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="icon-btn" href="cart.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+      <button class="icon-btn nav-burger" data-open-drawer aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-scrim" data-close-drawer></div>
+  <aside class="drawer-panel" aria-label="Menu">
+    <div class="drawer-head"><span class="brand"><b>AuraFrags</b><small>Wear your identity</small></span><button class="drawer-close" data-close-drawer aria-label="Close">✕</button></div>
+    <a href="shop.html">Shop</a><a href="index.html#collections">Collections</a><a href="custom.html">Create your design</a><a href="about.html">Our story</a><a href="index.html#bulk">Bulk &amp; corporate</a><a href="policies.html">Policies &amp; FAQ</a>
+    <div class="drawer-foot"><a class="btn btn--block" href="cart.html">View bag</a></div>
+  </aside>
+</div>
+
+<div class="search" id="searchOverlay">
+  <div class="search-inner">
+    <button class="search-close" data-close-search aria-label="Close">✕</button>
+    <form class="search-form" role="search"><input id="searchInput" name="q" type="search" placeholder="Search designs, collections…" autocomplete="off" aria-label="Search"/><button class="btn btn--sm" type="submit">Search</button></form>
+    <p class="search-hint">Try “Noir”, “Ivory”, or a design number like 42.</p>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Your selection</span>
+      <h1 style="font-size:clamp(2.4rem,5vw,3.6rem);margin:.6rem 0 2.4rem">Your bag</h1>
+      <div id="cartApp"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="brand"><b>AuraFrags</b><small>Wear your identity</small></div><p class="footer-about">Premium custom-printed tees, designed in Pakistan and delivered nationwide with cash on delivery.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="shop.html">All designs</a></li><li><a href="shop.html?collection=noir">Noir</a></li><li><a href="shop.html?collection=ivory">Ivory</a></li><li><a href="shop.html?collection=best">Best sellers</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="custom.html">Custom design</a></li><li><a href="policies.html#shipping">Shipping</a></li><li><a href="policies.html#returns">Returns</a></li><li><a href="policies.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://wa.me/923396255508" target="_blank" rel="noopener">WhatsApp · 0339 6255508</a></li><li>Mon–Sat, 10am–8pm</li><li>Lahore, Pakistan</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="yr"></span> AuraFrags. All rights reserved.</span><span>Cash on delivery · Made in Pakistan</span></div>
+  </div>
+</footer>
+
+<a class="fwa" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Z"/></svg></a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const app = document.getElementById('cartApp');
+
+function renderCart(){
+  const items = readCart();
+  if (!items.length){
+    app.innerHTML = `<div class="empty-cart"><h2>Your bag is empty.</h2><p class="note" style="margin-bottom:1.6rem">Every story starts with one tee.</p><a class="btn" href="shop.html">Shop the collection</a></div>`;
+    return;
+  }
+  const sub = cartSubtotal();
+  const ship = shippingFor(sub);
+  const total = sub + ship;
+  const lines = items.map((it, idx) => {
+    const d = findDesign(it.id);
+    if (!d) return '';
+    return `<div class="cart-line">
+      <a href="product.html?id=${d.id}"><img src="${imgSrc(d)}" alt="${esc(productName(d))}"/></a>
+      <div>
+        <h3><a href="product.html?id=${d.id}">${esc(productName(d))}</a></h3>
+        <div class="meta">${it.color === 'white' ? 'Ivory' : 'Noir'} · Size ${esc(it.size)}</div>
+        <div class="qty">
+          <button type="button" data-act="dec" data-i="${idx}" aria-label="Decrease">−</button>
+          <span>${it.qty}</span>
+          <button type="button" data-act="inc" data-i="${idx}" aria-label="Increase">+</button>
+        </div>
+        <button type="button" class="cart-remove" data-act="rm" data-i="${idx}">Remove</button>
+      </div>
+      <div class="lp">${money(it.qty * PRICE)}</div>
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `<div class="cart-layout">
+    <div>${lines}</div>
+    <aside class="cart-summary">
+      <h2>Order summary</h2>
+      <div class="sumrow"><span>Subtotal</span><span>${money(sub)}</span></div>
+      <div class="sumrow"><span>Delivery</span><span>${ship === 0 ? 'Free' : money(ship)}</span></div>
+      <div class="sumrow total"><span>Total</span><span>${money(total)}</span></div>
+      <p class="summary-note">${sub < FREE_SHIP_OVER ? 'Add ' + money(FREE_SHIP_OVER - sub) + ' more for free delivery.' : 'You have free delivery.'} Cash on delivery available nationwide.</p>
+      <a class="btn btn--block" href="checkout.html">Checkout</a>
+      <a class="linkline" href="shop.html" style="display:inline-block;margin-top:1rem">Continue shopping</a>
+    </aside>
+  </div>`;
+
+  app.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+    const i = parseInt(b.getAttribute('data-i'), 10);
+    const cur = readCart();
+    if (!cur[i]) return;
+    const act = b.getAttribute('data-act');
+    if (act === 'inc') updateQty(i, cur[i].qty + 1);
+    else if (act === 'dec') updateQty(i, cur[i].qty - 1);
+    else if (act === 'rm') removeItem(i);
+    renderCart();
+  }));
+}
+
+renderCart();
+</script>
+</body>
+</html>

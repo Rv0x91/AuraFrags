@@ -63,3 +63,71 @@ Verified: `node --check manage.js` OK, dashboard inline JS parses OK.
 **User:** [Google Images link for "tee model boy and girl"] can you check this link regarding our update or still you need from me
 
 **Assistant:** Can't open it. Google image-search pages require JavaScript/CAPTCHA and return no usable image files to me, so I can't pull mockup photos from that link. Also random web photos can have copyright issues for a commercial site. Best: save the specific model/tee photos you want and send them to me (or drop them into the project), and I'll place them in `images/mockups/` with the right names.
+
+**User:** ok before model preview genration can we add theme change option of our html page from our dashboard.
+
+**Assistant:** Added a "🎨 Site theme" panel to the dashboard.
+
+- Colour pickers for Background, Paper, Ink, Violet, Violet-light, Pink, Blue, Orange, Gold — these are the live site's `:root` CSS variables.
+- Presets: Classic, Sunset, Forest, Ocean, Candy, Mono.
+- "Save theme" writes the colours into index.html; then hit Publish to update the live site.
+- Backend: new `/api/theme` endpoint reads/writes the `:root` block safely (hex-validated).
+
+Tested: started the server on port 4199, GET /api/state returned all theme keys, POST /api/theme saved with no unwanted file changes, and both files pass syntax checks.
+
+**User:** now i want yo to follow this # PROJECT: AURA FRAGS — PREMIUM E-COMMERCE WEBSITE REDESIGN ... (full brief: premium fashion editheme, charcoal/ivory/champagne, homepage structure with 15 sections, real e-commerce functionality incl. product pages, cart, checkout, COD, WhatsApp, search/filter, mobile nav, responsive, do not fake checkout, follow 7 phases, show design direction before major architectural changes).
+
+**Assistant (Phase 1 — Audit & Proposed Direction):**
+
+### Audit of current site
+- Static vanilla: single `index.html` (778 lines), inline CSS + JS, no framework/build/backend.
+- `manage.js` is a local Node dashboard editing index.html/images/theme and publishing via git. Not WordPress/WooCommerce.
+- Hosting: static (serverswp) + GitHub Actions FTP deploy. Deploy workflow only watches `index.html`, `images/**`, `.htaccess` — new files will NOT auto-deploy until widened.
+- Working now: 58 design cards, black/white filter, lightbox (keyboard/swipe), WhatsApp order links; sections announcement/nav/hero/deal+countdown/ticker/stats/shop/custom/pricing/occasions/how-it-works/reviews/FAQ/contact/footer/floating WA/sticky mobile bar/side banner; dashboard add/delete/recolor/availability/banner/theme/publish.
+- Limitations vs brief: no product pages, cart, checkout, search, size/color/qty, order records; ordering only WhatsApp deep links. Visual style is bold neo-brutalist (heavy outlines, violet/pink, emojis) — opposite of premium charcoal/ivory/champagne. No lifestyle/brand photography (only flat design graphics). Emoji-heavy casual copy. Dashboard depends on hooks (`const DESIGNS=[...]`, `class="sd-bg"`, count classes).
+
+### Recommended technical direction
+- Stay static + vanilla (no build) so deploy + dashboard keep working.
+- Shared `assets/css/brand.css` + `assets/js/store.js` (cart, product render, search).
+- Multi-page static: index (home), shop, product?id=NN, cart, checkout, custom, about + policies. Product data stays in DESIGNS array (extended with name/price/collection) so dashboard still works.
+- Cart in localStorage; checkout collects name/phone/address/size/qty, validates, submits a real order (no fake success).
+- Update deploy workflow(s) paths to include new pages/assets.
+
+### Design direction
+- Palette: charcoal #141414/#1C1C1C, ivory #F6F1E7, champagne #C7A96B, warm grey, ink black; accent sparingly.
+- Type: editorial serif headlines (Playfair/Cormorant) + clean sans (Inter); strong scale contrast, tracked labels.
+- Layout: 12-col, 1280 max, whitespace, hairlines, squared/2px cards, large imagery, subtle fade/scale motion only.
+- Nav: slim announcement bar + sticky nav (logo, Shop/Collections/Custom/Bulk/About, search, cart). Mobile drawer.
+- Components: product cards, PDP gallery + size/color/qty + add-to-cart + WhatsApp, cart drawer/page, checkout, trust badges, testimonials, newsletter, fragrance "coming soon".
+
+### Homepage (your 15 sections)
+announcement → sticky nav → cinematic hero ("WEAR YOUR IDENTITY." + Shop Collection / Create Your Design) → featured collections → trending/best sellers → custom process (3 steps) → lifestyle/brand story → bulk & corporate → testimonials → why AuraFrags → fragrance coming soon → newsletter → footer (policies/socials), with COD/delivery reviews/FAQ woven in.
+
+### E-commerce plan
+- Shop: search + filter (collection, black/white, price) + sort.
+- Product: gallery, size S–XXL, color, qty, custom upload where relevant, add to cart / buy now / WhatsApp.
+- Cart + checkout: COD, summary, delivery fee, validation.
+- Real order submission (no fake):
+  - A (recommended, no backend): build structured order, open WhatsApp to send it; show order-sent confirmation with order number only after handoff.
+  - B: serverless API (Cloudflare Worker/Formspree/Google Sheet) to store orders — needs your account/keys.
+- Confirmation page with order number + summary + WhatsApp tracking link.
+
+### Phases
+1 Audit + direction (now, awaiting approval) → 2 design system + shared assets → 3 homepage → 4 shop + product → 5 cart + checkout + real order → 6 responsive/motion/a11y → 7 QA.
+
+### Needed from you
+1. Approve/adjust design direction. 2. Choose order submission A or B. 3. Provide hero/lifestyle/model photos (or approve using existing design graphics for now). 4. Confirm multi-page structure + permission to update deploy workflow and adjust dashboard to new markup while keeping features working.
+
+**User (decisions):** WhatsApp handoff · Multi-page static · Use existing designs for now.
+
+**Assistant (Phases 2–7 — implemented):**
+- New design system `assets/css/brand.css`: charcoal/ivory/champagne tokens, Cormorant Garamond + Inter, nav/drawer/search, hero, collections, product grid/cards, PDP, cart/checkout, forms, footer, side promo, reveal motion, reduced-motion + a11y helpers. Theme tokens remain dashboard-managed.
+- `assets/js/data.js` now holds `const DESIGNS` (58) so every page shares products. `assets/js/store.js`: cart (localStorage), prices/shipping, product card renderer, quick-add, nav/search/drawer, reveal, toast.
+- Rebuilt premium homepage `index.html`: announcement, sticky nav, cinematic hero ("Wear your identity."), marquee, collections, trending grid, custom process, editorial story, bulk band, testimonials, why-us, fragrance coming-soon, newsletter, footer, floating WhatsApp, dashboard-managed side promo.
+- Added `shop.html` (search/filter/sort), `product.html?id=` (gallery, colour, size, qty, add-to-bag, buy-now, WhatsApp), `cart.html` (qty/edit, shipping, totals), `checkout.html` (validated COD form → structured WhatsApp order + order ref, real handoff, no fake success), `custom.html` (upload preview + WhatsApp handoff, honest about attaching the image), `about.html`, `policies.html` (shipping/returns/privacy/terms/FAQ).
+- `manage.js`: now manages designs in `data.js`, theme in `brand.css`, banner via `id="sideBanner"`; also serves static files locally for preview. `dashboard.html`: new premium theme fields/presets + "Preview site" link.
+- `deploy-host.yml`: now watches `*.html` + `assets/**` and mirrors assets + uploads all html (previously only index.html/images).
+- Updated `HOW-TO-UPDATE.md` for the new structure.
+- QA: all inline JS parses; 237 local refs resolve (0 issues); manage.js state/theme/update round-trips clean; local preview serves pages/assets (200).
+
+Status: phases 2–7 delivered for review. Photography (lifestyle/model) and a true photoreal product mockup remain the main upgrades once the user provides images.

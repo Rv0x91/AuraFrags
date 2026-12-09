@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Checkout — AuraFrags</title>
+<meta name="description" content="Checkout your AuraFrags order with cash on delivery. Confirm securely over WhatsApp."/>
+<link rel="stylesheet" href="assets/css/brand.css"/>
+</head>
+<body>
+
+<div class="ann"><div class="ann-track">
+  <span>Free delivery over Rs. 3,000 <i>✦</i></span><span>Cash on delivery nationwide <i>✦</i></span><span>48-hour dispatch <i>✦</i></span><span>Sizes S–XXL <i>✦</i></span>
+  <span>Free delivery over Rs. 3,000 <i>✦</i></span><span>Cash on delivery nationwide <i>✦</i></span><span>48-hour dispatch <i>✦</i></span><span>Sizes S–XXL <i>✦</i></span>
+</div></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><b>AuraFrags</b><small>Wear your identity</small></a>
+    <div class="nav-links">
+      <a href="shop.html">Shop</a><a href="index.html#collections">Collections</a><a href="custom.html">Create</a><a href="about.html">About</a><a href="index.html#bulk">Bulk</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <a class="icon-btn" href="cart.html" aria-label="Shopping bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+      <button class="icon-btn nav-burger" data-open-drawer aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-scrim" data-close-drawer></div>
+  <aside class="drawer-panel" aria-label="Menu">
+    <div class="drawer-head"><span class="brand"><b>AuraFrags</b><small>Wear your identity</small></span><button class="drawer-close" data-close-drawer aria-label="Close">✕</button></div>
+    <a href="shop.html">Shop</a><a href="index.html#collections">Collections</a><a href="custom.html">Create your design</a><a href="about.html">Our story</a><a href="index.html#bulk">Bulk &amp; corporate</a><a href="policies.html">Policies &amp; FAQ</a>
+    <div class="drawer-foot"><a class="btn btn--block" href="cart.html">View bag</a></div>
+  </aside>
+</div>
+
+<div class="search" id="searchOverlay">
+  <div class="search-inner">
+    <button class="search-close" data-close-search aria-label="Close">✕</button>
+    <form class="search-form" role="search"><input id="searchInput" name="q" type="search" placeholder="Search designs, collections…" autocomplete="off" aria-label="Search"/><button class="btn btn--sm" type="submit">Search</button></form>
+    <p class="search-hint">Try “Noir”, “Ivory”, or a design number like 42.</p>
+  </div>
+</div>
+
+<main>
+  <section class="section">
+    <div class="wrap" id="checkoutApp"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><div class="brand"><b>AuraFrags</b><small>Wear your identity</small></div><p class="footer-about">Premium custom-printed tees, designed in Pakistan and delivered nationwide with cash on delivery.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="shop.html">All designs</a></li><li><a href="shop.html?collection=noir">Noir</a></li><li><a href="shop.html?collection=ivory">Ivory</a></li><li><a href="shop.html?collection=best">Best sellers</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="custom.html">Custom design</a></li><li><a href="policies.html#shipping">Shipping</a></li><li><a href="policies.html#returns">Returns</a></li><li><a href="policies.html#faq">FAQ</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://wa.me/923396255508" target="_blank" rel="noopener">WhatsApp · 0339 6255508</a></li><li>Mon–Sat, 10am–8pm</li><li>Lahore, Pakistan</li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="yr"></span> AuraFrags. All rights reserved.</span><span>Cash on delivery · Made in Pakistan</span></div>
+  </div>
+</footer>
+
+<a class="fwa" href="https://wa.me/923396255508?text=Hi%20AuraFrags%2C%20I%27d%20like%20to%20order" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 0 1 12 4Z"/></svg></a>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+const app = document.getElementById('checkoutApp');
+
+function renderCheckout(){
+  const items = readCart();
+  if (!items.length){
+    app.innerHTML = `<div class="empty-cart"><h2>Nothing to check out.</h2><p class="note" style="margin-bottom:1.6rem">Add a piece to your bag first.</p><a class="btn" href="shop.html">Shop the collection</a></div>`;
+    return;
+  }
+  const sub = cartSubtotal();
+  const ship = shippingFor(sub);
+  const total = sub + ship;
+  const rows = items.map(it => {
+    const d = findDesign(it.id);
+    if (!d) return '';
+    return `<div class="co-item"><span>${esc(productName(d))} — ${it.color === 'white' ? 'Ivory' : 'Noir'}, ${esc(it.size)} × ${it.qty}</span><span>${money(it.qty * PRICE)}</span></div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <span class="eyebrow">Secure checkout</span>
+    <h1 style="font-size:clamp(2.4rem,5vw,3.6rem);margin:.6rem 0 2.4rem">Checkout</h1>
+    <div class="checkout-grid">
+      <form class="form-card" id="coForm" novalidate>
+        <h2>Delivery details</h2>
+        <div class="form-row">
+          <div class="field"><label for="fName">Full name</label><input id="fName" name="name" autocomplete="name" placeholder="Your name"/><span class="err">Please enter your name.</span></div>
+          <div class="field"><label for="fPhone">Phone / WhatsApp</label><input id="fPhone" name="phone" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx"/><span class="err">Enter a valid phone number.</span></div>
+        </div>
+        <div class="field"><label for="fCity">City</label><input id="fCity" name="city" autocomplete="address-level2" placeholder="City"/><span class="err">Please enter your city.</span></div>
+        <div class="field"><label for="fAddr">Full address</label><textarea id="fAddr" name="address" autocomplete="street-address" placeholder="House, street, area, postal code"></textarea><span class="err">Please enter your full address.</span></div>
+        <div class="field"><label for="fNotes">Notes (optional)</label><textarea id="fNotes" name="notes" placeholder="Landmark, preferred delivery time, gift note…" style="min-height:80px"></textarea><span class="err"></span></div>
+        <div class="pay-note"><span>✦</span><div><b>Cash on delivery.</b> You pay the rider when your order arrives. No card required.</div></div>
+        <button class="btn btn--block" type="submit" id="placeBtn">Place order via WhatsApp</button>
+        <p class="summary-note" style="margin-bottom:0">Your order details open in WhatsApp — press send to confirm with our team. Nothing is charged automatically.</p>
+      </form>
+
+      <aside class="cart-summary">
+        <h2>Your order</h2>
+        ${rows}
+        <div class="sumrow" style="margin-top:.6rem"><span>Subtotal</span><span>${money(sub)}</span></div>
+        <div class="sumrow"><span>Delivery</span><span>${ship === 0 ? 'Free' : money(ship)}</span></div>
+        <div class="sumrow total"><span>Total</span><span>${money(total)}</span></div>
+        <a class="linkline" href="cart.html" style="display:inline-block;margin-top:1rem">Edit bag</a>
+      </aside>
+    </div>`;
+
+  const form = document.getElementById('coForm');
+  const fields = ['fName', 'fPhone', 'fCity', 'fAddr'];
+  fields.forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'));
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('fName').value.trim();
+    const phone = document.getElementById('fPhone').value.trim();
+    const city = document.getElementById('fCity').value.trim();
+    const address = document.getElementById('fAddr').value.trim();
+    const notes = document.getElementById('fNotes').value.trim();
+
+    let ok = true;
+    const fail = id => { document.getElementById(id).closest('.field').classList.add('invalid'); ok = false; };
+    if (name.length < 2) fail('fName');
+    if (phone.replace(/\D/g, '').length < 10) fail('fPhone');
+    if (city.length < 2) fail('fCity');
+    if (address.length < 6) fail('fAddr');
+    if (!ok) { const first = document.querySelector('.field.invalid input, .field.invalid textarea'); if (first) first.focus(); return; }
+
+    const lines = readCart().map(it => {
+      const d = findDesign(it.id);
+      if (!d) return '';
+      return '• ' + productName(d) + ' (' + (it.color === 'white' ? 'Ivory' : 'Noir') + ', ' + it.size + ') × ' + it.qty + ' — ' + money(it.qty * PRICE);
+    }).filter(Boolean);
+    const sub = cartSubtotal();
+    const ship = shippingFor(sub);
+    const total = sub + ship;
+    const ref = 'AF-' + Date.now().toString(36).toUpperCase().slice(-6);
+
+    const msg =
+      'NEW ORDER — AuraFrags\n' +
+      'Ref: ' + ref + '\n\n' +
+      'Items:\n' + lines.join('\n') + '\n\n' +
+      'Subtotal: ' + money(sub) + '\n' +
+      'Delivery: ' + (ship === 0 ? 'Free' : money(ship)) + '\n' +
+      'Total: ' + money(total) + '\n' +
+      'Payment: Cash on delivery\n\n' +
+      'Name: ' + name + '\n' +
+      'Phone: ' + phone + '\n' +
+      'City: ' + city + '\n' +
+      'Address: ' + address + (notes ? '\nNotes: ' + notes : '') + '\n\n' +
+      'Please confirm my order. Thank you!';
+
+    const url = waLink(msg);
+    window.open(url, '_blank', 'noopener');
+    clearCart();
+
+    app.innerHTML = `<div class="order-ok">
+      <div class="tick">✓</div>
+      <span class="eyebrow">Order prepared</span>
+      <h1>Just press send.</h1>
+      <span class="order-ref">${ref}</span>
+      <p>WhatsApp has opened with your full order. <b>Press send</b> and our team will confirm delivery within working hours.</p>
+      <p class="note">Paid cash on delivery. Keep your reference number for any follow-up.</p>
+      <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem">
+        <a class="btn" href="${url}" target="_blank" rel="noopener">Reopen WhatsApp</a>
+        <a class="btn btn--ghost" href="shop.html">Continue shopping</a>
+      </div>
+    </div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+renderCheckout();
+</script>
+</body>
+</html>
