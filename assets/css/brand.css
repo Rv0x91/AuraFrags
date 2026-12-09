@@ -386,6 +386,19 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.03;letter-spa
 .sidepromo-tag{display:block;padding:.6rem;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;background:var(--charcoal);color:var(--ivory)}
 @media(min-width:1440px){.sidepromo{display:block}}
 
+/* ---------- custom mockup ---------- */
+.mockup{position:relative;margin-top:1rem;border:1px solid var(--line);background:var(--surface-2);aspect-ratio:4/5;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mockup .tee-svg{position:absolute;inset:0;width:100%;height:100%;color:#1C1C1C;filter:drop-shadow(0 20px 34px rgba(20,20,20,.18))}
+.mockup .tee-svg svg{width:100%;height:100%;display:block}
+.mockup .print-zone{position:absolute;width:40%;left:30%;top:25%;aspect-ratio:3/4;cursor:grab;touch-action:none;display:none}
+.mockup .print-zone.drag{cursor:grabbing}
+.mockup .print-zone img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+.mockup-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:2rem;line-height:1.7}
+.mockup-controls{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;margin-top:.9rem;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.mockup-controls select{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.5rem .6rem;font-size:.78rem;color:var(--ink);text-transform:none;letter-spacing:0}
+.mockup-controls input[type=range]{accent-color:var(--accent)}
+.mockup-controls .sl{display:flex;align-items:center;gap:.5rem}
+
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.on{opacity:1;transform:none}

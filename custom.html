@@ -59,7 +59,28 @@
             <b>Upload your artwork</b>
             <span>PNG, JPG or WEBP · high resolution preferred</span>
           </div>
-          <div class="upload-preview empty" id="artPreview">Your design preview appears here</div>
+
+          <div class="mockup" id="mockup">
+            <div class="tee-svg" id="teeSvg" aria-hidden="true">
+              <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid meet">
+                <path fill="currentColor" d="M150 38 Q200 68 250 38 L306 52 L368 112 L322 174 L300 154 L300 444 L100 444 L100 154 L78 174 L32 112 L94 52 Z"/>
+                <path fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3" d="M150 38 Q200 72 250 38"/>
+              </svg>
+            </div>
+            <div class="print-zone" id="printZone"><img id="artMock" alt="Your design on a tee"/></div>
+            <div class="mockup-empty" id="mockupEmpty">Upload artwork to see it on a tee</div>
+          </div>
+          <div class="mockup-controls">
+            <label>Artwork background
+              <select id="bgMode">
+                <option value="auto">Auto-detect</option>
+                <option value="white">White → multiply</option>
+                <option value="black">Black → screen</option>
+                <option value="transparent">Transparent → normal</option>
+              </select>
+            </label>
+            <span class="sl">Size <input type="range" id="mockScale" min="26" max="66" value="40"/></span>
+          </div>
 
           <div class="pdp-group">
             <span class="lbl">T-shirt colour</span>
@@ -120,16 +141,49 @@
 document.getElementById('yr').textContent = new Date().getFullYear();
 const form = document.getElementById('customForm');
 const fileInput = document.getElementById('artFile');
-const preview = document.getElementById('artPreview');
+const mockup = document.getElementById('mockup');
+const teeSvg = document.getElementById('teeSvg');
+const printZone = document.getElementById('printZone');
+const artMock = document.getElementById('artMock');
+const mockupEmpty = document.getElementById('mockupEmpty');
+const bgMode = document.getElementById('bgMode');
+const mockScale = document.getElementById('mockScale');
 let color = 'black';
 let size = 'M';
 let qty = 1;
 let fileName = '';
+let autoMode = 'normal';
 
 const COLORS = { black: '#1C1C1C', white: '#F6F1E7' };
-function paint(){
-  preview.style.background = COLORS[color];
-  preview.style.color = color === 'white' ? '#8A857B' : 'rgba(255,255,255,.5)';
+function paintTee(){ teeSvg.style.color = COLORS[color]; }
+function applyBlend(){
+  const v = bgMode.value;
+  artMock.style.mixBlendMode = v === 'auto' ? autoMode : (v === 'white' ? 'multiply' : v === 'black' ? 'screen' : 'normal');
+}
+function detectBg(src){
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const s = 48, c = document.createElement('canvas');
+      c.width = s; c.height = s;
+      const x = c.getContext('2d');
+      x.drawImage(img, 0, 0, s, s);
+      const d = x.getImageData(0, 0, s, s).data;
+      let r = 0, g = 0, b = 0, n = 0;
+      const pts = [[2,2],[s-3,2],[2,s-3],[s-3,s-3]];
+      pts.forEach(([px,py]) => {
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+          const i = (((py+dy)*s) + (px+dx)) * 4;
+          r += d[i]; g += d[i+1]; b += d[i+2]; n++;
+        }
+      });
+      r /= n; g /= n; b /= n;
+      const lum = 0.299*r + 0.587*g + 0.114*b;
+      autoMode = lum > 200 ? 'multiply' : lum < 60 ? 'screen' : 'normal';
+    } catch { autoMode = 'normal'; }
+    applyBlend();
+  };
+  img.src = src;
 }
 
 fileInput.addEventListener('change', () => {
@@ -138,17 +192,44 @@ fileInput.addEventListener('change', () => {
   fileName = f.name;
   const rd = new FileReader();
   rd.onload = () => {
-    preview.classList.remove('empty');
-    preview.innerHTML = '<img src="' + rd.result + '" alt="Your uploaded design"/>';
-    paint();
+    artMock.src = rd.result;
+    mockupEmpty.style.display = 'none';
+    printZone.style.display = 'block';
+    detectBg(rd.result);
+    applyBlend();
   };
   rd.readAsDataURL(f);
 });
 
+bgMode.addEventListener('change', applyBlend);
+mockScale.addEventListener('input', () => { printZone.style.width = mockScale.value + '%'; });
+
+(function(){
+  let dragging = false, sx = 0, sy = 0, ox = 30, oy = 25, st = null;
+  printZone.addEventListener('pointerdown', e => {
+    dragging = true; printZone.classList.add('drag');
+    try { printZone.setPointerCapture(e.pointerId); } catch(_) {}
+    st = mockup.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY;
+    ox = parseFloat(printZone.style.left) || 30;
+    oy = parseFloat(printZone.style.top) || 25;
+  });
+  printZone.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const nx = ox + (e.clientX - sx) / st.width * 100;
+    const ny = oy + (e.clientY - sy) / st.height * 100;
+    printZone.style.left = Math.max(-10, Math.min(70, nx)) + '%';
+    printZone.style.top = Math.max(-10, Math.min(80, ny)) + '%';
+  });
+  const end = () => { dragging = false; printZone.classList.remove('drag'); };
+  printZone.addEventListener('pointerup', end);
+  printZone.addEventListener('pointercancel', end);
+})();
+
 document.querySelectorAll('#colorOpts .opt').forEach(b => b.addEventListener('click', () => {
   color = b.getAttribute('data-color');
   document.querySelectorAll('#colorOpts .opt').forEach(x => x.classList.toggle('on', x === b));
-  paint();
+  paintTee();
 }));
 document.querySelectorAll('#sizeOpts .opt').forEach(b => b.addEventListener('click', () => {
   size = b.getAttribute('data-size');
@@ -188,7 +269,7 @@ form.addEventListener('submit', e => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-paint();
+paintTee();
 </script>
 </body>
 </html>

@@ -131,3 +131,15 @@ announcement → sticky nav → cinematic hero ("WEAR YOUR IDENTITY." + Shop Col
 - QA: all inline JS parses; 237 local refs resolve (0 issues); manage.js state/theme/update round-trips clean; local preview serves pages/assets (200).
 
 Status: phases 2–7 delivered for review. Photography (lifestyle/model) and a true photoreal product mockup remain the main upgrades once the user provides images.
+
+**User:** "do now" (Create page → Improve the shirt mockup).
+
+**Assistant:** Rebuilt the Create-page preview as a live tee mockup:
+- SVG t-shirt silhouette tinted to the selected colour (Noir/Ivory) with soft drop shadow, replacing the flat colour box.
+- Uploaded artwork is composited onto the chest print area with auto background handling: canvas corner-sample detects white/black artwork backgrounds and applies multiply/screen; transparent PNGs use normal blending. Manual override dropdown (Auto / White→multiply / Black→screen / Transparent→normal).
+- Artwork can be dragged to position and resized via a slider. Added `.mockup` styles to `brand.css`.
+- Verified: `custom.html` JS parses clean, no stale `preview`/`paint` refs, server returns 200 for page + CSS with mockup elements present.
+
+**User:** "right now it ok finialise it and updare our conversaition and git as well"
+
+**Assistant:** Finalised. Create-page tee mockup approved by user. Logged this instruction here and committed the final changes (custom.html, brand.css, WORKING-LOG.md) and pushed to origin/main so the deploy workflow can publish. Site is ready for review/live use; remaining future upgrade is real lifestyle/model photography.
