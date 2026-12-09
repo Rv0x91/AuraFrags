@@ -5,7 +5,7 @@
    Extended catalog metadata is derived in store.js.
    =================================================================== */
 const DESIGNS=[
-  {id:'01',bg:'black'},{id:'02',bg:'black'},{id:'03',bg:'black'},{id:'04',bg:'black'},
+  {id:'01',bg:'black',out:true},{id:'02',bg:'black'},{id:'03',bg:'black'},{id:'04',bg:'black'},
   {id:'05',bg:'black'},{id:'06',bg:'black'},{id:'07',bg:'black'},{id:'08',bg:'black'},
   {id:'09',bg:'black'},{id:'10',bg:'white'},{id:'11',bg:'black'},{id:'12',bg:'black',out:true},
   {id:'13',bg:'black',out:true},{id:'14',bg:'black'},{id:'15',bg:'black'},{id:'16',bg:'black'},
