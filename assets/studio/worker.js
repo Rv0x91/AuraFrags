@@ -104,19 +104,141 @@ function selectGlobal(pixels, width, height, samples, tol) {
   return mask;
 }
 
+/* ---------- edge refinement (Phase 3 subset) ---------- */
+function cleanMask(mask, w, h) {
+  const n = w * h, out = new Uint8Array(n);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let c = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = y + dy; if (yy < 0 || yy >= h) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx; if (xx < 0 || xx >= w) continue;
+          c += mask[yy * w + xx] ? 1 : 0;
+        }
+      }
+      out[y * w + x] = c >= 5 ? 1 : 0;
+    }
+  }
+  return out;
+}
+
+function morphMask(mask, w, h, r, dilate) {
+  if (!r) return mask;
+  const n = w * h, t1 = new Uint8Array(n), t2 = new Uint8Array(n);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const a = Math.max(0, x - r), b = Math.min(w - 1, x + r);
+      let v = dilate ? 0 : 1;
+      for (let k = a; k <= b; k++) {
+        const s = mask[y * w + k];
+        if (dilate) { if (s) { v = 1; break; } } else if (!s) { v = 0; break; }
+      }
+      t1[y * w + x] = v;
+    }
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const a = Math.max(0, y - r), b = Math.min(h - 1, y + r);
+      let v = dilate ? 0 : 1;
+      for (let k = a; k <= b; k++) {
+        const s = t1[k * w + x];
+        if (dilate) { if (s) { v = 1; break; } } else if (!s) { v = 0; break; }
+      }
+      t2[y * w + x] = v;
+    }
+  }
+  return t2;
+}
+
+function boxBlur(src, w, h, r) {
+  const win = 2 * r + 1, n = w * h;
+  const tmp = new Float32Array(n), out = new Float32Array(n);
+  const cx = x => (x < 0 ? 0 : x >= w ? w - 1 : x);
+  const cy = y => (y < 0 ? 0 : y >= h ? h - 1 : y);
+  for (let y = 0; y < h; y++) {
+    const base = y * w;
+    let sum = 0;
+    for (let k = -r; k <= r; k++) sum += src[base + cx(k)];
+    for (let x = 0; x < w; x++) {
+      tmp[base + x] = sum / win;
+      sum += src[base + cx(x + r + 1)] - src[base + cx(x - r)];
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let sum = 0;
+    for (let k = -r; k <= r; k++) sum += tmp[cy(k) * w + x];
+    for (let y = 0; y < h; y++) {
+      out[y * w + x] = sum / win;
+      sum += tmp[cy(y + r + 1) * w + x] - tmp[cy(y - r) * w + x];
+    }
+  }
+  return out;
+}
+
+function applyRemoval(pixels, mask, width, height, opts) {
+  const w = width, h = height, n = w * h;
+  opts = opts || {};
+  let m = mask;
+  const clean = Math.max(0, Math.min(5, opts.clean | 0));
+  for (let k = 0; k < clean; k++) m = cleanMask(m, w, h);
+  const ex = Math.max(-8, Math.min(8, opts.expand | 0));
+  if (ex) m = morphMask(m, w, h, Math.abs(ex), ex > 0);
+
+  const cover = new Float32Array(n);
+  for (let i = 0; i < n; i++) cover[i] = m[i] ? 1 : 0;
+  const smooth = Math.max(0, Math.min(24, opts.smooth | 0));
+  const cov = smooth ? boxBlur(cover, w, h, smooth) : cover;
+
+  const samples = (opts.samples || []).map(s => [s.r, s.g, s.b]);
+  const out = new Uint8ClampedArray(pixels);
+  const clamp = v => (v < 0 ? 0 : v > 255 ? 255 : v);
+
+  for (let i = 0; i < n; i++) {
+    const o = i * 4;
+    const a0 = pixels[o + 3];
+    // Removed pixels stay fully transparent (no background halo).
+    if (m[i]) { out[o + 3] = 0; continue; }
+    // Only soften the subject side of the boundary.
+    const c = cov[i];
+    if (c <= 0.002) continue;
+    let r = pixels[o], g = pixels[o + 1], b = pixels[o + 2];
+    if (opts.despill && samples.length) {
+      let best = samples[0], bd = Infinity;
+      for (let k = 0; k < samples.length; k++) {
+        const s = samples[k];
+        const d = (r - s[0]) ** 2 + (g - s[1]) ** 2 + (b - s[2]) ** 2;
+        if (d < bd) { bd = d; best = s; }
+      }
+      const inv = Math.max(0.02, 1 - c);
+      r = (pixels[o] - best[0] * c) / inv;
+      g = (pixels[o + 1] - best[1] * c) / inv;
+      b = (pixels[o + 2] - best[2] * c) / inv;
+    }
+    out[o] = clamp(r); out[o + 1] = clamp(g); out[o + 2] = clamp(b);
+    out[o + 3] = Math.round(a0 * (1 - c));
+  }
+  return out;
+}
+
 self.onmessage = e => {
   const msg = e.data || {};
   const id = msg.id;
   try {
-    let result;
+    let result, transfer = [];
     if (msg.type === 'selectWand') {
       result = { mask: selectWand(msg.pixels, msg.width, msg.height, msg.seedX, msg.seedY, msg.tol) };
+      transfer = [result.mask.buffer];
     } else if (msg.type === 'selectGlobal') {
       result = { mask: selectGlobal(msg.pixels, msg.width, msg.height, msg.samples, msg.tol) };
+      transfer = [result.mask.buffer];
+    } else if (msg.type === 'applyRemoval') {
+      result = { pixels: applyRemoval(msg.pixels, msg.mask, msg.width, msg.height, msg.opts) };
+      transfer = [result.pixels.buffer];
     } else {
       throw new Error('Unknown task: ' + msg.type);
     }
-    self.postMessage({ id, ok: true, ...result }, [result.mask.buffer]);
+    self.postMessage({ id, ok: true, ...result }, transfer);
   } catch (err) {
     self.postMessage({ id, ok: false, error: String((err && err.message) || err) });
   }

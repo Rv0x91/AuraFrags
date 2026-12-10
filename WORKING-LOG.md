@@ -161,3 +161,10 @@ Status: phases 2–7 delivered for review. Photography (lifestyle/model) and a t
 - Undo/redo/reset (ImageData history, capped), hold-to-compare original, transparent PNG export at original size (checkerboard never exported).
 - Heavy processing in `assets/studio/worker.js` (Web Worker) to keep UI responsive; honest disabled AI button (Phase 4) and note (Phase 3).
 - Tests: worker unit tests 8/8 passed (white-on-black logo, black bg vs white object, tolerance, near-white, ΔE red/orange); fixed a float32/float64 precision bug at tolerance 0; syntax checks pass; all 39 DOM ids resolve; server returns 200 for page/css/js/worker. Committed + pushed.
+
+**User:** "workign good can we add smoothness feature like when we remove background then picture edges become noisy not smooth how we can set it"
+
+**Assistant:** Added an **Edge smoothing** panel to the studio and made removal edge-aware:
+- Controls: Smoothness (feather 0–20 px), Shrink/Expand (−6…+6 px), Clean speckles, Decontaminate colour halo. Button renamed "Remove & smooth".
+- Worker `applyRemoval` task: median 3×3 despeckle, separable morphological contract/expand, separable box-blur alpha feather, and colour decontamination (unmix nearest sampled background). Background pixels stay fully transparent; only the subject side softens, so no background halo.
+- Tests: 9/9 edge-refinement tests + 8/8 selection tests pass (smoothing, expand, shrink, speckle clean, despill, alpha). All 45 DOM ids resolve; syntax clean. Committed + pushed.

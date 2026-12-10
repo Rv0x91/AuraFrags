@@ -70,9 +70,18 @@
       <div class="btn-grid">
         <button class="btn" id="btnInvert">Invert</button>
         <button class="btn" id="btnClearSel">Clear</button>
-        <button class="btn primary span2" id="btnApply">Remove selected</button>
+        <button class="btn primary span2" id="btnApply">Remove &amp; smooth</button>
       </div>
       <div class="kv"><span>Selected pixels</span><b id="selCount">0</b></div>
+    </section>
+
+    <section class="panel">
+      <h2>Edge smoothing</h2>
+      <div class="slider-row"><span>Smoothness <b id="smoothVal">2</b></span><input type="range" id="smooth" min="0" max="20" value="2"/></div>
+      <div class="slider-row"><span>Shrink / expand <b id="expandVal">0</b></span><input type="range" id="expand" min="-6" max="6" value="0"/></div>
+      <label class="toggle"><input type="checkbox" id="clean" checked/> Clean speckles</label>
+      <label class="toggle"><input type="checkbox" id="despill" checked/> Decontaminate colour halo</label>
+      <p class="hint">Softens jagged/noisy edges. Raise smoothness for softer edges, shrink to keep more subject.</p>
     </section>
 
     <section class="panel">
@@ -84,7 +93,7 @@
 
     <section class="panel muted-panel">
       <h2>Next phases</h2>
-      <p class="hint">Edge refinement, eraser/restore and real local AI segmentation are planned for Phases 3–4. Nothing here is faked.</p>
+      <p class="hint">Eraser/restore brush and real local AI segmentation are planned for Phases 3–4. Nothing here is faked.</p>
     </section>
   </aside>
 

@@ -12,6 +12,8 @@
     tol: $('tol'), tolVal: $('tolVal'),
     selSeg: $('selSeg'), btnInvert: $('btnInvert'), btnClearSel: $('btnClearSel'),
     btnApply: $('btnApply'), selCount: $('selCount'),
+    smooth: $('smooth'), smoothVal: $('smoothVal'), expand: $('expand'), expandVal: $('expandVal'),
+    clean: $('clean'), despill: $('despill'),
     btnExport: $('btnExport'), btnExport2: $('btnExport2'),
     btnUndo: $('btnUndo'), btnRedo: $('btnRedo'), btnReset: $('btnReset'),
     btnZoomOut: $('btnZoomOut'), btnZoomIn: $('btnZoomIn'), btnFit: $('btnFit'), btnActual: $('btnActual'),
@@ -322,16 +324,34 @@
     syncWork(); updateHistoryButtons(); setStatus('Redo', true);
   }
   function applyRemoval() {
-    if (!S.work || !S.mask) return;
+    if (!S.work || !S.mask || S.busy) return;
     var n = countMask();
     if (!n) { toast('Nothing selected'); return; }
+    var w = S.work.width, h = S.work.height;
+    var pixels = S.work.data.slice();
+    var mask = S.mask.slice();
+    var opts = {
+      smooth: +el.smooth.value,
+      expand: +el.expand.value,
+      clean: el.clean.checked ? 1 : 0,
+      despill: el.despill.checked,
+      samples: S.samples.map(function (s) { return { r: s.r, g: s.g, b: s.b }; })
+    };
     pushHistory();
-    var d = S.work.data, m = S.mask;
-    for (var i = 0; i < m.length; i++) if (m[i]) d[i * 4 + 3] = 0;
-    workCanvas.getContext('2d').putImageData(S.work, 0, 0);
-    S.mask = null;
-    updateMaskCanvas(); updateSelCount(); render();
-    setStatus('Removed ' + fmt(n) + ' px', true);
+    setBusy(true); setStatus('Smoothing edges…', false);
+    workerTask('applyRemoval', { width: w, height: h, pixels: pixels, mask: mask, opts: opts }, [pixels.buffer, mask.buffer])
+      .then(function (out) {
+        S.work = new ImageData(out.pixels, w, h);
+        workCanvas.getContext('2d').putImageData(S.work, 0, 0);
+        S.mask = null;
+        updateMaskCanvas(); updateSelCount(); render();
+        setStatus('Removed ' + fmt(n) + ' px · smoothed', true);
+      })
+      .catch(function (err) {
+        toast('Removal failed: ' + err.message);
+        setStatus('Ready', false);
+      })
+      .finally(function () { setBusy(false); });
   }
   function invertSelection() {
     if (!S.mask) { toast('Make a selection first'); return; }
@@ -501,6 +521,9 @@
     clearTimeout(tolTimer);
     tolTimer = setTimeout(reRunSelection, 160);
   });
+
+  el.smooth.addEventListener('input', function () { el.smoothVal.textContent = el.smooth.value; });
+  el.expand.addEventListener('input', function () { el.expandVal.textContent = el.expand.value; });
 
   el.btnClearSamples.addEventListener('click', function () {
     S.samples = []; renderChips(); S.cur = null; updateColorUI();
