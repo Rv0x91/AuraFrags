@@ -17,6 +17,7 @@ It also publishes your changes to Git (and thus your live site) in one click.
 Double-click **`Start-Dashboard.bat`** in this folder.
 
 - A browser window opens at `http://localhost:4173`
+- The header has **↗ Preview site** (the shop) and **◐ Background Studio** (image tool)
 - Keep the black command window open while you work
 - Close it (or press `Ctrl + C`) when you're done
 
@@ -57,6 +58,42 @@ Click **✓ Mark available** to put it back on sale.
 
 In the left panel under **Side banner image**, click **Replace banner image**,
 choose a tall/vertical photo (about 600×1160), and the site updates automatically.
+
+---
+
+## ◐ Background Studio (remove backgrounds → transparent PNG)
+
+The dashboard includes **Aura Background Studio** to turn photos/logos into print-ready
+transparent PNGs. Everything runs locally in your browser — images are never uploaded.
+
+**Open it:** dashboard header → **◐ Background Studio** (or `http://localhost:4173/studio.html`).
+Keep the dashboard server running — the studio uses it to load its processing worker.
+
+**Basic use**
+1. **Open image** or drag a PNG, JPG or WEBP into the window.
+2. Pick a removal mode:
+   - **Magic wand** — click the background; only the connected area is selected.
+   - **Color range** — click one or more background colours; matching pixels everywhere are selected.
+3. Drag **Tolerance** until the area to remove is highlighted lime.
+4. Fix the selection with **Replace / Add / Subtract**, **Invert** or **Clear**.
+5. Set **Edge smoothing**:
+   - **Smoothness** — softens jagged/noisy edges (start with 2–4).
+   - **Shrink / expand** — negative keeps more subject, positive removes more fringe.
+   - **Clean speckles** — removes isolated noise dots.
+   - **Decontaminate colour halo** — removes white/green fringe.
+6. Click **Remove & smooth**. Use **Undo / Redo** or **Reset** anytime.
+7. **Hold to compare** shows the original for reference.
+8. **Export PNG** downloads a transparent PNG at original resolution.
+9. Upload that PNG using the normal **Add a new design** flow.
+
+**Tips**
+- Flat white / black / green backgrounds work best with **Magic wand** + a higher tolerance.
+- Thin logos: keep **Smoothness** low and use **Shrink −1/−2** so edges aren't eaten.
+- Leftover specks: turn on **Clean speckles**; recover mistakes with **Undo**.
+- The checkerboard is preview only — exported PNGs are genuinely transparent.
+
+> AI removal for complex photos and the eraser/restore brush are **not built yet** —
+> the AI button stays disabled until the local model is integrated (no fake features).
 
 ---
 

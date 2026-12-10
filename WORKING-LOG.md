@@ -168,3 +168,7 @@ Status: phases 2–7 delivered for review. Photography (lifestyle/model) and a t
 - Controls: Smoothness (feather 0–20 px), Shrink/Expand (−6…+6 px), Clean speckles, Decontaminate colour halo. Button renamed "Remove & smooth".
 - Worker `applyRemoval` task: median 3×3 despeckle, separable morphological contract/expand, separable box-blur alpha feather, and colour decontamination (unmix nearest sampled background). Background pixels stay fully transparent; only the subject side softens, so no background halo.
 - Tests: 9/9 edge-refinement tests + 8/8 selection tests pass (smoothing, expand, shrink, speckle clean, despill, alpha). All 45 DOM ids resolve; syntax clean. Committed + pushed.
+
+**User:** "update how to and working log every thing"
+
+**Assistant:** Updated `HOW-TO-UPDATE.md`: noted the Dashboard header buttons (Preview site / Background Studio) and added a full **Background Studio** section — how to open, image formats, Magic wand vs Color range, tolerance, Replace/Add/Subtract, invert/clear, edge smoothing (smoothness, shrink/expand, clean speckles, decontaminate), Remove & smooth, undo/redo/reset, compare, transparent PNG export, upload step, tips, and the honest "AI + eraser not built yet" note. Also updated this WORKING-LOG. Committed + pushed.
