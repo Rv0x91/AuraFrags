@@ -143,3 +143,10 @@ Status: phases 2–7 delivered for review. Photography (lifestyle/model) and a t
 **User:** "right now it ok finialise it and updare our conversaition and git as well"
 
 **Assistant:** Finalised. Create-page tee mockup approved by user. Logged this instruction here and committed the final changes (custom.html, brand.css, WORKING-LOG.md) and pushed to origin/main so the deploy workflow can publish. Site is ready for review/live use; remaining future upgrade is real lifestyle/model photography.
+
+**User:** Reported that on custom orders only text reaches WhatsApp, not the uploaded image (shared the request text: file SAM-TAN.jpg, Ivory, M, qty 1). Asked why.
+
+**Assistant:** Explained it's a WhatsApp limitation: wa.me/click-to-chat links can prefill text only; a website cannot attach a local file to WhatsApp. Fixed it:
+- Mobile: use the Web Share API (`navigator.share` with files, guarded by `canShare`) so the actual image + text go to the phone's share sheet and can be sent to WhatsApp with the image attached.
+- Desktop: fall back to wa.me text, with a clearer confirmation telling the customer WhatsApp links can't attach files and to attach the image in chat.
+- Reworded the message ("My design image is attached below") and the on-page note (mobile auto-shares / desktop attach manually). Stored the File object (`artFileObj`) for sharing. Verified custom.html JS parses clean. Committed + pushed.

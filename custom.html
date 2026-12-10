@@ -105,7 +105,7 @@
           </div>
           <div class="field"><label for="cNotes">Notes (optional)</label><textarea id="cNotes" placeholder="Placement, size of print, deadline, gift note…" style="min-height:80px"></textarea></div>
           <button class="btn btn--block" type="submit">Send design on WhatsApp</button>
-          <p class="summary-note" style="margin-bottom:0">WhatsApp opens with your details — attach the same image in the chat and press send. We'll reply with a proof and price.</p>
+          <p class="summary-note" style="margin-bottom:0">On mobile, your image is shared automatically. On desktop, WhatsApp only prefills the text — attach the image in the chat, then press send. We'll reply with a proof and price.</p>
         </form>
 
         <div>
@@ -152,6 +152,7 @@ let color = 'black';
 let size = 'M';
 let qty = 1;
 let fileName = '';
+let artFileObj = null;
 let autoMode = 'normal';
 
 const COLORS = { black: '#1C1C1C', white: '#F6F1E7' };
@@ -190,6 +191,7 @@ fileInput.addEventListener('change', () => {
   const f = fileInput.files && fileInput.files[0];
   if (!f) return;
   fileName = f.name;
+  artFileObj = f;
   const rd = new FileReader();
   rd.onload = () => {
     artMock.src = rd.result;
@@ -240,11 +242,12 @@ const setQty = n => { qty = Math.max(1, n); qVal.textContent = qty; };
 document.getElementById('qMinus').addEventListener('click', () => setQty(qty - 1));
 document.getElementById('qPlus').addEventListener('click', () => setQty(qty + 1));
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
   const notes = document.getElementById('cNotes').value.trim();
   if (!fileName) { toast('Please upload your artwork first'); return; }
 
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const msg =
     'CUSTOM DESIGN REQUEST — AuraFrags\n\n' +
     'Artwork file: ' + fileName + '\n' +
@@ -252,22 +255,42 @@ form.addEventListener('submit', e => {
     'Size: ' + size + '\n' +
     'Quantity: ' + qty + '\n' +
     (notes ? 'Notes: ' + notes + '\n' : '') +
-    '\nI am attaching my design image to this chat. Please send a proof and price.';
+    '\nMy design image is attached below. Please send a proof and price.';
 
   const url = waLink(msg);
+
+  let canShareFiles = false;
+  try { canShareFiles = !!(artFileObj && navigator.canShare && navigator.canShare({ files: [artFileObj] })); } catch (_) {}
+
+  if (canShareFiles) {
+    try {
+      await navigator.share({ files: [artFileObj], text: msg, title: 'AuraFrags custom design' });
+      showDone(url, esc(fileName), true);
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
   window.open(url, '_blank', 'noopener');
+  showDone(url, esc(fileName), false);
+});
+
+function showDone(url, name, shared) {
   document.querySelector('main .wrap').innerHTML = `<div class="order-ok">
     <div class="tick">✓</div>
     <span class="eyebrow">Almost there</span>
     <h1>Attach &amp; send.</h1>
-    <p>WhatsApp has opened with your request details. <b>Attach your design image</b> in the chat and press send — our team will reply with a proof and price.</p>
+    <p>${shared
+      ? 'Your request was shared with the image. If WhatsApp opened without it, attach <b>' + name + '</b> in the chat and press send.'
+      : 'WhatsApp has opened with your request details. WhatsApp links can\u2019t attach files, so now attach <b>' + name + '</b> in the chat and press send.'} Our team will reply with a proof and price.</p>
     <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem">
       <a class="btn" href="${url}" target="_blank" rel="noopener">Reopen WhatsApp</a>
       <a class="btn btn--ghost" href="shop.html">Browse designs instead</a>
     </div>
   </div>`;
   window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+}
 
 paintTee();
 </script>
