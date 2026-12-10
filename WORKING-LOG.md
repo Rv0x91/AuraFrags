@@ -150,3 +150,14 @@ Status: phases 2–7 delivered for review. Photography (lifestyle/model) and a t
 - Mobile: use the Web Share API (`navigator.share` with files, guarded by `canShare`) so the actual image + text go to the phone's share sheet and can be sent to WhatsApp with the image attached.
 - Desktop: fall back to wa.me text, with a clearer confirmation telling the customer WhatsApp links can't attach files and to attach the image in chat.
 - Reworded the message ("My design image is attached below") and the on-page note (mobile auto-shares / desktop attach manually). Stored the File object (`artFileObj`) for sharing. Verified custom.html JS parses clean. Committed + pushed.
+
+**User:** Asked whether we can build/add "AURA BACKGROUND STUDIO" into the dashboard, pasting a full master development prompt (React/Vite, Canvas, Web Workers, CIE Lab colour removal, AI segmentation, edge refine, export, history, phases 1–6). Chose "do what is best and tell me later" + "Phases 1–2 first, then review".
+
+**Assistant:** Chose a no-build integration that fits the existing static site/dashboard (no npm step): new `studio.html` + `assets/studio/` served by manage.js, plus a "Background Studio" button in the dashboard. Implemented Phase 1 + Phase 2 completely:
+- Premium dark/lime editor UI (top bar, left tool sidebar, workspace with checkerboard board, zoom/pan, dimensions, status).
+- Upload (browse + drag/drop), PNG/JPG/WEBP, original resolution, large-image warning (max ~40 MP).
+- Eyedropper sampling with HEX/RGB, multiple colour chips, clear samples.
+- CIE Lab ΔE perceptual distance, tolerance 0–255 (linear to ΔE), connected magic-wand flood fill and global colour-range selection, Replace/Add/Subtract, invert, clear, live lime selection preview, selected-pixel count, apply/remove with alpha→0.
+- Undo/redo/reset (ImageData history, capped), hold-to-compare original, transparent PNG export at original size (checkerboard never exported).
+- Heavy processing in `assets/studio/worker.js` (Web Worker) to keep UI responsive; honest disabled AI button (Phase 4) and note (Phase 3).
+- Tests: worker unit tests 8/8 passed (white-on-black logo, black bg vs white object, tolerance, near-white, ΔE red/orange); fixed a float32/float64 precision bug at tolerance 0; syntax checks pass; all 39 DOM ids resolve; server returns 200 for page/css/js/worker. Committed + pushed.
